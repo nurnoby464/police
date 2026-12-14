@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110" role="img" aria-label="APBN emblem">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3d98b"/><stop offset=".45" stop-color="#d4aa4f"/><stop offset="1" stop-color="#9c7425"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#163f6b"/><stop offset="1" stop-color="#0a2340"/>
+    </linearGradient>
+  </defs>
+  <path d="M50 2 L96 14 V52 C96 80 76 98 50 108 C24 98 4 80 4 52 V14 Z" fill="url(#gold)"/>
+  <path d="M50 7.5 L90.5 18 V52 C90.5 76.5 72.5 92 50 101.5 C27.5 92 9.5 76.5 9.5 52 V18 Z" fill="url(#navy)"/>
+  <path d="M50 11.5 L86.5 21 V52 C86.5 74 70 88 50 96.8 C30 88 13.5 74 13.5 52 V21 Z" fill="none" stroke="url(#gold)" stroke-width=".7" opacity=".85"/>
+  <text x="50" y="38.5" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="17" letter-spacing=".4" fill="#fff">APBN</text>
+  <g><path d="M45.14 90.57 A28 28 0 0 1 26.79 47.34" fill="none" stroke="url(#gold)" stroke-width="1.1"/><g fill="url(#gold)"><ellipse cx="42.60" cy="92.69" rx="4.2" ry="1.7" transform="rotate(166.0 42.60 92.69)"/><ellipse cx="43.86" cy="87.65" rx="4.2" ry="1.7" transform="rotate(222.0 43.86 87.65)"/><ellipse cx="35.63" cy="90.02" rx="4.2" ry="1.7" transform="rotate(180.0 35.63 90.02)"/><ellipse cx="38.08" cy="85.43" rx="4.2" ry="1.7" transform="rotate(236.0 38.08 85.43)"/><ellipse cx="29.52" cy="85.74" rx="4.2" ry="1.7" transform="rotate(194.0 29.52 85.74)"/><ellipse cx="33.00" cy="81.88" rx="4.2" ry="1.7" transform="rotate(250.0 33.00 81.88)"/><ellipse cx="24.63" cy="80.11" rx="4.2" ry="1.7" transform="rotate(208.0 24.63 80.11)"/><ellipse cx="28.94" cy="77.20" rx="4.2" ry="1.7" transform="rotate(264.0 28.94 77.20)"/><ellipse cx="21.25" cy="73.47" rx="4.2" ry="1.7" transform="rotate(222.0 21.25 73.47)"/><ellipse cx="26.13" cy="71.69" rx="4.2" ry="1.7" transform="rotate(278.0 26.13 71.69)"/><ellipse cx="19.57" cy="66.20" rx="4.2" ry="1.7" transform="rotate(236.0 19.57 66.20)"/><ellipse cx="24.74" cy="65.66" rx="4.2" ry="1.7" transform="rotate(292.0 24.74 65.66)"/><ellipse cx="19.70" cy="58.74" rx="4.2" ry="1.7" transform="rotate(250.0 19.70 58.74)"/><ellipse cx="24.85" cy="59.47" rx="4.2" ry="1.7" transform="rotate(306.0 24.85 59.47)"/><ellipse cx="21.63" cy="51.54" rx="4.2" ry="1.7" transform="rotate(264.0 21.63 51.54)"/><ellipse cx="26.45" cy="53.48" rx="4.2" ry="1.7" transform="rotate(320.0 26.45 53.48)"/></g></g>
+  <g transform="translate(100 0) scale(-1 1)"><path d="M45.14 90.57 A28 28 0 0 1 26.79 47.34" fill="none" stroke="url(#gold)" stroke-width="1.1"/><g fill="url(#gold)"><ellipse cx="42.60" cy="92.69" rx="4.2" ry="1.7" transform="rotate(166.0 42.60 92.69)"/><ellipse cx="43.86" cy="87.65" rx="4.2" ry="1.7" transform="rotate(222.0 43.86 87.65)"/><ellipse cx="35.63" cy="90.02" rx="4.2" ry="1.7" transform="rotate(180.0 35.63 90.02)"/><ellipse cx="38.08" cy="85.43" rx="4.2" ry="1.7" transform="rotate(236.0 38.08 85.43)"/><ellipse cx="29.52" cy="85.74" rx="4.2" ry="1.7" transform="rotate(194.0 29.52 85.74)"/><ellipse cx="33.00" cy="81.88" rx="4.2" ry="1.7" transform="rotate(250.0 33.00 81.88)"/><ellipse cx="24.63" cy="80.11" rx="4.2" ry="1.7" transform="rotate(208.0 24.63 80.11)"/><ellipse cx="28.94" cy="77.20" rx="4.2" ry="1.7" transform="rotate(264.0 28.94 77.20)"/><ellipse cx="21.25" cy="73.47" rx="4.2" ry="1.7" transform="rotate(222.0 21.25 73.47)"/><ellipse cx="26.13" cy="71.69" rx="4.2" ry="1.7" transform="rotate(278.0 26.13 71.69)"/><ellipse cx="19.57" cy="66.20" rx="4.2" ry="1.7" transform="rotate(236.0 19.57 66.20)"/><ellipse cx="24.74" cy="65.66" rx="4.2" ry="1.7" transform="rotate(292.0 24.74 65.66)"/><ellipse cx="19.70" cy="58.74" rx="4.2" ry="1.7" transform="rotate(250.0 19.70 58.74)"/><ellipse cx="24.85" cy="59.47" rx="4.2" ry="1.7" transform="rotate(306.0 24.85 59.47)"/><ellipse cx="21.63" cy="51.54" rx="4.2" ry="1.7" transform="rotate(264.0 21.63 51.54)"/><ellipse cx="26.45" cy="53.48" rx="4.2" ry="1.7" transform="rotate(320.0 26.45 53.48)"/></g></g>
+  <g fill="#fff">
+    <path d="M50 44 C45.6 52 45.6 62 50 72 C54.4 62 54.4 52 50 44 Z"/>
+    <path d="M49 72.5 C42 68.5 38.6 60.5 39.2 51.5 C44.2 56.5 48 63.5 49 72.5 Z"/>
+    <path d="M51 72.5 C58 68.5 61.4 60.5 60.8 51.5 C55.8 56.5 52 63.5 51 72.5 Z"/>
+    <path d="M48 73.5 C39 73.5 32.4 67.6 30.6 60.6 C37.4 62.6 44 66.6 48 73.5 Z"/>
+    <path d="M52 73.5 C61 73.5 67.6 67.6 69.4 60.6 C62.6 62.6 56 66.6 52 73.5 Z"/>
+    <path d="M37 77.4 C44.5 74.6 55.5 74.6 63 77.4 C55.5 79.6 44.5 79.6 37 77.4 Z"/>
+  </g>
+  <path d="M50 81 L52.2 85.4 L50 89.8 L47.8 85.4 Z" fill="url(#gold)"/>
+</svg>
