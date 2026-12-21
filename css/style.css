@@ -58,15 +58,13 @@ svg.lucide { flex-shrink: 0; }
   #mainNav.is-stuck { --nav-h: 4.25rem; --logo-h: 3.5rem; }
 }
 @media (min-width: 1280px) { #mainNav { --nav-px: .65rem; } }
-/* the battalion flag's maroon with a gold hem, shown once the page scrolls */
+/* the battalion flag's maroon, shown once the page scrolls */
 #mainNav::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(90deg, var(--gold-600), var(--gold-300) 50%, var(--gold-600)) bottom / 100% 2px no-repeat,
-    linear-gradient(90deg, var(--maroon-900) 0%, var(--maroon-800) 22%, var(--maroon-700) 50%, var(--maroon-800) 78%, var(--maroon-900) 100%);
+  background: linear-gradient(90deg, var(--maroon-900) 0%, var(--maroon-800) 22%, var(--maroon-700) 50%, var(--maroon-800) 78%, var(--maroon-900) 100%);
   box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .35);
   opacity: 0;
   transition: opacity .25s ease;
@@ -113,7 +111,10 @@ svg.lucide { flex-shrink: 0; }
 .nav-link.is-active::after,
 .nav-item.is-open > .nav-link::after { transform: scaleX(1); }
 .nav-link.is-active { font-weight: 600; }
-.nav-link--accent { color: var(--gold-300); }
+/* the one button in the bar */
+.nav-login-item { display: flex; align-items: center; padding: 0 var(--nav-px); }
+.nav-login { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem 1rem; border-radius: 6px; background: var(--gold-400); color: var(--navy-900); font-size: 15px; font-weight: 600; text-shadow: none; white-space: nowrap; transition: background .2s; }
+.nav-login:hover { background: var(--gold-300); }
 @media (min-width: 1280px) { .nav-link { font-size: 15.5px; } }
 .nav-caret { transition: transform .25s; }
 .nav-item.is-open .nav-caret { transform: rotate(180deg); }
@@ -322,29 +323,6 @@ html[lang="en"] .mega-heading { font-size: 11.5px; letter-spacing: .1em; text-tr
 }
 .fdmn-more:hover { color: #fff; }
 
-/* FDMN battalion chips (FDMN dropdown) */
-.fdmn-chip {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  padding: .5rem .6rem;
-  border-radius: .6rem;
-  border: 1px solid #e5ecea;
-  transition: border-color .2s, background .2s;
-}
-.fdmn-chip b {
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: .5rem;
-  background: var(--navy-900);
-  color: var(--gold-300);
-  font-size: 15px;
-  font-weight: 800;
-}
-.fdmn-chip span { font-size: 14px; font-weight: 600; color: var(--navy-900); }
-.fdmn-chip:hover { border-color: var(--gold-500); background: #fffaf0; }
 
 /* services side panel */
 .mega-aside { padding: 1.1rem 1.2rem; border-radius: .9rem; background: #f2f7fa; }
@@ -522,8 +500,6 @@ html.drawer-open { overflow: hidden; }
   transition: color .2s;
 }
 .m-link:hover,
-.m-link.is-current,
-.m-link--accent,
 .m-item.is-open > .m-link { color: var(--gold-300); }
 .m-caret { transition: transform .25s; }
 .m-item.is-open .m-caret { transform: rotate(180deg); }
@@ -548,24 +524,6 @@ html.drawer-open { overflow: hidden; }
   transition: color .2s, border-color .2s;
 }
 .m-sub a:hover { color: var(--gold-300); border-left-color: var(--gold-400); }
-.m-sub .m-chips {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: .5rem;
-  padding: .45rem 0 .45rem .3rem;
-}
-.m-sub .m-chips a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 0;
-  padding: .5rem 0 .45rem;
-  border: 1px solid rgba(255, 255, 255, .14);
-  border-radius: .55rem;
-  background: rgba(255, 255, 255, .06);
-}
-.m-chips b { font-size: 18px; font-weight: 800; line-height: 1; color: var(--gold-300); }
-.m-chips span { margin-top: .25rem; font-size: 11px; }
 
 .drawer-foot {
   display: grid;
@@ -604,6 +562,8 @@ html.drawer-open { overflow: hidden; }
   transition: background .2s;
 }
 .drawer-call:hover { background: var(--gold-300); }
+.drawer-login { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .7rem; border: 1px solid var(--gold-400); border-radius: .6rem; color: var(--gold-300); font-weight: 600; transition: background .2s, color .2s; }
+.drawer-login:hover { background: var(--gold-400); color: var(--navy-900); }
 
 /* ---------------- Banner: full-screen photo slider ---------------- */
 .hero { --tick-h: 2.75rem; position: relative; background: var(--navy-950); }
@@ -976,18 +936,13 @@ html[lang="en"] .sec-kicker { letter-spacing: .12em; text-transform: uppercase; 
 .head-sec { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(115deg, var(--navy-950) 0%, var(--navy-900) 45%, var(--navy-800) 100%); color: #fff; }
 .head-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 
-/* engraved seal behind the portrait: two line-work rings turning slowly in opposite directions */
-.seal { position: absolute; z-index: -1; top: 50%; left: 50%; width: 118%; aspect-ratio: 1; transform: translate(-50%, -50%); -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 88%); mask-image: linear-gradient(180deg, #000 60%, transparent 88%); }
-.seal-ring { position: absolute; inset: 0; background: center / 100% 100% no-repeat; }
-.seal-ring--outer { background-image: url("../assets/img/heads/seal-outer.svg"); opacity: .6; animation: sealTurn 150s linear infinite; }
-.seal-ring--inner { background-image: url("../assets/img/heads/seal-inner.svg"); opacity: .38; animation: sealTurn 110s linear infinite reverse; }
-@keyframes sealTurn { to { transform: rotate(360deg); } }
+/* blurred parade photo with a slow camera move, darker where the text is */
+.head-photo { position: absolute; inset: -6%; width: 112%; height: 112%; max-width: none; object-fit: cover; animation: headCamera 22s ease-in-out infinite alternate; }
+@keyframes headCamera { from { transform: scale(1.02) translateX(-1.5%); } to { transform: scale(1.22) translateX(3%); } }
+.head-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 26, 48, .3) 0, rgba(7, 26, 48, .9) min(27rem, 95vw)); }
+.head-lights { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* the battalion colour as a straight ceremonial band along the foot */
 .head-sec::after { content: ""; position: absolute; z-index: 1; right: 0; bottom: -1px; left: 0; height: calc(.9rem + 1px); border-top: 3px solid var(--gold-400); background: var(--maroon-800); }
-
-/* light behind the head and shoulders */
-.head-glow { position: absolute; top: 2%; left: 50%; width: 46rem; height: 34rem; margin-left: -23rem; background: radial-gradient(closest-side, rgba(120, 170, 214, .5), rgba(120, 170, 214, 0)); animation: headGlow 6s ease-in-out infinite alternate; }
-@keyframes headGlow { from { opacity: .55; } to { opacity: 1; } }
 
 .head-grid { display: grid; gap: 0; }
 .head-portrait { position: relative; isolation: isolate; width: 100%; max-width: 30rem; margin: 0 auto; padding-top: 1.75rem; }
@@ -1005,19 +960,15 @@ html[lang="en"] .sec-kicker { letter-spacing: .12em; text-transform: uppercase; 
 .chief-facts dd { margin-top: .1rem; font-size: 1.02rem; font-weight: 600; line-height: 1.45; }
 @media (min-width: 640px) { .chief-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; } }
 
-/* phones and tablets: the light and the portrait fade out before the text starts */
+/* phones and tablets: the portrait fades out before the text starts */
 @media (max-width: 1023px) {
-  .head-bg { bottom: auto; height: min(30rem, 100vw); -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
   .head-portrait img { -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 99%); mask-image: linear-gradient(180deg, #000 80%, transparent 99%); }
 }
 @media (min-width: 1024px) {
   .head-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; align-items: end; }
   .head-portrait { width: calc(100% + 5rem); max-width: 45rem; margin: 0 0 0 -2rem; padding-top: 3rem; } /* wider than its column: the shoulders run into the gap */
   .head-info { align-self: center; padding: 3.5rem 0 4.5rem; }
-  /* full strength behind him, gone behind the text */
-  .seal { top: 46%; width: 132%; -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent 84%); mask-image: linear-gradient(90deg, #000 62%, transparent 84%); }
-  .head-bg { -webkit-mask-image: linear-gradient(90deg, #000 38%, rgba(0, 0, 0, .22) 62%); mask-image: linear-gradient(90deg, #000 38%, rgba(0, 0, 0, .22) 62%); }
-  .head-glow { top: auto; bottom: 5rem; left: 26%; } /* follows the head, which is measured from the bottom */
+  .head-shade { background: linear-gradient(90deg, rgba(7, 26, 48, .3) 0, rgba(7, 26, 48, .5) 34%, rgba(7, 26, 48, .92) 58%); }
 }
 
 /* ---------------- History ---------------- */

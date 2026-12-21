@@ -167,6 +167,67 @@
     view.addEventListener('focusout', () => { view.scrollLeft = 0; });
   }
 
+  /* ---------- Head of APBN: gold lights floating up behind the portrait ---------- */
+  const lightsCanvas = $('#headLights');
+  if (lightsCanvas) {
+    const ctx = lightsCanvas.getContext('2d');
+    // each colour is drawn once and then only copied
+    const sprite = (rgb) => {
+      const s = document.createElement('canvas');
+      s.width = s.height = 128;
+      const g = s.getContext('2d');
+      const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      [[0, .75], [.6, .4], [.85, .28], [1, 0]].forEach(([at, alpha]) => r.addColorStop(at, `rgba(${rgb},${alpha})`));
+      g.fillStyle = r;
+      g.fillRect(0, 0, 128, 128);
+      return s;
+    };
+    const sprites = [sprite('255,205,100'), sprite('255,236,190'), sprite('214,120,90')];
+    const rand = (a, b) => a + Math.random() * (b - a);
+    // one in three is a large soft disc, the rest are sparks; x and y are shares of the canvas
+    const lights = Array.from({ length: 90 }, (_, i) => ({
+      x: Math.random(), y: Math.random(), r: i % 3 ? rand(2, 9) : rand(16, 46),
+      speed: rand(.018, .05), phase: rand(0, 6.3), img: sprites[i % 3],
+    }));
+    const draw = (t) => {
+      const { width: w, height: h } = lightsCanvas;
+      ctx.clearRect(0, 0, w, h);
+      lights.forEach((l) => {
+        const x = (l.x + Math.sin(t / 4000 + l.phase) * .015) * w;
+        const quiet = w >= 1024 ? x > w * .5 : l.y * h > w * .85; // fainter behind the text
+        ctx.globalAlpha = (.68 + .32 * Math.sin(t / 1300 + l.phase)) * (quiet ? .3 : 1);
+        ctx.drawImage(l.img, x - l.r, l.y * h - l.r, l.r * 2, l.r * 2);
+      });
+    };
+    const fit = () => {
+      lightsCanvas.width = lightsCanvas.offsetWidth;
+      lightsCanvas.height = lightsCanvas.offsetHeight;
+      draw(performance.now());
+    };
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(lightsCanvas);
+
+    // moves only while the section is on screen, and not under reduced motion
+    let frame = 0;
+    let last = 0;
+    const tick = (t) => {
+      const dt = Math.min(.05, (t - last) / 1000);
+      last = t;
+      lights.forEach((l) => {
+        l.y -= l.speed * dt;
+        if (l.y < -.08) { l.y = 1.08; l.x = Math.random(); }
+      });
+      draw(t);
+      frame = requestAnimationFrame(tick);
+    };
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      new IntersectionObserver((entries) => {
+        cancelAnimationFrame(frame);
+        if (entries[entries.length - 1].isIntersecting) frame = requestAnimationFrame(tick);
+      }).observe(lightsCanvas);
+    }
+  }
+
   /* ---------- Desktop menus (mega panels + dropdowns) ---------- */
   const navItems = $$('#mainNav .nav-item');
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');

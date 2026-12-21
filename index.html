@@ -54,10 +54,6 @@
     <!-- Desktop bar -->
     <div class="nav-shell relative mx-auto hidden h-full max-w-7xl px-4 sm:px-6 lg:grid">
       <ul class="nav-side">
-        <li>
-          <a href="#" class="nav-link is-active"><span data-en="Home">হোম</span></a>
-        </li>
-
         <!-- About -->
         <li class="nav-item is-mega">
           <button type="button" class="nav-link nav-trigger" aria-expanded="false" aria-controls="menu-about">
@@ -154,31 +150,6 @@
           </div>
         </li>
 
-      </ul>
-
-      <a href="#" class="nav-logo" aria-label="Armed Police Battalion, home"><img src="assets/img/apbn_logo.webp" width="250" height="316" alt="" /></a>
-
-      <ul class="nav-side">
-        <!-- FDMN -->
-        <li class="nav-item">
-          <button type="button" class="nav-link nav-link--accent nav-trigger" aria-expanded="false" aria-controls="menu-fdmn">
-            <span data-en="FDMN">এফডিএমএন</span><i data-lucide="chevron-down" class="nav-caret h-4 w-4"></i>
-          </button>
-          <div id="menu-fdmn" class="dd">
-            <ul class="mega-list">
-              <li><a href="#fdmn" class="mega-link"><span class="mega-ico"><i data-lucide="tent"></i></span><span><b data-en="FDMN Operations">এফডিএমএন কার্যক্রম</b><small data-en="Keeping order and safety in the camps">ক্যাম্পে শৃঙ্খলা ও নিরাপত্তা রক্ষা</small></span></a></li>
-            </ul>
-            <p class="mega-heading mt-3 px-1" data-en="Deployed battalions">নিয়োজিত ব্যাটালিয়ন</p>
-            <div class="grid grid-cols-2 gap-2">
-              <a href="#fdmn-8" class="fdmn-chip"><b data-en="8">৮</b><span data-en="8 APBn">৮ এপিবিএন</span></a>
-              <a href="#fdmn-9" class="fdmn-chip"><b data-en="9">৯</b><span data-en="9 APBn">৯ এপিবিএন</span></a>
-              <a href="#fdmn-14" class="fdmn-chip"><b data-en="14">১৪</b><span data-en="14 APBn">১৪ এপিবিএন</span></a>
-              <a href="#fdmn-16" class="fdmn-chip"><b data-en="16">১৬</b><span data-en="16 APBn">১৬ এপিবিএন</span></a>
-            </div>
-            <a href="#fdmn-updates" class="mega-link mt-2"><span class="mega-ico"><i data-lucide="bell"></i></span><span><b data-en="Camp Security Updates">ক্যাম্প নিরাপত্তা হালনাগাদ</b><small data-en="Latest news from the camps">ক্যাম্পের সর্বশেষ খবর</small></span></a>
-          </div>
-        </li>
-
         <!-- Services -->
         <li class="nav-item is-mega">
           <button type="button" class="nav-link nav-trigger" aria-expanded="false" aria-controls="menu-services">
@@ -213,7 +184,11 @@
             </div>
           </div>
         </li>
+      </ul>
 
+      <a href="#" class="nav-logo" aria-label="Armed Police Battalion, home"><img src="assets/img/apbn_logo.webp" width="250" height="316" alt="" /></a>
+
+      <ul class="nav-side">
         <!-- Media -->
         <li class="nav-item is-mega">
           <button type="button" class="nav-link nav-trigger" aria-expanded="false" aria-controls="menu-media">
@@ -263,6 +238,9 @@
             </div>
           </div>
         </li>
+        <li class="nav-login-item">
+          <a href="https://apeye.icicle.site/" class="nav-login" data-login-link><i data-lucide="log-in" class="h-4 w-4"></i><span data-en="Login">লগইন</span></a>
+        </li>
       </ul>
     </div>
 
@@ -295,7 +273,6 @@
 
       <nav class="drawer-body" aria-label="Mobile">
         <ul>
-          <li><a href="#" class="m-link is-current"><span data-en="Home">হোম</span></a></li>
           <li class="m-item">
             <button type="button" class="m-link" aria-expanded="false"><span data-en="About Us">আমাদের সম্পর্কে</span><i data-lucide="chevron-down" class="m-caret h-4 w-4"></i></button>
             <div class="m-sub-wrap">
@@ -329,21 +306,6 @@
                 <li><a href="#locations"><span data-en="Locations &amp; Map">অবস্থান ও মানচিত্র</span></a></li>
                 <li><a href="#hq"><span data-en="APBN Headquarters">এপিবিএন সদর দপ্তর</span></a></li>
                 <li><a href="#training"><span data-en="Training &amp; Drills">প্রশিক্ষণ ও মহড়া</span></a></li>
-              </ul>
-            </div>
-          </li>
-          <li class="m-item">
-            <button type="button" class="m-link m-link--accent" aria-expanded="false"><span data-en="FDMN">এফডিএমএন</span><i data-lucide="chevron-down" class="m-caret h-4 w-4"></i></button>
-            <div class="m-sub-wrap">
-              <ul class="m-sub">
-                <li><a href="#fdmn"><span data-en="FDMN Operations">এফডিএমএন কার্যক্রম</span></a></li>
-                <li class="m-chips">
-                  <a href="#fdmn-8"><b data-en="8">৮</b><span data-en="APBn">এপিবিএন</span></a>
-                  <a href="#fdmn-9"><b data-en="9">৯</b><span data-en="APBn">এপিবিএন</span></a>
-                  <a href="#fdmn-14"><b data-en="14">১৪</b><span data-en="APBn">এপিবিএন</span></a>
-                  <a href="#fdmn-16"><b data-en="16">১৬</b><span data-en="APBn">এপিবিএন</span></a>
-                </li>
-                <li><a href="#fdmn-updates"><span data-en="Camp Security Updates">ক্যাম্প নিরাপত্তা হালনাগাদ</span></a></li>
               </ul>
             </div>
           </li>
@@ -387,6 +349,7 @@
           </div>
           <a href="https://www.facebook.com/APBnHeadquarter" class="drawer-fb" target="_blank" rel="noopener" data-fb-link aria-label="APBN Facebook page"><i class="fa-brands fa-facebook-f"></i></a>
         </div>
+        <a href="https://apeye.icicle.site/" class="drawer-login" data-login-link><i data-lucide="log-in" class="h-5 w-5"></i><span data-en="Login">লগইন</span></a>
         <a href="tel:999" class="drawer-call"><i data-lucide="phone-call" class="h-5 w-5"></i><span data-en="Emergency: call 999">জরুরি সেবা: ৯৯৯</span></a>
       </div>
     </aside>
@@ -488,12 +451,11 @@
 
     <!-- ============ HEAD OF APBN ============ -->
     <section id="head" class="head-sec" aria-labelledby="headSecTitle">
-      <div class="head-bg" aria-hidden="true"><i class="head-glow"></i></div>
+      <!-- blurred parade photo moving slowly, with gold lights floating up (drawn by main.js) -->
+      <div class="head-bg" aria-hidden="true"><img class="head-photo" src="assets/img/heads/parade-blur.jpg" width="900" height="572" alt="" loading="lazy" /><i class="head-shade"></i><canvas class="head-lights" id="headLights"></canvas></div>
 
       <div class="head-grid mx-auto max-w-7xl px-4 sm:px-6">
         <figure class="head-portrait reveal">
-          <!-- engraved seal, as on government certificates, turning slowly behind him -->
-          <span class="seal" aria-hidden="true"><i class="seal-ring seal-ring--outer"></i><i class="seal-ring seal-ring--inner"></i></span>
           <img src="assets/img/heads/hasib-aziz-cut-1200.webp" srcset="assets/img/heads/hasib-aziz-cut-640.webp 640w, assets/img/heads/hasib-aziz-cut-1200.webp 1200w" sizes="(min-width: 1280px) 680px, (min-width: 1024px) 54vw, (min-width: 640px) 480px, 100vw" width="1200" height="1189" alt="Portrait of Hasib Aziz, BPM, in APBN uniform" loading="lazy" />
         </figure>
 
