@@ -26,25 +26,13 @@
     const slides = $$('.hero-slide', hero);
     const dots = $$('.hero-dot', hero);
     const playBtn = $('#heroPlay');
-    const now = $('#heroNow');
-    const total = $('#heroTotal');
-    const DELAY = 6500;
-    const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
-    const holds = new Set(); // what holds the slideshow for a moment: hover, keyboard focus, touch
+    const DELAY = 3000; // how long each photo has, including the slide itself (.6s in CSS)
+    const holds = new Set(); // what holds the slideshow for a moment: a hovered link, keyboard focus, touch
     let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let index = 0;
     let timer = null;
 
     hero.style.setProperty('--hero-delay', DELAY + 'ms');
-
-    const num = (n) => {
-      const s = String(n).padStart(2, '0');
-      return root.lang === 'en' ? s : s.replace(/\d/g, (d) => BN_DIGITS[d]);
-    };
-    const renderCount = () => {
-      if (now) now.textContent = num(index + 1);
-      if (total) total.textContent = '/ ' + num(slides.length);
-    };
 
     // restart the progress bar on the active dot while autoplay runs
     const setProgress = () => {
@@ -54,8 +42,7 @@
       dots[index].classList.add('is-running');
     };
 
-    const go = (i) => {
-      index = (i + slides.length) % slides.length;
+    const render = () => {
       slides.forEach((s, n) => {
         const on = n === index;
         s.classList.toggle('is-active', on);
@@ -67,15 +54,35 @@
         else d.removeAttribute('aria-current');
         d.classList.toggle('is-active', n === index);
       });
-      renderCount();
       setProgress();
     };
 
+    // dir 1 brings the new slide in from the right, -1 from the left
+    const go = (i, dir) => {
+      const next = (i + slides.length) % slides.length;
+      if (next === index) return;
+      slides.forEach((s) => s.classList.remove('is-entering', 'is-leaving'));
+      stage.style.setProperty('--dir', dir);
+      void stage.offsetWidth; // reflow so a slide used a moment ago can animate again
+      slides[index].classList.add('is-leaving');
+      slides[next].classList.add('is-entering');
+      index = next;
+      render();
+    };
+    slides.forEach((s) => s.addEventListener('animationend', (e) => {
+      if (e.target === s) s.classList.remove('is-entering', 'is-leaving');
+    }));
+
+    const advance = () => {
+      const img = $('img', slides[(index + 1) % slides.length]);
+      if (!img || img.complete) go(index + 1, 1); // on a slow connection, wait for the photo
+      else setProgress();
+    };
     const stop = () => { if (timer) clearInterval(timer); timer = null; setProgress(); };
     const start = () => {
       stop();
       if (paused || holds.size || document.hidden) return;
-      timer = setInterval(() => go(index + 1), DELAY);
+      timer = setInterval(advance, DELAY);
       setProgress();
     };
     const setPaused = (on) => {
@@ -86,19 +93,22 @@
     };
 
     $$('.hero-arrow', hero).forEach((btn) =>
-      btn.addEventListener('click', () => { go(index + Number(btn.dataset.dir)); start(); })
+      btn.addEventListener('click', () => { const dir = Number(btn.dataset.dir); go(index + dir, dir); start(); })
     );
-    dots.forEach((d, n) => d.addEventListener('click', () => { go(n); start(); }));
+    dots.forEach((d, n) => d.addEventListener('click', () => { go(n, n > index ? 1 : -1); start(); }));
     if (playBtn) {
       playBtn.addEventListener('click', () => {
-        holds.clear(); // an explicit play starts at once, even under the pointer
+        holds.clear(); // an explicit play starts at once
         setPaused(!paused);
       });
     }
 
     const hold = (key, on) => { if (on) holds.add(key); else holds.delete(key); start(); };
-    stage.addEventListener('mouseenter', () => hold('hover', true));
-    stage.addEventListener('mouseleave', () => hold('hover', false));
+    // the banner fills the screen, so only a hovered link holds it; otherwise it would hardly ever move
+    $$('.hero-slide a', hero).forEach((a) => {
+      a.addEventListener('mouseenter', () => hold('hover', true));
+      a.addEventListener('mouseleave', () => hold('hover', false));
+    });
     // keyboard focus holds the slideshow; mouse clicks on the controls do not
     stage.addEventListener('focusin', (e) => {
       if (e.target !== playBtn && e.target.matches(':focus-visible')) hold('focus', true);
@@ -110,9 +120,10 @@
     stage.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       const fromSlide = e.target.closest('.hero-slide');
-      go(index + (e.key === 'ArrowRight' ? 1 : -1));
+      const dir = e.key === 'ArrowRight' ? 1 : -1;
+      go(index + dir, dir);
       // the slide that had focus is now hidden: carry focus into the new one
-      if (fromSlide) { const first = $('a, button', slides[index]); if (first) first.focus(); }
+      if (fromSlide) { const first = $('a, button', slides[index]); if (first) first.focus({ preventScroll: true }); }
     });
 
     // touch swipe
@@ -121,41 +132,16 @@
     stage.addEventListener('touchend', (e) => {
       if (x0 === null) return;
       const dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 45) go(index + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 45) go(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
       x0 = null;
       hold('touch', false);
     });
+    stage.addEventListener('touchcancel', () => { x0 = null; hold('touch', false); });
 
     document.addEventListener('visibilitychange', start);
-    document.addEventListener('apbn:lang', renderCount);
 
-    go(0);
+    render();
     setPaused(paused);
-  }
-
-  /* ---------- Former heads timeline: scroll buttons ---------- */
-  const headsTrack = $('#headsTrack');
-  if (headsTrack) {
-    const former = headsTrack.closest('.former');
-    const scrollBtns = $$('[data-scroll]', former || document);
-    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const syncScroll = () => {
-      const max = headsTrack.scrollWidth - headsTrack.clientWidth - 2;
-      if (former) former.classList.toggle('is-scrollable', max > 0);
-      scrollBtns.forEach((b) => {
-        b.disabled = Number(b.dataset.scroll) < 0 ? headsTrack.scrollLeft <= 2 : headsTrack.scrollLeft >= max;
-      });
-    };
-    scrollBtns.forEach((b) => b.addEventListener('click', () => {
-      const card = $('.hc', headsTrack);
-      const step = card ? card.getBoundingClientRect().width + 16 : 200;
-      headsTrack.scrollBy({ left: Number(b.dataset.scroll) * step * 2, behavior: smooth ? 'smooth' : 'auto' });
-    }));
-    headsTrack.addEventListener('scroll', syncScroll, { passive: true });
-    // the track's width settles after the Tailwind CDN builds its styles, so watch the element itself
-    if ('ResizeObserver' in window) new ResizeObserver(syncScroll).observe(headsTrack);
-    else window.addEventListener('resize', syncScroll);
-    syncScroll();
   }
 
   /* ---------- Desktop menus (mega panels + dropdowns) ---------- */
