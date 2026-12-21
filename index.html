@@ -26,6 +26,7 @@
           colors: {
             navy:   { 950: '#071a30', 900: '#0b2140', 800: '#0f2b44', 700: '#062a45', 600: '#144061', 500: '#1b4f78' },
             forest: { 900: '#00382f', 800: '#00463b', 700: '#065446', 600: '#0d6b57', 100: '#e6efec' },
+            maroon: { 950: '#3d0914', 900: '#520c1b', 800: '#6d1225', 700: '#8c1a31', 100: '#f8eaed' },
             gold:   { 700: '#a8822f', 600: '#b28d3e', 500: '#c9a153', 400: '#e4bd63', 300: '#efd28f' },
             mist: '#f2f7fa',
           },
@@ -126,7 +127,7 @@
   </header>
 
   <!-- ============ MAIN NAVIGATION ============ -->
-  <nav id="mainNav" class="sticky top-0 z-40 bg-forest-800 text-white" aria-label="Main">
+  <nav id="mainNav" class="sticky top-0 z-40 text-white" aria-label="Main">
     <!-- Desktop bar -->
     <div class="nav-shell relative mx-auto hidden max-w-7xl items-stretch px-4 sm:px-6 lg:flex">
       <a href="#" class="nav-brand" aria-label="APBN home" tabindex="-1">
@@ -349,9 +350,9 @@
     <!-- Search panel -->
     <div id="searchPanel" class="search-panel" aria-hidden="true">
       <form class="mx-auto flex max-w-3xl items-center gap-3 px-4 py-4 sm:px-6" role="search" onsubmit="return false;">
-        <i data-lucide="search" class="h-5 w-5 shrink-0 text-forest-800"></i>
+        <i data-lucide="search" class="h-5 w-5 shrink-0 text-maroon-700"></i>
         <input id="searchInput" type="search" placeholder="Search services, notices, units…" class="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-0" />
-        <button type="submit" class="rounded bg-forest-800 px-5 py-2 text-sm font-medium text-white hover:bg-forest-700">Search</button>
+        <button type="submit" class="rounded bg-maroon-800 px-5 py-2 text-sm font-medium text-white hover:bg-maroon-700">Search</button>
         <button type="button" id="searchClose" class="grid h-9 w-9 place-items-center rounded text-slate-500 hover:bg-slate-100" aria-label="Close search">
           <i data-lucide="x" class="h-5 w-5"></i>
         </button>
