@@ -49,68 +49,13 @@
 <body class="bg-white font-sans text-slate-800 antialiased">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded focus:bg-gold-400 focus:px-4 focus:py-2 focus:text-navy-900">Skip to content</a>
 
-  <!-- ============ TOP BAR ============ -->
-  <header class="topbar text-[13px] text-white/90">
-    <div class="mx-auto flex h-10 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-      <div class="flex min-w-0 items-center gap-3">
-        <!-- Bangladesh flag -->
-        <svg class="h-[18px] w-[30px] shrink-0 rounded-[2px]" viewBox="0 0 10 6" aria-label="Bangladesh flag" role="img">
-          <rect width="10" height="6" fill="#006a4e" />
-          <circle cx="4.5" cy="3" r="2" fill="#f42a41" />
-        </svg>
-        <p class="truncate font-bn">
-          <span data-en="Government of the People's Republic of Bangladesh">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
-          <span class="mx-2 hidden text-white/40 sm:inline">|</span>
-          <span class="hidden sm:inline" data-en="Under the Ministry of Home Affairs">স্বরাষ্ট্র মন্ত্রণালয়ের অধীন</span>
-        </p>
-      </div>
-
-      <div class="flex shrink-0 items-center">
-        <div class="flex items-center gap-1.5 pr-3 sm:pr-4" role="group" aria-label="Language">
-          <button type="button" class="lang-btn is-active font-bn" data-lang="bn">বাংলা</button>
-          <span class="text-white/40">|</span>
-          <button type="button" class="lang-btn" data-lang="en">English</button>
-        </div>
-        <a href="tel:999" class="topbar-link border-l border-white/25">
-          <i data-lucide="phone" class="h-4 w-4"></i><span class="hidden md:inline">Emergency:</span> 999
-        </a>
-        <a href="https://www.facebook.com/APBnHeadquarter" class="topbar-link hidden border-l border-white/25 sm:flex" target="_blank" rel="noopener" data-fb-link aria-label="APBN Facebook page">
-          <i class="fa-brands fa-facebook text-[15px]"></i><span class="hidden xl:inline">Facebook</span>
-        </a>
-        <a href="#contact" class="topbar-link hidden border-l border-white/25 md:flex">
-          <i data-lucide="mail" class="h-4 w-4"></i> Contact
-        </a>
-
-        <!-- Accessibility -->
-        <div class="relative border-l border-white/25" id="a11yWrap">
-          <button type="button" id="a11yToggle" class="topbar-link" aria-haspopup="true" aria-expanded="false" aria-controls="a11yMenu">
-            <i data-lucide="person-standing" class="h-4 w-4"></i><span class="hidden lg:inline">Accessibility</span>
-            <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i>
-          </button>
-          <div id="a11yMenu" class="a11y-menu" role="menu">
-            <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Text size</p>
-            <div class="mb-3 grid grid-cols-3 gap-2">
-              <button type="button" class="a11y-btn" data-font="-1" aria-label="Decrease text size">A−</button>
-              <button type="button" class="a11y-btn" data-font="0" aria-label="Reset text size">A</button>
-              <button type="button" class="a11y-btn" data-font="1" aria-label="Increase text size">A+</button>
-            </div>
-            <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Display</p>
-            <button type="button" class="a11y-toggle" data-mode="contrast"><i data-lucide="contrast" class="h-4 w-4"></i> High contrast</button>
-            <button type="button" class="a11y-toggle" data-mode="grayscale"><i data-lucide="droplet-off" class="h-4 w-4"></i> Grayscale</button>
-            <button type="button" class="a11y-toggle" data-mode="links"><i data-lucide="underline" class="h-4 w-4"></i> Underline links</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
-
   <!-- ============ MAIN NAVIGATION: see-through over the banner, maroon once the page scrolls ============ -->
   <nav id="mainNav" class="sticky top-0 z-40 text-white" aria-label="Main">
     <!-- Desktop bar -->
     <div class="nav-shell relative mx-auto hidden h-full max-w-7xl px-4 sm:px-6 lg:grid">
       <ul class="nav-side">
         <li>
-          <a href="#" class="nav-link is-active"><i data-lucide="house" class="h-[18px] w-[18px]"></i><span data-en="Home">হোম</span></a>
+          <a href="#" class="nav-link is-active"><span data-en="Home">হোম</span></a>
         </li>
 
         <!-- About -->
@@ -305,8 +250,18 @@
         <li>
           <a href="#contact" class="nav-link"><span data-en="Contact">যোগাযোগ</span></a>
         </li>
-        <li>
-          <button type="button" class="search-open nav-link" aria-label="Search"><i data-lucide="search" class="h-5 w-5"></i></button>
+        <li class="nav-item">
+          <button type="button" class="nav-link nav-trigger" aria-expanded="false" aria-controls="menu-lang" aria-label="Language">
+            <!-- <i data-lucide="languages" class="h-5 w-5"></i> -->
+            <span data-en="Language">ভাষা</span>
+          </button>
+          <div id="menu-lang" class="dd dd--lang">
+            <p class="mega-heading"><span data-en="Language">ভাষা</span></p>
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button type="button" class="lang-btn is-active font-bn" data-lang="bn">বাংলা</button>
+              <button type="button" class="lang-btn" data-lang="en">English</button>
+            </div>
+          </div>
         </li>
       </ul>
     </div>
@@ -317,22 +272,9 @@
         <i data-lucide="menu" class="h-6 w-6"></i><span data-en="Menu">মেনু</span>
       </button>
       <a href="#" class="nav-logo" aria-label="Armed Police Battalion, home"><img src="assets/img/apbn_logo.webp" width="250" height="316" alt="" /></a>
-      <div class="flex items-center justify-end gap-1">
+      <div class="flex items-center justify-end">
         <a href="tel:999" class="m-icon" aria-label="Call 999"><i data-lucide="phone-call" class="h-5 w-5"></i></a>
-        <button type="button" class="search-open m-icon" aria-label="Search"><i data-lucide="search" class="h-5 w-5"></i></button>
       </div>
-    </div>
-
-    <!-- Search panel -->
-    <div id="searchPanel" class="search-panel" aria-hidden="true">
-      <form class="mx-auto flex max-w-3xl items-center gap-3 px-4 py-4 sm:px-6" role="search" onsubmit="return false;">
-        <i data-lucide="search" class="h-5 w-5 shrink-0 text-maroon-700"></i>
-        <input id="searchInput" type="search" placeholder="Search services, notices, units…" class="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-0" />
-        <button type="submit" class="rounded bg-maroon-800 px-5 py-2 text-sm font-medium text-white hover:bg-maroon-700">Search</button>
-        <button type="button" id="searchClose" class="grid h-9 w-9 place-items-center rounded text-slate-500 hover:bg-slate-100" aria-label="Close search">
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
-      </form>
     </div>
   </nav>
 
@@ -353,7 +295,7 @@
 
       <nav class="drawer-body" aria-label="Mobile">
         <ul>
-          <li><a href="#" class="m-link is-current"><span class="flex items-center gap-2.5"><i data-lucide="house" class="h-[18px] w-[18px]"></i><span data-en="Home">হোম</span></span></a></li>
+          <li><a href="#" class="m-link is-current"><span data-en="Home">হোম</span></a></li>
           <li class="m-item">
             <button type="button" class="m-link" aria-expanded="false"><span data-en="About Us">আমাদের সম্পর্কে</span><i data-lucide="chevron-down" class="m-caret h-4 w-4"></i></button>
             <div class="m-sub-wrap">
@@ -474,29 +416,28 @@
           <div class="hero-lines">
             <div class="hero-line is-active">
               <p class="hero-title" data-en="Steadfast in Discipline and Patriotism">শৃঙ্খলা ও দেশপ্রেমে অবিচল</p>
-              <a href="#history" class="btn-gold btn-sm"><span data-en="About APBN">আমাদের সম্পর্কে</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
             </div>
             <div class="hero-line">
               <p class="hero-title" data-en="Ready for Any Situation">যেকোনো পরিস্থিতিতে সদা প্রস্তুত</p>
-              <a href="#services" class="btn-gold btn-sm"><span data-en="Our Services">আমাদের সেবাসমূহ</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
             </div>
             <div class="hero-line">
               <p class="hero-title" data-en="Protecting the FDMN Camps">এফডিএমএন ক্যাম্পের নিরাপত্তায়</p>
-              <a href="#history-fdmn" class="btn-gold btn-sm"><span data-en="Read more">বিস্তারিত</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
             </div>
           </div>
         </div>
 
         <!-- Controls -->
-        <button type="button" class="hero-arrow hero-arrow--prev" data-dir="-1" aria-label="Previous slide"><i data-lucide="chevron-left"></i></button>
-        <button type="button" class="hero-arrow hero-arrow--next" data-dir="1" aria-label="Next slide"><i data-lucide="chevron-right"></i></button>
         <div class="hero-nav">
           <div class="hero-dots" id="heroDots" role="group" aria-label="Choose slide">
             <button type="button" class="hero-dot is-active" aria-controls="hero-s1" aria-label="Slide 1: Parade"><i class="hero-dot-bar"></i></button>
             <button type="button" class="hero-dot" aria-controls="hero-s2" aria-label="Slide 2: Law and order"><i class="hero-dot-bar"></i></button>
             <button type="button" class="hero-dot" aria-controls="hero-s3" aria-label="Slide 3: FDMN camps"><i class="hero-dot-bar"></i></button>
           </div>
-          <button type="button" class="hero-play" id="heroPlay" aria-label="Pause the slideshow"><i data-lucide="pause" class="hero-play-pause"></i><i data-lucide="play" class="hero-play-play"></i></button>
+          <div class="hero-btns">
+            <button type="button" class="hero-arrow" data-dir="-1" aria-label="Previous slide"><i data-lucide="chevron-left"></i></button>
+            <button type="button" class="hero-play" id="heroPlay" aria-label="Pause the slideshow"><i data-lucide="pause" class="hero-play-pause"></i><i data-lucide="play" class="hero-play-play"></i></button>
+            <button type="button" class="hero-arrow" data-dir="1" aria-label="Next slide"><i data-lucide="chevron-right"></i></button>
+          </div>
         </div>
       </div>
     </section>

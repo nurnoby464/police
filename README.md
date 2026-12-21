@@ -7,7 +7,7 @@ Static homepage for the Armed Police Battalion, built with HTML, Tailwind CSS (C
 ```
 index.html        Page markup (Tailwind utility classes + Tailwind config)
 css/style.css     Custom components, slider effects, accessibility modes
-js/main.js        Slider, menus, search, language switch, accessibility tools
+js/main.js        Slider, menus, language switch
 assets/img/       Official logo, favicons, header and banner photos, head of APBN portrait, menu, section and gallery photos
 ```
 
@@ -17,9 +17,8 @@ assets/img/       Official logo, favicons, header and banner photos, head of APB
 - History and establishment timeline, with sources
 - Photo gallery with group filters and a full-screen viewer (arrow keys, swipe)
 - Hover dropdown menus, collapsible mobile menu, sticky navigation
-- বাংলা / English language switch
-- Accessibility menu: text size, high contrast, grayscale, underlined links
-- Search panel, back-to-top button, scroll-in animations
+- বাংলা / English language switch (in the large-screen navbar dropdown and mobile drawer)
+- Back-to-top button, scroll-in animations
 
 ## Run locally
 

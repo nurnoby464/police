@@ -105,11 +105,6 @@
     }
 
     const hold = (key, on) => { if (on) holds.add(key); else holds.delete(key); start(); };
-    // the banner fills the screen, so only a hovered link holds it; otherwise it would hardly ever move
-    $$('.hero-line a', hero).forEach((a) => {
-      a.addEventListener('mouseenter', () => hold('hover', true));
-      a.addEventListener('mouseleave', () => hold('hover', false));
-    });
     // keyboard focus holds the slideshow; mouse clicks on the controls do not
     stage.addEventListener('focusin', (e) => {
       if (e.target !== playBtn && e.target.matches(':focus-visible')) hold('focus', true);
@@ -120,11 +115,8 @@
 
     stage.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      const fromLine = e.target.closest('.hero-line');
       const dir = e.key === 'ArrowRight' ? 1 : -1;
       go(index + dir, dir);
-      // the line that had focus is now hidden: carry focus into the new one
-      if (fromLine) { const link = $('a', lines[index]); if (link) link.focus({ preventScroll: true }); }
     });
 
     // touch swipe
@@ -198,6 +190,7 @@
       if (!item.contains(e.relatedTarget)) setNavItem(item, false);
     });
     $$('.mega a, .dd a', item).forEach((a) => a.addEventListener('click', () => setNavItem(item, false)));
+    $$('.dd .lang-btn', item).forEach((b) => b.addEventListener('click', () => { setNavItem(item, false); trigger.focus(); }));
   });
 
   /* ---------- Mobile drawer ---------- */
@@ -259,60 +252,6 @@
     window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) closeDrawer(false); });
   }
 
-  /* ---------- Search panel ---------- */
-  const searchPanel = $('#searchPanel');
-  const searchInput = $('#searchInput');
-  const openSearch = () => {
-    searchPanel.classList.add('is-open');
-    searchPanel.setAttribute('aria-hidden', 'false');
-    setTimeout(() => searchInput.focus(), 50);
-  };
-  const closeSearch = () => {
-    searchPanel.classList.remove('is-open');
-    searchPanel.setAttribute('aria-hidden', 'true');
-  };
-  $$('.search-open').forEach((b) =>
-    b.addEventListener('click', () => (searchPanel.classList.contains('is-open') ? closeSearch() : openSearch()))
-  );
-  $('#searchClose').addEventListener('click', closeSearch);
-
-  /* ---------- Accessibility menu ---------- */
-  const a11yToggle = $('#a11yToggle');
-  const a11yMenu = $('#a11yMenu');
-  const closeA11y = () => { a11yMenu.classList.remove('is-open'); a11yToggle.setAttribute('aria-expanded', 'false'); };
-
-  a11yToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const open = a11yMenu.classList.toggle('is-open');
-    a11yToggle.setAttribute('aria-expanded', String(open));
-  });
-  a11yMenu.addEventListener('click', (e) => e.stopPropagation());
-
-  // text size: 4 steps down/up from 100%
-  let fontStep = Number(store.get('apbn-font', 0)) || 0;
-  const applyFont = () => { root.style.fontSize = fontStep ? `${100 + fontStep * 10}%` : ''; };
-  $$('[data-font]').forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const d = Number(btn.dataset.font);
-      fontStep = d === 0 ? 0 : Math.max(-2, Math.min(4, fontStep + d));
-      store.set('apbn-font', fontStep);
-      applyFont();
-    })
-  );
-  applyFont();
-
-  $$('.a11y-toggle').forEach((btn) => {
-    const cls = `a11y-${btn.dataset.mode}`;
-    const key = `apbn-${btn.dataset.mode}`;
-    const set = (on) => { root.classList.toggle(cls, on); btn.classList.toggle('is-on', on); btn.setAttribute('aria-pressed', String(on)); };
-    set(store.get(key, '0') === '1');
-    btn.addEventListener('click', () => {
-      const on = !root.classList.contains(cls);
-      set(on);
-      store.set(key, on ? '1' : '0');
-    });
-  });
-
   /* ---------- Language toggle (বাংলা / English) ---------- */
   const translatable = $$('[data-en]');
   translatable.forEach((el) => { el.dataset.bn = el.innerHTML; });
@@ -332,12 +271,10 @@
 
   /* ---------- Global close handlers ---------- */
   document.addEventListener('click', (e) => {
-    if (!$('#a11yWrap').contains(e.target)) closeA11y();
-    if (!e.target.closest('#searchPanel') && !e.target.closest('.search-open')) closeSearch();
     if (!e.target.closest('#mainNav .nav-item')) closeNav();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { closeA11y(); closeSearch(); closeNav(); }
+    if (e.key === 'Escape') closeNav();
   });
 
   /* ---------- Sticky nav: see-through at the top, maroon after scrolling; back to top ---------- */
