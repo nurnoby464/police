@@ -72,6 +72,9 @@
         <a href="tel:999" class="topbar-link border-l border-white/25">
           <i data-lucide="phone" class="h-4 w-4"></i><span class="hidden md:inline">Emergency:</span> 999
         </a>
+        <a href="https://www.facebook.com/APBnHeadquarter" class="topbar-link hidden border-l border-white/25 sm:flex" target="_blank" rel="noopener" data-fb-link aria-label="APBN Facebook page">
+          <i class="fa-brands fa-facebook text-[15px]"></i><span class="hidden xl:inline">Facebook</span>
+        </a>
         <a href="#contact" class="topbar-link hidden border-l border-white/25 md:flex">
           <i data-lucide="mail" class="h-4 w-4"></i> Contact
         </a>
@@ -119,110 +122,236 @@
         <span class="slogan-slash" aria-hidden="true"></span>
       </div>
 
-      <button type="button" id="menuToggle" class="grid h-11 w-11 place-items-center rounded-md bg-forest-800 text-white lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-        <i data-lucide="menu" class="h-6 w-6"></i>
-      </button>
     </div>
   </header>
 
   <!-- ============ MAIN NAVIGATION ============ -->
-  <nav id="mainNav" class="sticky top-0 z-40 bg-forest-800 text-white transition-shadow" aria-label="Main">
-    <div class="mx-auto hidden max-w-7xl items-stretch justify-between px-4 sm:px-6 lg:flex">
+  <nav id="mainNav" class="sticky top-0 z-40 bg-forest-800 text-white" aria-label="Main">
+    <!-- Desktop bar -->
+    <div class="nav-shell relative mx-auto hidden max-w-7xl items-stretch px-4 sm:px-6 lg:flex">
+      <a href="#" class="nav-brand" aria-label="APBN home" tabindex="-1">
+        <img src="assets/img/logo.svg" alt="" class="h-9 w-auto" />
+      </a>
+
       <ul class="flex flex-1 items-stretch justify-between">
-        <li><a href="#" class="nav-link is-active"><i data-lucide="house" class="h-[18px] w-[18px]"></i> Home</a></li>
-        <li class="nav-item">
-          <a href="#about" class="nav-link" aria-haspopup="true">About APBN <i data-lucide="chevron-down" class="h-4 w-4"></i></a>
-          <ul class="dropdown">
-            <li><a href="#about">History &amp; Background</a></li>
-            <li><a href="#about">Mission &amp; Vision</a></li>
-            <li><a href="#about">Organogram</a></li>
-            <li><a href="#about">Roles &amp; Responsibilities</a></li>
-            <li><a href="#about">Achievements</a></li>
-          </ul>
+        <li>
+          <a href="#" class="nav-link is-active"><i data-lucide="house" class="h-[18px] w-[18px]"></i><span data-en="Home">হোম</span></a>
         </li>
-        <li><a href="#leadership" class="nav-link">Leadership</a></li>
-        <li class="nav-item">
-          <a href="#units" class="nav-link" aria-haspopup="true">Units <i data-lucide="chevron-down" class="h-4 w-4"></i></a>
-          <ul class="dropdown">
-            <li><a href="#units">Battalion Headquarters</a></li>
-            <li><a href="#units">Units &amp; Deployment</a></li>
-            <li><a href="#units">Special Security Units</a></li>
-            <li><a href="#units">Training Centre</a></li>
-            <li><a href="#units">Unit Directory</a></li>
-          </ul>
+
+        <!-- About -->
+        <li class="nav-item is-mega">
+          <button type="button" class="nav-link nav-trigger" aria-expanded="false" aria-controls="menu-about">
+            <span data-en="About Us">আমাদের সম্পর্কে</span><i data-lucide="chevron-down" class="nav-caret h-4 w-4"></i>
+          </button>
+          <div id="menu-about" class="mega">
+            <div class="grid grid-cols-[1fr_1fr_16rem] gap-7 xl:grid-cols-[1fr_1fr_19rem]">
+              <div>
+                <p class="mega-heading" data-en="About APBN">এপিবিএন পরিচিতি</p>
+                <ul class="mega-list">
+                  <li><a href="#history" class="mega-link"><span class="mega-ico"><i data-lucide="landmark"></i></span><span><b data-en="History &amp; Establishment">ইতিহাস ও প্রতিষ্ঠা</b><small data-en="When and how APBN began">কখন ও কীভাবে এপিবিএনের যাত্রা শুরু</small></span></a></li>
+                  <li><a href="#mission" class="mega-link"><span class="mega-ico"><i data-lucide="target"></i></span><span><b data-en="Mission">মিশন</b><small data-en="Our purpose and commitment">আমাদের লক্ষ্য ও অঙ্গীকার</small></span></a></li>
+                  <li><a href="#vision" class="mega-link"><span class="mega-ico"><i data-lucide="eye"></i></span><span><b data-en="Vision">ভিশন</b><small data-en="Where we are heading">ভবিষ্যতের পথনির্দেশ</small></span></a></li>
+                  <li><a href="#organogram" class="mega-link"><span class="mega-ico"><i data-lucide="network"></i></span><span><b data-en="Organogram">সাংগঠনিক কাঠামো</b><small data-en="Command and administrative structure">কমান্ড ও প্রশাসনিক কাঠামো</small></span></a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="mega-heading" data-en="Duties &amp; Recognition">দায়িত্ব ও স্বীকৃতি</p>
+                <ul class="mega-list">
+                  <li><a href="#functions" class="mega-link"><span class="mega-ico"><i data-lucide="clipboard-list"></i></span><span><b data-en="Roles &amp; Functions">দায়িত্ব ও কার্যাবলি</b><small data-en="What APBN is responsible for">এপিবিএনের দায়িত্বের পরিধি</small></span></a></li>
+                  <li><a href="#awards" class="mega-link"><span class="mega-ico"><i data-lucide="award"></i></span><span><b data-en="Awards &amp; Honours">পুরস্কার ও সম্মাননা</b><small data-en="BPM, PPM and other honours">বিপিএম, পিপিএম ও অন্যান্য সম্মাননা</small></span></a></li>
+                  <li><a href="#citizen-charter" class="mega-link"><span class="mega-ico"><i data-lucide="file-check"></i></span><span><b data-en="Citizen Charter">সিটিজেন চার্টার</b><small data-en="Our service promise to citizens">নাগরিকদের প্রতি সেবার প্রতিশ্রুতি</small></span></a></li>
+                  <li><a href="#rti" class="mega-link"><span class="mega-ico"><i data-lucide="info"></i></span><span><b data-en="Right to Information">তথ্য অধিকার</b><small data-en="Request information from APBN">তথ্য প্রাপ্তির আবেদন</small></span></a></li>
+                </ul>
+              </div>
+              <a href="#history" class="mega-feature">
+                <img src="assets/img/menu/about.jpg" alt="" loading="lazy" />
+                <span class="mega-feature-body">
+                  <span class="mega-feature-kicker" data-en="Discipline • Security • Service">শৃঙ্খলা • নিরাপত্তা • সেবা</span>
+                  <span class="mega-feature-title" data-en="Our journey of service">সেবার পথে আমাদের পথচলা</span>
+                  <span class="mega-feature-cta"><span data-en="Read our history">ইতিহাস পড়ুন</span><i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+                </span>
+              </a>
+            </div>
+          </div>
         </li>
+
+        <!-- Leadership -->
         <li class="nav-item">
-          <a href="#services" class="nav-link" aria-haspopup="true">Public Services <i data-lucide="chevron-down" class="h-4 w-4"></i></a>
-          <ul class="dropdown">
-            <li><a href="#services">Legal Assistance</a></li>
-            <li><a href="#services">Public Inquiry</a></li>
-            <li><a href="#services">Citizen Support</a></li>
-            <li><a href="#services">Lodge a Complaint</a></li>
-            <li><a href="#services">Lost &amp; Found</a></li>
-          </ul>
+          <button type="button" class="nav-link nav-trigger" aria-expanded="false" aria-controls="menu-leadership">
+            <span data-en="Leadership">নেতৃত্ব</span><i data-lucide="chevron-down" class="nav-caret h-4 w-4"></i>
+          </button>
+          <div id="menu-leadership" class="dd">
+            <ul class="mega-list">
+              <li><a href="#head" class="mega-link"><span class="mega-ico"><i data-lucide="user"></i></span><span><b data-en="Head of APBN">এপিবিএন প্রধান</b><small data-en="Name, designation and profile">নাম, পদবি ও পরিচিতি</small></span></a></li>
+              <li><a href="#former-heads" class="mega-link"><span class="mega-ico"><i data-lucide="history"></i></span><span><b data-en="Former Heads">সাবেক প্রধানগণ</b><small data-en="Previous heads and their tenure">পূর্ববর্তী প্রধানগণ ও তাঁদের মেয়াদ</small></span></a></li>
+              <li><a href="#leadership" class="mega-link"><span class="mega-ico"><i data-lucide="quote"></i></span><span><b data-en="Message from the Head">প্রধানের বার্তা</b><small data-en="A word from the head of APBN">এপিবিএন প্রধানের শুভেচ্ছা বার্তা</small></span></a></li>
+              <li><a href="#officers" class="mega-link"><span class="mega-ico"><i data-lucide="users"></i></span><span><b data-en="Senior Officers">ঊর্ধ্বতন কর্মকর্তাবৃন্দ</b><small data-en="Officers at headquarters">সদর দপ্তরের কর্মকর্তাগণ</small></span></a></li>
+            </ul>
+          </div>
         </li>
-        <li><a href="#app" class="nav-link">Hello APBN App</a></li>
-        <li><a href="#news" class="nav-link">News &amp; Notices</a></li>
-        <li><a href="#gallery" class="nav-link">Gallery</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
+
+        <!-- Battalions -->
+        <li class="nav-item is-mega">
+          <button type="button" class="nav-link nav-trigger" aria-expanded="false" aria-controls="menu-battalions">
+            <span data-en="Battalions">ব্যাটালিয়ন</span><i data-lucide="chevron-down" class="nav-caret h-4 w-4"></i>
+          </button>
+          <div id="menu-battalions" class="mega">
+            <div class="grid grid-cols-[1fr_1.1fr_16rem] gap-7 xl:grid-cols-[1fr_1.1fr_19rem]">
+              <div>
+                <p class="mega-heading" data-en="Battalions">ব্যাটালিয়নসমূহ</p>
+                <ul class="mega-list">
+                  <li><a href="#units" class="mega-link"><span class="mega-ico"><i data-lucide="list"></i></span><span><b data-en="Battalion Directory">ব্যাটালিয়ন ডিরেক্টরি</b><small data-en="Every battalion and its contacts">সব ব্যাটালিয়নের তালিকা ও যোগাযোগ</small></span></a></li>
+                  <li><a href="#locations" class="mega-link"><span class="mega-ico"><i data-lucide="map-pin"></i></span><span><b data-en="Locations &amp; Map">অবস্থান ও মানচিত্র</b><small data-en="Where each battalion is based">কোন ব্যাটালিয়ন কোথায়</small></span></a></li>
+                  <li><a href="#hq" class="mega-link"><span class="mega-ico"><i data-lucide="building-2"></i></span><span><b data-en="APBN Headquarters">এপিবিএন সদর দপ্তর</b><small data-en="Command and administration">কমান্ড ও প্রশাসনিক কেন্দ্র</small></span></a></li>
+                  <li><a href="#training" class="mega-link"><span class="mega-ico"><i data-lucide="shield-check"></i></span><span><b data-en="Training &amp; Drills">প্রশিক্ষণ ও মহড়া</b><small data-en="Building professional skills">পেশাদার দক্ষতা উন্নয়ন</small></span></a></li>
+                </ul>
+              </div>
+              <div class="fdmn-box">
+                <div class="relative z-10 flex items-start gap-3">
+                  <span class="fdmn-ico"><i data-lucide="tent"></i></span>
+                  <div>
+                    <p class="fdmn-kicker">FDMN</p>
+                    <p class="fdmn-title" data-en="FDMN Camp Security">এফডিএমএন ক্যাম্প নিরাপত্তা</p>
+                    <p class="fdmn-sub" data-en="Forcibly Displaced Myanmar Nationals">বলপূর্বক বাস্তুচ্যুত মিয়ানমার নাগরিক</p>
+                  </div>
+                </div>
+                <div class="relative z-10 mt-4 grid grid-cols-4 gap-2">
+                  <a href="#fdmn-8" class="fdmn-tile"><b data-en="8">৮</b><span data-en="APBn">এপিবিএন</span></a>
+                  <a href="#fdmn-9" class="fdmn-tile"><b data-en="9">৯</b><span data-en="APBn">এপিবিএন</span></a>
+                  <a href="#fdmn-14" class="fdmn-tile"><b data-en="14">১৪</b><span data-en="APBn">এপিবিএন</span></a>
+                  <a href="#fdmn-16" class="fdmn-tile"><b data-en="16">১৬</b><span data-en="APBn">এপিবিএন</span></a>
+                </div>
+                <a href="#fdmn" class="fdmn-more relative z-10"><span data-en="View FDMN operations">এফডিএমএন কার্যক্রম দেখুন</span><i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+              </div>
+              <a href="#units" class="mega-feature">
+                <img src="assets/img/menu/battalions.jpg" alt="" loading="lazy" />
+                <span class="mega-feature-body">
+                  <span class="mega-feature-kicker" data-en="Battalions">ব্যাটালিয়নসমূহ</span>
+                  <span class="mega-feature-title" data-en="Serving public safety nationwide">দেশজুড়ে জননিরাপত্তায় নিয়োজিত</span>
+                  <span class="mega-feature-cta"><span data-en="Open the directory">ডিরেক্টরি দেখুন</span><i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <!-- FDMN -->
+        <li class="nav-item">
+          <button type="button" class="nav-link nav-link--accent nav-trigger" aria-expanded="false" aria-controls="menu-fdmn">
+            <span data-en="FDMN">এফডিএমএন</span><i data-lucide="chevron-down" class="nav-caret h-4 w-4"></i>
+          </button>
+          <div id="menu-fdmn" class="dd">
+            <ul class="mega-list">
+              <li><a href="#fdmn" class="mega-link"><span class="mega-ico"><i data-lucide="tent"></i></span><span><b data-en="FDMN Operations">এফডিএমএন কার্যক্রম</b><small data-en="Keeping order and safety in the camps">ক্যাম্পে শৃঙ্খলা ও নিরাপত্তা রক্ষা</small></span></a></li>
+            </ul>
+            <p class="mega-heading mt-3 px-1" data-en="Deployed battalions">নিয়োজিত ব্যাটালিয়ন</p>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="#fdmn-8" class="fdmn-chip"><b data-en="8">৮</b><span data-en="8 APBn">৮ এপিবিএন</span></a>
+              <a href="#fdmn-9" class="fdmn-chip"><b data-en="9">৯</b><span data-en="9 APBn">৯ এপিবিএন</span></a>
+              <a href="#fdmn-14" class="fdmn-chip"><b data-en="14">১৪</b><span data-en="14 APBn">১৪ এপিবিএন</span></a>
+              <a href="#fdmn-16" class="fdmn-chip"><b data-en="16">১৬</b><span data-en="16 APBn">১৬ এপিবিএন</span></a>
+            </div>
+            <a href="#fdmn-updates" class="mega-link mt-2"><span class="mega-ico"><i data-lucide="bell"></i></span><span><b data-en="Camp Security Updates">ক্যাম্প নিরাপত্তা হালনাগাদ</b><small data-en="Latest news from the camps">ক্যাম্পের সর্বশেষ খবর</small></span></a>
+          </div>
+        </li>
+
+        <!-- Services -->
+        <li class="nav-item is-mega">
+          <button type="button" class="nav-link nav-trigger" aria-expanded="false" aria-controls="menu-services">
+            <span data-en="Services">সেবাসমূহ</span><i data-lucide="chevron-down" class="nav-caret h-4 w-4"></i>
+          </button>
+          <div id="menu-services" class="mega">
+            <div class="grid grid-cols-[1fr_17rem] gap-7 xl:grid-cols-[1fr_19rem]">
+              <div>
+                <p class="mega-heading" data-en="What APBN provides">এপিবিএন যে সেবা দেয়</p>
+                <ul class="mega-list grid-cols-2 gap-x-4">
+                  <li><a href="#services" class="mega-link"><span class="mega-ico"><i data-lucide="building"></i></span><span><b data-en="Key Installation Security">গুরুত্বপূর্ণ স্থাপনার নিরাপত্তা</b><small data-en="Protecting KPIs and state facilities">কেপিআই ও রাষ্ট্রীয় স্থাপনার সুরক্ষা</small></span></a></li>
+                  <li><a href="#services" class="mega-link"><span class="mega-ico"><i data-lucide="scale"></i></span><span><b data-en="Law &amp; Order Support">আইনশৃঙ্খলা রক্ষায় সহায়তা</b><small data-en="Helping police keep the peace">শান্তি ও শৃঙ্খলা রক্ষায় পুলিশকে সহায়তা</small></span></a></li>
+                  <li><a href="#services" class="mega-link"><span class="mega-ico"><i data-lucide="vote"></i></span><span><b data-en="Elections &amp; State Events">নির্বাচন ও রাষ্ট্রীয় অনুষ্ঠান</b><small data-en="Security for polls, festivals and big events">নির্বাচন, উৎসব ও বড় আয়োজনের নিরাপত্তা</small></span></a></li>
+                  <li><a href="#services" class="mega-link"><span class="mega-ico"><i data-lucide="shield"></i></span><span><b data-en="Riot Control">দাঙ্গা দমন</b><small data-en="Trained crowd-control teams">প্রশিক্ষিত দাঙ্গা নিয়ন্ত্রণ দল</small></span></a></li>
+                  <li><a href="#services" class="mega-link"><span class="mega-ico"><i data-lucide="dog"></i></span><span><b data-en="Dog Squad (K9)">ডগ স্কোয়াড (কে-৯)</b><small data-en="Trained detection dogs">প্রশিক্ষিত শনাক্তকারী কুকুর দল</small></span></a></li>
+                  <li><a href="#fdmn" class="mega-link"><span class="mega-ico"><i data-lucide="tent"></i></span><span><b data-en="FDMN Camp Security">এফডিএমএন ক্যাম্প নিরাপত্তা</b><small data-en="Order and safety in Rohingya camps">রোহিঙ্গা ক্যাম্পে শৃঙ্খলা ও সুরক্ষা</small></span></a></li>
+                </ul>
+              </div>
+              <div class="mega-aside">
+                <p class="mega-heading" data-en="Citizen services">নাগরিক সেবা</p>
+                <ul class="mega-mini">
+                  <li><a href="#services"><i data-lucide="gavel"></i><span data-en="Legal Assistance">আইনি সহায়তা</span></a></li>
+                  <li><a href="#services"><i data-lucide="circle-help"></i><span data-en="Public Inquiry">জনসাধারণের জিজ্ঞাসা</span></a></li>
+                  <li><a href="#services"><i data-lucide="message-square-warning"></i><span data-en="Lodge a Complaint">অভিযোগ দাখিল</span></a></li>
+                  <li><a href="#app"><i data-lucide="smartphone"></i><span data-en="Hello APBN App">হেলো এপিবিএন অ্যাপ</span><em class="mega-badge" data-en="App">অ্যাপ</em></a></li>
+                </ul>
+                <a href="tel:999" class="mega-call">
+                  <span class="mega-call-ico"><i data-lucide="phone-call"></i></span>
+                  <span><small data-en="Emergency, any time">জরুরি প্রয়োজনে যেকোনো সময়</small><b data-en="Call 999">কল করুন ৯৯৯</b></span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- Media -->
+        <li class="nav-item is-mega">
+          <button type="button" class="nav-link nav-trigger" aria-expanded="false" aria-controls="menu-media">
+            <span data-en="Media">মিডিয়া</span><i data-lucide="chevron-down" class="nav-caret h-4 w-4"></i>
+          </button>
+          <div id="menu-media" class="mega">
+            <div class="grid grid-cols-[1fr_1.35fr] gap-8">
+              <div>
+                <p class="mega-heading" data-en="Media centre">মিডিয়া সেন্টার</p>
+                <ul class="mega-list grid-cols-2 gap-x-3">
+                  <li><a href="#gallery" class="mega-link mega-link--compact"><span class="mega-ico"><i data-lucide="images"></i></span><b data-en="Photo Gallery">ফটো গ্যালারি</b></a></li>
+                  <li><a href="#videos" class="mega-link mega-link--compact"><span class="mega-ico"><i data-lucide="clapperboard"></i></span><b data-en="Video Gallery">ভিডিও গ্যালারি</b></a></li>
+                  <li><a href="#news" class="mega-link mega-link--compact"><span class="mega-ico"><i data-lucide="newspaper"></i></span><b data-en="News &amp; Events">সংবাদ ও ইভেন্ট</b></a></li>
+                  <li><a href="#notices" class="mega-link mega-link--compact"><span class="mega-ico"><i data-lucide="megaphone"></i></span><b data-en="Notice Board">নোটিশ বোর্ড</b></a></li>
+                  <li><a href="#press" class="mega-link mega-link--compact"><span class="mega-ico"><i data-lucide="file-text"></i></span><b data-en="Press Releases">প্রেস রিলিজ</b></a></li>
+                  <li><a href="https://www.facebook.com/APBnHeadquarter" class="mega-link mega-link--compact" target="_blank" rel="noopener" data-fb-link><span class="mega-ico mega-ico--fb"><i class="fa-brands fa-facebook-f"></i></span><b data-en="Facebook Page">ফেসবুক পেজ</b></a></li>
+                </ul>
+              </div>
+              <div>
+                <div class="flex items-center gap-4">
+                  <p class="mega-heading flex-1" data-en="Latest photos">সাম্প্রতিক ছবি</p>
+                  <a href="#gallery" class="mega-more mb-3" data-gallery="all"><span data-en="View all">সব দেখুন</span><i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                  <a href="#gallery" class="mega-thumb" data-gallery="events"><img src="assets/img/menu/media-1.jpg" alt="" loading="lazy" /><span data-en="Award ceremony">পুরস্কার বিতরণ</span></a>
+                  <a href="#gallery" class="mega-thumb" data-gallery="training"><img src="assets/img/menu/media-2.jpg" alt="" loading="lazy" /><span data-en="K9 training">ডগ স্কোয়াড প্রশিক্ষণ</span></a>
+                  <a href="#gallery" class="mega-thumb" data-gallery="sports"><img src="assets/img/menu/media-3.jpg" alt="" loading="lazy" /><span data-en="Swimming championship">সাঁতার প্রতিযোগিতা</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <a href="#contact" class="nav-link"><span data-en="Contact">যোগাযোগ</span></a>
+        </li>
       </ul>
+
       <button type="button" class="search-open nav-link !px-4" aria-label="Search">
         <i data-lucide="search" class="h-5 w-5"></i>
       </button>
     </div>
 
     <!-- Mobile bar -->
-    <div class="flex items-center justify-between px-4 py-2 lg:hidden">
-      <span class="text-sm font-medium tracking-wide">Menu</span>
-      <button type="button" class="search-open grid h-9 w-9 place-items-center rounded hover:bg-white/10" aria-label="Search">
-        <i data-lucide="search" class="h-5 w-5"></i>
+    <div class="flex h-14 items-center justify-between gap-2 px-3 sm:px-5 lg:hidden">
+      <button type="button" id="menuToggle" class="m-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <i data-lucide="menu" class="h-6 w-6"></i><span data-en="Menu">মেনু</span>
       </button>
-    </div>
-
-    <!-- Mobile menu -->
-    <div id="mobileMenu" class="mobile-menu lg:hidden">
-      <ul class="divide-y divide-white/10 px-4 pb-4">
-        <li><a href="#" class="m-link text-gold-300"><span class="flex items-center gap-2"><i data-lucide="house" class="h-4 w-4"></i> Home</span></a></li>
-        <li class="m-item">
-          <button type="button" class="m-link w-full">About APBN <i data-lucide="chevron-down" class="m-caret h-4 w-4"></i></button>
-          <ul class="m-sub">
-            <li><a href="#about">History &amp; Background</a></li>
-            <li><a href="#about">Mission &amp; Vision</a></li>
-            <li><a href="#about">Organogram</a></li>
-            <li><a href="#about">Achievements</a></li>
-          </ul>
-        </li>
-        <li><a href="#leadership" class="m-link">Leadership</a></li>
-        <li class="m-item">
-          <button type="button" class="m-link w-full">Units <i data-lucide="chevron-down" class="m-caret h-4 w-4"></i></button>
-          <ul class="m-sub">
-            <li><a href="#units">Battalion Headquarters</a></li>
-            <li><a href="#units">Units &amp; Deployment</a></li>
-            <li><a href="#units">Training Centre</a></li>
-            <li><a href="#units">Unit Directory</a></li>
-          </ul>
-        </li>
-        <li class="m-item">
-          <button type="button" class="m-link w-full">Public Services <i data-lucide="chevron-down" class="m-caret h-4 w-4"></i></button>
-          <ul class="m-sub">
-            <li><a href="#services">Legal Assistance</a></li>
-            <li><a href="#services">Public Inquiry</a></li>
-            <li><a href="#services">Citizen Support</a></li>
-            <li><a href="#services">Lodge a Complaint</a></li>
-          </ul>
-        </li>
-        <li><a href="#app" class="m-link">Hello APBN App</a></li>
-        <li><a href="#news" class="m-link">News &amp; Notices</a></li>
-        <li><a href="#gallery" class="m-link">Gallery</a></li>
-        <li><a href="#contact" class="m-link">Contact</a></li>
-      </ul>
+      <a href="#" class="m-brand" tabindex="-1" aria-hidden="true">
+        <img src="assets/img/logo.svg" alt="" class="h-8 w-auto" /><span class="text-sm font-bold tracking-wide">APBN</span>
+      </a>
+      <div class="flex items-center gap-1">
+        <a href="tel:999" class="m-icon" aria-label="Call 999"><i data-lucide="phone-call" class="h-5 w-5"></i></a>
+        <button type="button" class="search-open m-icon" aria-label="Search"><i data-lucide="search" class="h-5 w-5"></i></button>
+      </div>
     </div>
 
     <!-- Search panel -->
     <div id="searchPanel" class="search-panel" aria-hidden="true">
       <form class="mx-auto flex max-w-3xl items-center gap-3 px-4 py-4 sm:px-6" role="search" onsubmit="return false;">
         <i data-lucide="search" class="h-5 w-5 shrink-0 text-forest-800"></i>
-        <input id="searchInput" type="search" placeholder="Search services, notices, units…" class="flex-1 border-0 bg-transparent py-2 text-base text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-0" />
+        <input id="searchInput" type="search" placeholder="Search services, notices, units…" class="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-0" />
         <button type="submit" class="rounded bg-forest-800 px-5 py-2 text-sm font-medium text-white hover:bg-forest-700">Search</button>
         <button type="button" id="searchClose" class="grid h-9 w-9 place-items-center rounded text-slate-500 hover:bg-slate-100" aria-label="Close search">
           <i data-lucide="x" class="h-5 w-5"></i>
@@ -231,127 +360,224 @@
     </div>
   </nav>
 
+  <!-- ============ MOBILE DRAWER ============ -->
+  <div id="mobileMenu" class="drawer lg:hidden" aria-hidden="true">
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Main menu">
+      <div class="drawer-head">
+        <a href="#" class="flex min-w-0 items-center gap-3">
+          <img src="assets/img/logo.svg" alt="APBN emblem" class="h-11 w-auto shrink-0" />
+          <span class="min-w-0 leading-tight">
+            <span class="block truncate font-bn text-[17px] font-bold">আর্মড পুলিশ ব্যাটালিয়ন</span>
+            <span class="block text-[11px] tracking-wider text-white/75">ARMED POLICE BATTALION</span>
+          </span>
+        </a>
+        <button type="button" class="drawer-close" data-drawer-close aria-label="Close menu"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+
+      <nav class="drawer-body" aria-label="Mobile">
+        <ul>
+          <li><a href="#" class="m-link is-current"><span class="flex items-center gap-2.5"><i data-lucide="house" class="h-[18px] w-[18px]"></i><span data-en="Home">হোম</span></span></a></li>
+          <li class="m-item">
+            <button type="button" class="m-link" aria-expanded="false"><span data-en="About Us">আমাদের সম্পর্কে</span><i data-lucide="chevron-down" class="m-caret h-4 w-4"></i></button>
+            <div class="m-sub-wrap">
+              <ul class="m-sub">
+                <li><a href="#history"><span data-en="History &amp; Establishment">ইতিহাস ও প্রতিষ্ঠা</span></a></li>
+                <li><a href="#mission"><span data-en="Mission">মিশন</span></a></li>
+                <li><a href="#vision"><span data-en="Vision">ভিশন</span></a></li>
+                <li><a href="#organogram"><span data-en="Organogram">সাংগঠনিক কাঠামো</span></a></li>
+                <li><a href="#functions"><span data-en="Roles &amp; Functions">দায়িত্ব ও কার্যাবলি</span></a></li>
+                <li><a href="#awards"><span data-en="Awards &amp; Honours">পুরস্কার ও সম্মাননা</span></a></li>
+                <li><a href="#citizen-charter"><span data-en="Citizen Charter">সিটিজেন চার্টার</span></a></li>
+                <li><a href="#rti"><span data-en="Right to Information">তথ্য অধিকার</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="m-item">
+            <button type="button" class="m-link" aria-expanded="false"><span data-en="Leadership">নেতৃত্ব</span><i data-lucide="chevron-down" class="m-caret h-4 w-4"></i></button>
+            <div class="m-sub-wrap">
+              <ul class="m-sub">
+                <li><a href="#head"><span data-en="Head of APBN">এপিবিএন প্রধান</span></a></li>
+                <li><a href="#former-heads"><span data-en="Former Heads">সাবেক প্রধানগণ</span></a></li>
+                <li><a href="#leadership"><span data-en="Message from the Head">প্রধানের বার্তা</span></a></li>
+                <li><a href="#officers"><span data-en="Senior Officers">ঊর্ধ্বতন কর্মকর্তাবৃন্দ</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="m-item">
+            <button type="button" class="m-link" aria-expanded="false"><span data-en="Battalions">ব্যাটালিয়ন</span><i data-lucide="chevron-down" class="m-caret h-4 w-4"></i></button>
+            <div class="m-sub-wrap">
+              <ul class="m-sub">
+                <li><a href="#units"><span data-en="Battalion Directory">ব্যাটালিয়ন ডিরেক্টরি</span></a></li>
+                <li><a href="#locations"><span data-en="Locations &amp; Map">অবস্থান ও মানচিত্র</span></a></li>
+                <li><a href="#hq"><span data-en="APBN Headquarters">এপিবিএন সদর দপ্তর</span></a></li>
+                <li><a href="#training"><span data-en="Training &amp; Drills">প্রশিক্ষণ ও মহড়া</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="m-item">
+            <button type="button" class="m-link m-link--accent" aria-expanded="false"><span data-en="FDMN">এফডিএমএন</span><i data-lucide="chevron-down" class="m-caret h-4 w-4"></i></button>
+            <div class="m-sub-wrap">
+              <ul class="m-sub">
+                <li><a href="#fdmn"><span data-en="FDMN Operations">এফডিএমএন কার্যক্রম</span></a></li>
+                <li class="m-chips">
+                  <a href="#fdmn-8"><b data-en="8">৮</b><span data-en="APBn">এপিবিএন</span></a>
+                  <a href="#fdmn-9"><b data-en="9">৯</b><span data-en="APBn">এপিবিএন</span></a>
+                  <a href="#fdmn-14"><b data-en="14">১৪</b><span data-en="APBn">এপিবিএন</span></a>
+                  <a href="#fdmn-16"><b data-en="16">১৬</b><span data-en="APBn">এপিবিএন</span></a>
+                </li>
+                <li><a href="#fdmn-updates"><span data-en="Camp Security Updates">ক্যাম্প নিরাপত্তা হালনাগাদ</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="m-item">
+            <button type="button" class="m-link" aria-expanded="false"><span data-en="Services">সেবাসমূহ</span><i data-lucide="chevron-down" class="m-caret h-4 w-4"></i></button>
+            <div class="m-sub-wrap">
+              <ul class="m-sub">
+                <li><a href="#services"><span data-en="Key Installation Security">গুরুত্বপূর্ণ স্থাপনার নিরাপত্তা</span></a></li>
+                <li><a href="#services"><span data-en="Law &amp; Order Support">আইনশৃঙ্খলা রক্ষায় সহায়তা</span></a></li>
+                <li><a href="#services"><span data-en="Elections &amp; State Events">নির্বাচন ও রাষ্ট্রীয় অনুষ্ঠান</span></a></li>
+                <li><a href="#services"><span data-en="Riot Control">দাঙ্গা দমন</span></a></li>
+                <li><a href="#services"><span data-en="Dog Squad (K9)">ডগ স্কোয়াড (কে-৯)</span></a></li>
+                <li><a href="#services"><span data-en="Legal Assistance">আইনি সহায়তা</span></a></li>
+                <li><a href="#services"><span data-en="Public Inquiry">জনসাধারণের জিজ্ঞাসা</span></a></li>
+                <li><a href="#services"><span data-en="Lodge a Complaint">অভিযোগ দাখিল</span></a></li>
+                <li><a href="#app"><span data-en="Hello APBN App">হেলো এপিবিএন অ্যাপ</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="m-item">
+            <button type="button" class="m-link" aria-expanded="false"><span data-en="Media">মিডিয়া</span><i data-lucide="chevron-down" class="m-caret h-4 w-4"></i></button>
+            <div class="m-sub-wrap">
+              <ul class="m-sub">
+                <li><a href="#gallery"><span data-en="Photo Gallery">ফটো গ্যালারি</span></a></li>
+                <li><a href="#videos"><span data-en="Video Gallery">ভিডিও গ্যালারি</span></a></li>
+                <li><a href="#news"><span data-en="News &amp; Events">সংবাদ ও ইভেন্ট</span></a></li>
+                <li><a href="#notices"><span data-en="Notice Board">নোটিশ বোর্ড</span></a></li>
+                <li><a href="#press"><span data-en="Press Releases">প্রেস রিলিজ</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="#contact" class="m-link"><span data-en="Contact">যোগাযোগ</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="drawer-foot">
+        <div class="flex items-center justify-between gap-3">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active font-bn" data-lang="bn">বাংলা</button>
+            <button type="button" class="lang-btn" data-lang="en">English</button>
+          </div>
+          <a href="https://www.facebook.com/APBnHeadquarter" class="drawer-fb" target="_blank" rel="noopener" data-fb-link aria-label="APBN Facebook page"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+        <a href="tel:999" class="drawer-call"><i data-lucide="phone-call" class="h-5 w-5"></i><span data-en="Emergency: call 999">জরুরি সেবা: ৯৯৯</span></a>
+      </div>
+    </aside>
+  </div>
+
   <main id="main">
-    <!-- ============ HERO SLIDER ============ -->
-    <section id="hero" class="relative h-[540px] overflow-hidden bg-navy-900 sm:h-[500px] lg:h-[470px] xl:h-[500px]" aria-roledescription="carousel" aria-label="Highlights">
+    <!-- ============ BANNER: slider + head of APBN ============ -->
+    <section id="hero" class="hero" aria-label="Banner">
+      <div class="hero-grid">
 
-      <!-- Slide 1: photo -->
-      <div class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 4">
-        <div class="absolute inset-0">
-          <img src="assets/img/hero-1.jpg" alt="" class="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-md" aria-hidden="true" />
-          <img src="assets/img/hero-1.jpg" alt="APBN officers standing in formation in front of the headquarters" class="hero-photo kb" />
-          <div class="hero-shade"></div>
-        </div>
-        <div class="relative mx-auto flex h-full max-w-7xl items-end px-5 pb-24 sm:items-center sm:px-20 sm:pb-0">
-          <div class="slide-anim max-w-xl">
-            <h2 class="hero-title" data-en="Safeguarding the Nation, Serving the People">জননিরাপত্তা ও <br class="hidden sm:block" />জনসেবায় অঙ্গীকারবদ্ধ</h2>
-            <p class="hero-sub">Committed to Public Safety and Service</p>
-            <div class="hero-actions">
-              <a href="#services" class="btn-gold"><i data-lucide="users" class="h-5 w-5"></i> Public Services <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
-              <a href="#contact" class="btn-outline"><i data-lucide="phone" class="h-5 w-5"></i> Contact APBN</a>
-            </div>
-          </div>
-        </div>
-      </div>
+        <!-- Slider -->
+        <div class="hero-stage" aria-roledescription="carousel" aria-label="Highlights">
 
-      <!-- Slide 2: app -->
-      <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
-        <div class="absolute inset-0 bg-gradient-to-br from-forest-800 via-forest-900 to-navy-900">
-          <div class="hero-pattern"></div>
-          <div class="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gold-400/10 blur-2xl"></div>
-          <div class="absolute bottom-[-140px] right-[18%] h-80 w-80 rounded-full border-[40px] border-white/5"></div>
-        </div>
-        <div class="relative mx-auto flex h-full max-w-7xl items-center justify-between gap-10 px-5 sm:px-20">
-          <div class="slide-anim max-w-xl">
-            <span class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium uppercase tracking-widest text-gold-300"><i data-lucide="smartphone" class="h-4 w-4"></i> Hello APBN App</span>
-            <h2 class="hero-title" data-en="Every Service, Right in Your Hand">সেবা এখন <br class="hidden sm:block" />আপনার হাতের মুঠোয়</h2>
-            <p class="hero-sub">Faster, simpler access to APBN services</p>
-            <div class="hero-actions">
-              <a href="#app" class="btn-gold"><i data-lucide="download" class="h-5 w-5"></i> Download App <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
-              <a href="#app" class="btn-outline"><i data-lucide="info" class="h-5 w-5"></i> Learn More</a>
-            </div>
-          </div>
-          <div class="slide-art hidden shrink-0 md:block">
-            <div class="phone phone-lg">
-              <div class="phone-notch"></div>
-              <div class="phone-screen">
-                <img src="assets/img/logo.svg" alt="" class="mx-auto h-12 w-auto" />
-                <p class="mt-2 text-center text-base font-bold text-white">Hello APBN</p>
-                <div class="mt-4 grid grid-cols-2 gap-2.5 px-3">
-                  <span class="phone-tile"><i data-lucide="file-text"></i></span>
-                  <span class="phone-tile"><i data-lucide="bell"></i></span>
-                  <span class="phone-tile"><i data-lucide="map-pin"></i></span>
-                  <span class="phone-tile"><i data-lucide="message-square-more"></i></span>
-                </div>
+          <!-- Slide 1: parade -->
+          <div class="hero-slide is-active" id="hero-s1" role="group" aria-roledescription="slide" aria-label="1 of 3" style="--pos: 50% 40%; --pos-m: 50% 40%">
+            <img src="assets/img/banner/parade-1600.jpg" srcset="assets/img/banner/parade-900.jpg 900w, assets/img/banner/parade-1600.jpg 1600w" sizes="(min-width: 1280px) calc(100vw - 420px), (min-width: 1024px) calc(100vw - 360px), 100vw" width="1600" height="1016" alt="An APBN contingent marching with flags at a parade" class="hero-img" fetchpriority="high" />
+            <div class="hero-veil"></div>
+            <div class="hero-copy slide-anim">
+              <p class="hero-kicker"><i data-lucide="shield-check"></i><span data-en="A specialised unit of Bangladesh Police">বাংলাদেশ পুলিশের বিশেষায়িত ইউনিট</span></p>
+              <h2 class="hero-title" data-en="Steadfast in Discipline, Professionalism and Patriotism">শৃঙ্খলা, পেশাদারত্ব ও দেশপ্রেমে অবিচল</h2>
+              <p class="hero-sub" data-en="The Armed Police Battalion stands ready to keep the public safe and protect the nation's key installations.">জননিরাপত্তা নিশ্চিত করতে এবং রাষ্ট্রের গুরুত্বপূর্ণ স্থাপনা সুরক্ষায় আর্মড পুলিশ ব্যাটালিয়ন সদা প্রস্তুত।</p>
+              <div class="hero-actions">
+                <a href="#history" class="btn-gold"><span data-en="About APBN">আমাদের সম্পর্কে</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+                <a href="#mission" class="btn-ghost"><i data-lucide="target" class="h-4 w-4"></i> <span data-en="Mission &amp; Vision">মিশন ও ভিশন</span></a>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Slide 3: emergency -->
-      <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
-        <div class="absolute inset-0 bg-gradient-to-br from-navy-600 via-navy-900 to-navy-950">
-          <div class="hero-pattern"></div>
-        </div>
-        <div class="relative mx-auto flex h-full max-w-7xl items-center justify-between gap-10 px-5 sm:px-20">
-          <div class="slide-anim max-w-xl">
-            <span class="mb-4 inline-flex items-center gap-2 rounded-full bg-red-500/15 px-3 py-1 text-xs font-medium uppercase tracking-widest text-red-200"><i data-lucide="siren" class="h-4 w-4"></i> 24/7 Emergency</span>
-            <h2 class="hero-title" data-en="In an Emergency, Call 999">জরুরি প্রয়োজনে <br class="hidden sm:block" />কল করুন ৯৯৯</h2>
-            <p class="hero-sub">National Emergency Service — available round the clock</p>
-            <div class="hero-actions">
-              <a href="tel:999" class="btn-gold"><i data-lucide="phone-call" class="h-5 w-5"></i> Call 999</a>
-              <a href="#services" class="btn-outline"><i data-lucide="life-buoy" class="h-5 w-5"></i> Citizen Support</a>
-            </div>
-          </div>
-          <div class="slide-art hidden shrink-0 md:block">
-            <div class="emergency-ring">
-              <span></span><span></span><span></span>
-              <div class="relative z-10 text-center">
-                <i data-lucide="phone-call" class="mx-auto mb-1 h-10 w-10 text-navy-900"></i>
-                <p class="text-6xl font-black tracking-tight text-navy-900">999</p>
+          <!-- Slide 2: law and order -->
+          <div class="hero-slide" id="hero-s2" role="group" aria-roledescription="slide" aria-label="2 of 3" style="--pos: 50% 62%; --pos-m: 80% 60%">
+            <img src="assets/img/banner/riot-control-1600.jpg" srcset="assets/img/banner/riot-control-900.jpg 900w, assets/img/banner/riot-control-1600.jpg 1600w" sizes="(min-width: 1280px) calc(100vw - 420px), (min-width: 1024px) calc(100vw - 360px), 100vw" width="1600" height="1067" alt="APBN members with riot shields and helmets during a riot-control drill" class="hero-img" decoding="async" />
+            <div class="hero-veil"></div>
+            <div class="hero-copy slide-anim">
+              <p class="hero-kicker"><i data-lucide="siren"></i><span data-en="Law and order">আইনশৃঙ্খলা রক্ষা</span></p>
+              <h2 class="hero-title" data-en="Ready for Any Situation">যেকোনো পরিস্থিতিতে সদা প্রস্তুত</h2>
+              <p class="hero-sub" data-en="Riot control, protection of key point installations, and security for elections and state events.">দাঙ্গা দমন, গুরুত্বপূর্ণ স্থাপনা (কেপিআই) সুরক্ষা এবং নির্বাচন ও রাষ্ট্রীয় অনুষ্ঠানে নিরাপত্তা প্রদান।</p>
+              <div class="hero-actions">
+                <a href="#services" class="btn-gold"><span data-en="Our Services">আমাদের সেবাসমূহ</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+                <a href="tel:999" class="btn-ghost"><i data-lucide="phone-call" class="h-4 w-4"></i> <span data-en="Emergency 999">জরুরি ৯৯৯</span></a>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Slide 4: photo, wide crop -->
-      <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
-        <div class="absolute inset-0">
-          <img src="assets/img/hero-1.jpg" alt="APBN officers on parade" class="kb-alt absolute inset-0 h-full w-full object-cover object-[25%_30%]" />
-          <div class="absolute inset-0 bg-gradient-to-r from-navy-900/95 via-navy-900/70 to-navy-900/10"></div>
-        </div>
-        <div class="relative mx-auto flex h-full max-w-7xl items-end px-5 pb-24 sm:items-center sm:px-20 sm:pb-0">
-          <div class="slide-anim max-w-xl">
-            <h2 class="hero-title" data-en="Disciplined. Trained. Professional.">শৃঙ্খলা, নিরাপত্তা <br class="hidden sm:block" />ও সেবায় দৃঢ় প্রত্যয়ী</h2>
-            <p class="hero-sub">Steadfast in Discipline, Security and Service</p>
-            <div class="hero-actions">
-              <a href="#about" class="btn-gold"><i data-lucide="shield-check" class="h-5 w-5"></i> About APBN <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
-              <a href="#units" class="btn-outline"><i data-lucide="network" class="h-5 w-5"></i> Our Units</a>
+          <!-- Slide 3: FDMN camps -->
+          <div class="hero-slide" id="hero-s3" role="group" aria-roledescription="slide" aria-label="3 of 3" style="--pos: 50% 30%; --pos-m: 82% 30%">
+            <img src="assets/img/banner/on-duty-1600.jpg" srcset="assets/img/banner/on-duty-900.jpg 900w, assets/img/banner/on-duty-1600.jpg 1600w" sizes="(min-width: 1280px) calc(100vw - 420px), (min-width: 1024px) calc(100vw - 360px), 100vw" width="1600" height="1000" alt="APBN members in ceremonial uniform standing at attention" class="hero-img" decoding="async" />
+            <div class="hero-veil"></div>
+            <div class="hero-copy slide-anim">
+              <p class="hero-kicker"><i data-lucide="tent"></i><span data-en="FDMN camp security">এফডিএমএন ক্যাম্প নিরাপত্তা</span></p>
+              <h2 class="hero-title" data-en="Security and Humanitarian Support in FDMN Camps">এফডিএমএন ক্যাম্পে নিরাপত্তা ও মানবিক সহায়তা</h2>
+              <p class="hero-sub" data-en="8, 9, 14 and 16 APBn are deployed for security in the FDMN camps.">এফডিএমএন ক্যাম্পের নিরাপত্তায় নিয়োজিত ৮, ৯, ১৪ ও ১৬ এপিবিএন।</p>
+              <div class="hero-actions">
+                <a href="#fdmn" class="btn-gold"><span data-en="About FDMN">এফডিএমএন সম্পর্কে</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+                <ul class="hero-chips" aria-label="FDMN battalions">
+                  <li><a href="#fdmn-8"><b data-en="8">৮</b> <span data-en="APBn">এপিবিএন</span></a></li>
+                  <li><a href="#fdmn-9"><b data-en="9">৯</b> <span data-en="APBn">এপিবিএন</span></a></li>
+                  <li><a href="#fdmn-14"><b data-en="14">১৪</b> <span data-en="APBn">এপিবিএন</span></a></li>
+                  <li><a href="#fdmn-16"><b data-en="16">১৬</b> <span data-en="APBn">এপিবিএন</span></a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="hero-bar">
+            <p class="hero-count" aria-hidden="true"><b id="heroNow">০১</b><span id="heroTotal">/ ০৩</span></p>
+            <div class="hero-tabs" id="heroDots" role="group" aria-label="Choose slide">
+              <button type="button" class="hero-dot is-active" aria-controls="hero-s1" aria-label="Slide 1: Parade"><i class="hero-dot-bar"></i><span class="hero-dot-label" data-en="Parade">কুচকাওয়াজ</span></button>
+              <button type="button" class="hero-dot" aria-controls="hero-s2" aria-label="Slide 2: Law and order"><i class="hero-dot-bar"></i><span class="hero-dot-label" data-en="Law &amp; order">আইনশৃঙ্খলা</span></button>
+              <button type="button" class="hero-dot" aria-controls="hero-s3" aria-label="Slide 3: FDMN camps"><i class="hero-dot-bar"></i><span class="hero-dot-label" data-en="FDMN camps">এফডিএমএন</span></button>
+            </div>
+            <div class="hero-btns">
+              <button type="button" class="hero-arrow" data-dir="-1" aria-label="Previous slide"><i data-lucide="chevron-left"></i></button>
+              <button type="button" class="hero-play" id="heroPlay" aria-label="Pause the slideshow"><i data-lucide="pause" class="hero-play-pause"></i><i data-lucide="play" class="hero-play-play"></i></button>
+              <button type="button" class="hero-arrow" data-dir="1" aria-label="Next slide"><i data-lucide="chevron-right"></i></button>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Controls -->
-      <button type="button" class="hero-arrow left-2 sm:left-5" data-dir="-1" aria-label="Previous slide">
-        <i data-lucide="chevron-left" class="h-7 w-7"></i>
-      </button>
-      <button type="button" class="hero-arrow right-2 sm:right-5" data-dir="1" aria-label="Next slide">
-        <i data-lucide="chevron-right" class="h-7 w-7"></i>
-      </button>
-      <div class="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 gap-2.5" id="heroDots" role="tablist" aria-label="Choose slide">
-        <button type="button" class="hero-dot is-active" aria-label="Slide 1"></button>
-        <button type="button" class="hero-dot" aria-label="Slide 2"></button>
-        <button type="button" class="hero-dot" aria-label="Slide 3"></button>
-        <button type="button" class="hero-dot" aria-label="Slide 4"></button>
+        <!-- Head of APBN -->
+        <aside class="head-panel" aria-labelledby="headName">
+          <p class="head-kicker"><span data-en="Head of APBN">এপিবিএন প্রধান</span></p>
+          <figure class="head-figure is-photo">
+            <img src="assets/img/head-hasib-aziz.jpg" width="640" height="640" alt="Portrait of Hasib Aziz, BPM, in APBN uniform" />
+          </figure>
+          <div class="head-plate">
+            <h2 id="headName" class="head-name" data-en="Hasib Aziz, BPM">হাসিব আজিজ, বিপিএম</h2>
+            <p class="head-role" data-en="Additional Inspector General of Police">অতিরিক্ত আইজিপি</p>
+            <p class="head-unit" data-en="Chief, Armed Police Battalion">প্রধান, আর্মড পুলিশ ব্যাটালিয়ন</p>
+          </div>
+          <dl class="head-facts">
+            <div><dt data-en="Joined the police">পুলিশে যোগদান</dt><dd data-en="1995">১৯৯৫</dd></div>
+            <div><dt data-en="BCS (Police) batch">বিসিএস (পুলিশ)</dt><dd data-en="15th">১৫তম ব্যাচ</dd></div>
+            <div><dt data-en="Police Medal">পুলিশ পদক</dt><dd data-en="BPM">বিপিএম</dd></div>
+          </dl>
+          <div class="head-actions">
+            <a href="#leadership" class="btn-gold btn-sm"><i data-lucide="quote" class="h-4 w-4"></i> <span data-en="Message">বার্তা পড়ুন</span></a>
+            <a href="#head" class="btn-ghost btn-sm"><i data-lucide="user-round" class="h-4 w-4"></i> <span data-en="Profile">জীবনবৃত্তান্ত</span></a>
+          </div>
+          <a href="#former-heads" class="head-more"><span data-en="Former heads of APBN">সাবেক এপিবিএন প্রধানগণ</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        </aside>
+
       </div>
     </section>
 
     <!-- ============ QUICK SERVICES ============ -->
     <section id="services" class="bg-mist py-6 lg:py-7" aria-label="Quick services">
-      <div class="mx-auto grid max-w-7xl gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:gap-5">
+      <div class="mx-auto grid max-w-7xl gap-4 px-4 sm:grid-cols-2 sm:px-6 xl:grid-cols-4 xl:gap-5">
         <a href="#services" class="quick-card bg-[linear-gradient(135deg,#174a6e_0%,#0a3350_100%)]">
           <i data-lucide="scale" class="quick-icon"></i>
           <span class="flex-1">
@@ -384,6 +610,191 @@
           </span>
           <i data-lucide="arrow-right" class="quick-arrow"></i>
         </a>
+      </div>
+    </section>
+
+    <!-- ============ HISTORY ============ -->
+    <!-- Dates: the 1979 Ordinance and 2026 Act (bdlaws), The Daily Star (2010, 2020) and English Wikipedia (1975, 1976, 2011). Not yet confirmed by APBN. -->
+    <section id="history" class="hist-sec bg-mist" aria-labelledby="histTitle">
+      <div class="hist-grid mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="hist-head">
+          <p class="sec-kicker sec-kicker--start"><span data-en="Our journey">আমাদের পথচলা</span></p>
+          <h2 id="histTitle" class="sec-title" data-en="History &amp; Establishment">ইতিহাস ও প্রতিষ্ঠা</h2>
+          <p class="hist-lead" data-en="From rivers to airports and Rohingya camps: how the responsibilities of APBN have grown since 1975.">নদীপথ থেকে বিমানবন্দর ও রোহিঙ্গা ক্যাম্প: ১৯৭৫ সাল থেকে যেভাবে বেড়েছে এপিবিএনের দায়িত্ব।</p>
+        </div>
+
+        <div class="hist-side">
+          <figure class="hist-panel">
+            <img src="assets/img/about/history-flags-1000.jpg" srcset="assets/img/about/history-flags-600.jpg 600w, assets/img/about/history-flags-1000.jpg 1000w" sizes="(min-width: 1280px) 480px, (min-width: 1024px) 38vw, 100vw" width="1000" height="1250" alt="APBN contingent on parade under maroon battalion flags" loading="lazy" />
+            <figcaption class="hist-found">
+              <span class="hist-found-label" data-en="Established">প্রতিষ্ঠা</span>
+              <span class="hist-found-year" data-en="1975">১৯৭৫</span>
+              <span class="hist-found-row">
+                <span data-en="1 October">১ অক্টোবর</span>
+                <span class="hist-motto" data-en="Motto: Unbeatable">মূলমন্ত্র: অপরাজেয়</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="hist-body">
+          <ol class="hist-list">
+            <li class="hist-item">
+              <time class="hist-year" datetime="1975" data-en="1975">১৯৭৫</time>
+              <div class="hist-text">
+                <h3 data-en="The beginning">যাত্রা শুরু</h3>
+                <p data-en="On 1 October, APBN begins its journey as a specialised force of Bangladesh Police.">১ অক্টোবর বাংলাদেশ পুলিশের বিশেষায়িত বাহিনী হিসেবে এপিবিএনের যাত্রা শুরু হয়।</p>
+              </div>
+            </li>
+            <li class="hist-item">
+              <time class="hist-year" datetime="1976" data-en="1976">১৯৭৬</time>
+              <div class="hist-text">
+                <h3 data-en="River battalion">নদী ব্যাটালিয়ন</h3>
+                <p data-en="6 APBN is set up in Barishal as a river battalion.">বরিশালে নদী ব্যাটালিয়ন হিসেবে ৬ এপিবিএন গড়ে ওঠে।</p>
+              </div>
+            </li>
+            <li class="hist-item">
+              <time class="hist-year" datetime="1979" data-en="1979">১৯৭৯</time>
+              <div class="hist-text">
+                <h3 data-en="A law of its own">আইনি ভিত্তি</h3>
+                <p data-en="The Armed Police Battalions Ordinance is issued on 31 March. The same year 4 APBN is raised in Bogura.">৩১ মার্চ আর্মড পুলিশ ব্যাটালিয়ন অধ্যাদেশ জারি হয়। একই বছর বগুড়ায় ৪ এপিবিএন গঠিত হয়।</p>
+              </div>
+            </li>
+            <li class="hist-item">
+              <time class="hist-year" datetime="2010" data-en="2010">২০১০</time>
+              <div class="hist-text">
+                <h3 data-en="Airport security">বিমানবন্দরের নিরাপত্তা</h3>
+                <p data-en="In June, APBN is deployed to protect Hazrat Shahjalal International Airport.">জুন মাসে হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দরের নিরাপত্তায় এপিবিএন মোতায়েন হয়।</p>
+              </div>
+            </li>
+            <li class="hist-item">
+              <time class="hist-year" datetime="2011" data-en="2011">২০১১</time>
+              <div class="hist-text">
+                <h3 data-en="Women’s battalion">নারী ব্যাটালিয়ন</h3>
+                <p data-en="11 APBN, the first all-women battalion of the force, is launched on 21 June.">২১ জুন যাত্রা শুরু করে ১১ এপিবিএন, বাহিনীর প্রথম নারী ব্যাটালিয়ন।</p>
+              </div>
+            </li>
+            <li class="hist-item">
+              <time class="hist-year" datetime="2020" data-en="2020">২০২০</time>
+              <div class="hist-text">
+                <h3 data-en="FDMN camps">এফডিএমএন ক্যাম্প</h3>
+                <p data-en="14 and 16 APBN take over security inside the 34 Rohingya camps in Ukhiya and Teknaf, Cox’s Bazar.">কক্সবাজারের উখিয়া ও টেকনাফের ৩৪টি রোহিঙ্গা ক্যাম্পের ভেতরের নিরাপত্তার দায়িত্ব নেয় ১৪ ও ১৬ এপিবিএন।</p>
+              </div>
+            </li>
+            <li class="hist-item">
+              <time class="hist-year" datetime="2026" data-en="2026">২০২৬</time>
+              <div class="hist-text">
+                <h3 data-en="The new APBN Act">নতুন এপিবিএন আইন</h3>
+                <p data-en="On 15 September a new Act replaces the 1979 Ordinance and adds the power to investigate offences.">১৫ সেপ্টেম্বর নতুন আইন ১৯৭৯ সালের অধ্যাদেশের জায়গা নেয়; যুক্ত হয় অপরাধ তদন্তের ক্ষমতা।</p>
+              </div>
+            </li>
+          </ol>
+          <p class="sec-source"><i data-lucide="book-open"></i><span><span data-en="Sources:">সূত্র:</span> <a href="https://bdlaws.minlaw.gov.bd/act-593.html" target="_blank" rel="noopener" data-en="1979 Ordinance">১৯৭৯ সালের অধ্যাদেশ</a>, <a href="https://bdlaws.minlaw.gov.bd/act-1740.html" target="_blank" rel="noopener" data-en="2026 Act">২০২৬ সালের আইন</a>, <a href="https://www.thedailystar.net/news-detail-140929" target="_blank" rel="noopener" data-en="The Daily Star (2010)">দ্য ডেইলি স্টার (২০১০)</a>, <a href="https://www.thedailystar.net/city/news/armed-police-battalions-take-charge-rohingya-camps-coxs-bazar-1923689" target="_blank" rel="noopener" data-en="The Daily Star (2020)">দ্য ডেইলি স্টার (২০২০)</a>, <a href="https://en.wikipedia.org/wiki/Armed_Police_Battalion" target="_blank" rel="noopener" data-en="Wikipedia">উইকিপিডিয়া</a></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MISSION ============ -->
+    <!-- The six duties summarise section 10 of the Armed Police Battalions (APBn) Act, 2026; each tag names its clauses. -->
+    <section id="mission" class="mission-sec" aria-labelledby="missionTitle">
+      <div class="mission-grid mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="mission-media reveal">
+          <img src="assets/img/about/mission-formation-1000.jpg" srcset="assets/img/about/mission-formation-600.jpg 600w, assets/img/about/mission-formation-1000.jpg 1000w" sizes="(min-width: 1280px) 460px, (min-width: 1024px) 36vw, 100vw" width="1000" height="1200" alt="APBN members in helmets and vests moving forward behind police shields" class="mission-photo" loading="lazy" />
+          <img src="assets/img/about/mission-k9-480.jpg" width="480" height="480" alt="A K9 handler and a police dog searching a row of suitcases" class="mission-inset" loading="lazy" />
+        </div>
+
+        <div class="mission-body">
+          <p class="sec-kicker sec-kicker--start"><span data-en="What we do">আমাদের অঙ্গীকার</span></p>
+          <h2 id="missionTitle" class="sec-title" data-en="Mission">মিশন</h2>
+          <p class="mission-lead" data-en="To keep the public safe, protect the people and places the state depends on, and act professionally against terrorism and organised crime, always within the law.">আইনের শাসন সমুন্নত রেখে জননিরাপত্তা রক্ষা করা, রাষ্ট্রের গুরুত্বপূর্ণ ব্যক্তি ও স্থাপনার সুরক্ষা দেওয়া এবং সন্ত্রাস ও সংঘবদ্ধ অপরাধ দমনে পেশাদারত্বের সঙ্গে কাজ করা।</p>
+
+          <ul class="duty-list">
+            <li class="duty">
+              <i data-lucide="shield-check" class="duty-ico"></i>
+              <div>
+                <h3 class="duty-title" data-en="Public safety">জননিরাপত্তা রক্ষা</h3>
+                <p class="duty-text" data-en="Keeping the public safe and supporting the police and other law enforcement forces.">জননিরাপত্তা রক্ষা এবং পুলিশসহ অন্যান্য আইনশৃঙ্খলা বাহিনীকে সহায়তা।</p>
+                <p class="duty-ref" data-en="Section 10 (ক), (ঝ)">ধারা ১০ (ক), (ঝ)</p>
+              </div>
+            </li>
+            <li class="duty">
+              <i data-lucide="landmark" class="duty-ico"></i>
+              <div>
+                <h3 class="duty-title" data-en="People and installations">ব্যক্তি ও স্থাপনার সুরক্ষা</h3>
+                <p class="duty-text" data-en="Helping to secure VIPs, designated installations and airports.">ভিআইপি, নির্ধারিত স্থাপনা ও বিমানবন্দরের নিরাপত্তায় সহযোগিতা ও অংশগ্রহণ।</p>
+                <p class="duty-ref" data-en="Section 10 (খ), (গ)">ধারা ১০ (খ), (গ)</p>
+              </div>
+            </li>
+            <li class="duty">
+              <i data-lucide="siren" class="duty-ico"></i>
+              <div>
+                <h3 class="duty-title" data-en="Terrorism and organised crime">সন্ত্রাস ও সংঘবদ্ধ অপরাধ দমন</h3>
+                <p class="duty-text" data-en="Countering terrorism and recovering illegal arms, ammunition and explosives.">সন্ত্রাস দমন এবং বেআইনি অস্ত্র, গোলাবারুদ ও বিস্ফোরক উদ্ধার।</p>
+                <p class="duty-ref" data-en="Section 10 (ঘ), (ঙ)">ধারা ১০ (ঘ), (ঙ)</p>
+              </div>
+            </li>
+            <li class="duty">
+              <i data-lucide="laptop" class="duty-ico"></i>
+              <div>
+                <h3 class="duty-title" data-en="Drugs and cybercrime">মাদক ও সাইবার অপরাধ</h3>
+                <p class="duty-text" data-en="Acting against drugs, cybercrime, enforced disappearance and land grabbing.">মাদক, সাইবার অপরাধ, গুম ও ভূমিদস্যুতার বিরুদ্ধে ব্যবস্থা।</p>
+                <p class="duty-ref" data-en="Section 10 (চ)">ধারা ১০ (চ)</p>
+              </div>
+            </li>
+            <li class="duty">
+              <i data-lucide="heart-handshake" class="duty-ico"></i>
+              <div>
+                <h3 class="duty-title" data-en="Protecting women and children">নারী ও শিশু সুরক্ষা</h3>
+                <p class="duty-text" data-en="Acting against abuse, rape, human trafficking and abduction.">নির্যাতন, ধর্ষণ, মানবপাচার ও অপহরণে জড়িতদের বিরুদ্ধে ব্যবস্থা।</p>
+                <p class="duty-ref" data-en="Section 10 (ছ)">ধারা ১০ (ছ)</p>
+              </div>
+            </li>
+            <li class="duty">
+              <i data-lucide="fingerprint" class="duty-ico"></i>
+              <div>
+                <h3 class="duty-title" data-en="Intelligence and investigation">গোয়েন্দা তথ্য ও তদন্ত</h3>
+                <p class="duty-text" data-en="Gathering law-and-order intelligence and investigating offences when directed.">আইনশৃঙ্খলা সংশ্লিষ্ট তথ্য সংগ্রহ এবং নির্দেশনা পেলে অপরাধের তদন্ত।</p>
+                <p class="duty-ref" data-en="Section 10 (জ), (ঞ)">ধারা ১০ (জ), (ঞ)</p>
+              </div>
+            </li>
+          </ul>
+
+          <p class="sec-source"><i data-lucide="scale"></i><span><span data-en="Legal basis:">আইনি ভিত্তি:</span> <a href="https://bdlaws.minlaw.gov.bd/act-details-1740.html" target="_blank" rel="noopener" data-en="Armed Police Battalions (APBn) Act, 2026, section 10">আর্মড পুলিশ ব্যাটালিয়ন (APBn) আইন, ২০২৬, ধারা ১০</a></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISION ============ -->
+    <section id="vision" class="vision-sec" aria-labelledby="visionTitle">
+      <div class="vision-sky mx-auto max-w-7xl px-4 sm:px-6">
+        <p class="sec-kicker"><span data-en="Where we are heading">আমাদের গন্তব্য</span></p>
+        <h2 id="visionTitle" class="sec-title" data-en="Vision">ভিশন</h2>
+        <p class="vision-lead" data-en="A Bangladesh where every person is safe, and citizens fully trust those who protect them.">এমন এক বাংলাদেশ, যেখানে প্রতিটি মানুষ নিরাপদ এবং পুলিশের প্রতি নাগরিকের আস্থা অটুট।</p>
+      </div>
+      <img src="assets/img/about/vision-flags-1920.jpg" srcset="assets/img/about/vision-flags-1000.jpg 1000w, assets/img/about/vision-flags-1920.jpg 1920w" sizes="(min-width: 768px) 100vw, 190vw" width="1920" height="803" alt="APBN colour party marching with battalion flags, led by an officer" class="vision-photo" loading="lazy" />
+
+      <div class="vision-band">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <ol class="vision-path" aria-label="How we get there">
+            <li class="vision-step">
+              <h3 data-en="Skilled, dedicated members">দক্ষ ও নিবেদিত সদস্য</h3>
+              <p data-en="People who are competent, efficient and committed to duty.">যোগ্য, দক্ষ ও দায়িত্বের প্রতি নিবেদিত জনবল।</p>
+            </li>
+            <li class="vision-step">
+              <h3 data-en="Quality service">মানসম্মত সেবা</h3>
+              <p data-en="Prompt, high-standard service in every duty.">প্রতিটি দায়িত্বে দ্রুত ও মানসম্মত সেবা।</p>
+            </li>
+            <li class="vision-step">
+              <h3 data-en="Trust and respect">আস্থা ও সম্মান</h3>
+              <p data-en="The confidence of citizens, earned through our work.">কাজের মাধ্যমে অর্জিত নাগরিকের আস্থা ও সম্মান।</p>
+            </li>
+            <li class="vision-step vision-step--goal">
+              <h3 data-en="A safer Bangladesh">নিরাপদ বাংলাদেশ</h3>
+              <p data-en="A better and safer country for everyone.">সবার জন্য আরও ভালো ও নিরাপদ একটি দেশ।</p>
+            </li>
+          </ol>
+          <p class="sec-source sec-source--dark"><i data-lucide="compass"></i><span><span data-en="Based on:">মূল সূত্র:</span> <a href="https://police.portal.gov.bd/" target="_blank" rel="noopener" data-en="the vision of Bangladesh Police">বাংলাদেশ পুলিশের ভিশন</a></span></p>
+        </div>
       </div>
     </section>
 
@@ -482,7 +893,7 @@
             <span class="text-sm text-slate-600">Leadership Message</span>
           </div>
           <div class="flex gap-4 p-4 sm:gap-5">
-            <img src="assets/img/leader.jpg" alt="Head of the Armed Police Battalion" class="h-[150px] w-[110px] shrink-0 rounded-sm object-cover shadow-md sm:h-[200px] sm:w-[146px]" loading="lazy" />
+            <img src="assets/img/heads/hasib-aziz.jpg" alt="Hasib Aziz, BPM, head of the Armed Police Battalion" class="h-[150px] w-[110px] shrink-0 rounded-sm object-cover shadow-md sm:h-[200px] sm:w-[146px]" loading="lazy" />
             <div class="flex min-w-0 flex-1 flex-col">
               <blockquote class="relative pt-1 font-bn text-[15px] leading-relaxed text-slate-800">
                 <i class="fa-solid fa-quote-left absolute -left-1 -top-1 text-3xl text-gold-500" aria-hidden="true"></i>
@@ -496,6 +907,299 @@
           </div>
         </article>
       </div>
+    </section>
+
+    <!-- ============ HEAD OF APBN ============ -->
+    <section id="head" class="head-sec" aria-labelledby="headSecTitle">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="sec-head">
+          <p class="sec-kicker"><span data-en="Leadership">নেতৃত্ব</span></p>
+          <h2 id="headSecTitle" class="sec-title" data-en="Head of APBN">এপিবিএন প্রধান</h2>
+          <p class="sec-sub" data-en="The officer leading the Armed Police Battalion, and the heads who led it before.">আর্মড পুলিশ ব্যাটালিয়নের নেতৃত্বে থাকা কর্মকর্তা এবং পূর্ববর্তী প্রধানগণ</p>
+        </div>
+
+        <!-- Latest head: profile -->
+        <article class="chief reveal" aria-labelledby="chiefName">
+          <div class="chief-side">
+            <p class="chief-tag"><i data-lucide="shield-check"></i><span data-en="Head of APBN">এপিবিএন প্রধান</span></p>
+            <figure class="chief-figure is-photo">
+              <img src="assets/img/head-hasib-aziz.jpg" width="640" height="640" alt="Portrait of Hasib Aziz, BPM, in APBN uniform" loading="lazy" />
+            </figure>
+            <p class="chief-since"><i data-lucide="calendar-check"></i><span data-en="Appointed: March 2026">নিয়োগ: মার্চ ২০২৬</span></p>
+          </div>
+
+          <div class="chief-main">
+            <h3 id="chiefName" class="chief-name" data-en="Hasib Aziz, BPM">হাসিব আজিজ, বিপিএম</h3>
+            <p class="chief-role">
+              <span data-en="Additional Inspector General of Police">অতিরিক্ত আইজিপি</span>
+              <span class="chief-dot" aria-hidden="true"></span>
+              <span data-en="Chief, Armed Police Battalion">প্রধান, আর্মড পুলিশ ব্যাটালিয়ন</span>
+            </p>
+            <p class="chief-bio" data-en="Hasib Aziz is an officer of the 15th BCS (Police) cadre who joined Bangladesh Police in November 1995. He became Commissioner of Chattogram Metropolitan Police in September 2024 and was promoted to Additional IGP in May 2025. On 16 March 2026 the government appointed him chief of the Armed Police Battalion.">হাসিব আজিজ ১৫তম বিসিএস (পুলিশ) ক্যাডারের কর্মকর্তা। তিনি ১৯৯৫ সালের নভেম্বরে বাংলাদেশ পুলিশে যোগ দেন। ২০২৪ সালের সেপ্টেম্বরে তিনি চট্টগ্রাম মেট্রোপলিটন পুলিশের কমিশনার হন এবং ২০২৫ সালের মে মাসে অতিরিক্ত আইজিপি পদে পদোন্নতি পান। ২০২৬ সালের ১৬ মার্চ সরকার তাঁকে আর্মড পুলিশ ব্যাটালিয়নের প্রধান হিসেবে নিয়োগ দেয়।</p>
+
+            <dl class="chief-facts">
+              <div><dt><i data-lucide="cake"></i><span data-en="Born">জন্ম</span></dt><dd data-en="30 December 1971, Shariatpur">৩০ ডিসেম্বর ১৯৭১, শরীয়তপুর</dd></div>
+              <div><dt><i data-lucide="graduation-cap"></i><span data-en="Education">শিক্ষা</span></dt><dd data-en="MCom, University of Dhaka; MA, University of Hull, UK">এমকম, ঢাকা বিশ্ববিদ্যালয়; এমএ, হাল বিশ্ববিদ্যালয়, যুক্তরাজ্য</dd></div>
+              <div><dt><i data-lucide="id-card"></i><span data-en="BCS batch">বিসিএস ব্যাচ</span></dt><dd data-en="15th BCS (Police)">১৫তম বিসিএস (পুলিশ)</dd></div>
+              <div><dt><i data-lucide="calendar-days"></i><span data-en="Joined the police">পুলিশে যোগদান</span></dt><dd data-en="15 November 1995">১৫ নভেম্বর ১৯৯৫</dd></div>
+              <div><dt><i data-lucide="medal"></i><span data-en="Award">পদক</span></dt><dd data-en="Bangladesh Police Medal (BPM)">বাংলাদেশ পুলিশ পদক (বিপিএম)</dd></div>
+              <div><dt><i data-lucide="briefcase-business"></i><span data-en="Previous post">পূর্ববর্তী দায়িত্ব</span></dt><dd data-en="Commissioner, Chattogram Metropolitan Police">কমিশনার, চট্টগ্রাম মেট্রোপলিটন পুলিশ</dd></div>
+            </dl>
+
+            <div class="chief-actions">
+              <a href="#leadership" class="btn-navy"><i data-lucide="quote" class="h-4 w-4"></i> <span data-en="Read the message">বার্তা পড়ুন</span></a>
+              <a href="#former-heads" class="btn-line-navy"><span data-en="Former heads">সাবেক প্রধানগণ</span> <i data-lucide="arrow-down" class="h-4 w-4"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Former heads: timeline in order of service. Move an <li> to reorder; the numbers follow automatically. -->
+        <div id="former-heads" class="former">
+          <div class="former-head">
+            <div>
+              <h3 class="former-title" data-en="Former Heads of APBN">সাবেক এপিবিএন প্রধানগণ</h3>
+              <p class="former-sub"><i data-lucide="history"></i><span data-en="Heads of Additional IGP rank in order of service, from 2012 to today">অতিরিক্ত আইজিপি পদমর্যাদার প্রধানগণ, দায়িত্ব পালনের ক্রমানুসারে, ২০১২ থেকে বর্তমান</span></p>
+            </div>
+            <div class="former-nav">
+              <button type="button" class="former-btn" data-scroll="-1" aria-controls="headsTrack" aria-label="Show earlier heads"><i data-lucide="chevron-left"></i></button>
+              <button type="button" class="former-btn" data-scroll="1" aria-controls="headsTrack" aria-label="Show later heads"><i data-lucide="chevron-right"></i></button>
+            </div>
+          </div>
+
+          <ol class="heads-track" id="headsTrack" tabindex="0" aria-label="Heads of APBN in order of service">
+            <li class="hc">
+              <span class="hc-node" aria-hidden="true"></span>
+              <div class="hc-card">
+                <img src="assets/img/heads/hemayet-hossain.jpg" width="320" height="400" alt="" class="hc-photo" loading="lazy" />
+                <div class="hc-body">
+                  <p class="hc-name" data-en="Sheikh Hemayet Hossain, PPM">শেখ হেমায়েত হোসেন, পিপিএম</p>
+                  <p class="hc-term"><span data-en="Tenure">দায়িত্বকাল</span> <b data-en="2012–2015">২০১২–২০১৫</b></p>
+                </div>
+              </div>
+            </li>
+            <li class="hc">
+              <span class="hc-node" aria-hidden="true"></span>
+              <div class="hc-card">
+                <img src="assets/img/heads/siddiqur-rahman.jpg" width="320" height="400" alt="" class="hc-photo" loading="lazy" />
+                <div class="hc-body">
+                  <p class="hc-name" data-en="Siddiqur Rahman, BPM">সিদ্দিকুর রহমান, বিপিএম</p>
+                  <p class="hc-term"><span data-en="Tenure">দায়িত্বকাল</span> <b data-en="2015–2019">২০১৫–২০১৯</b></p>
+                </div>
+              </div>
+            </li>
+            <li class="hc">
+              <span class="hc-node" aria-hidden="true"></span>
+              <div class="hc-card">
+                <img src="assets/img/heads/mosharaf-hossain.jpg" width="320" height="400" alt="" class="hc-photo" loading="lazy" />
+                <div class="hc-body">
+                  <p class="hc-name" data-en="Mosharaf Hossain, BPM">মোশারফ হোসেন, বিপিএম</p>
+                  <p class="hc-term"><span data-en="Tenure">দায়িত্বকাল</span> <b data-en="2019–2022">২০১৯–২০২২</b></p>
+                </div>
+              </div>
+            </li>
+            <li class="hc">
+              <span class="hc-node" aria-hidden="true"></span>
+              <div class="hc-card">
+                <img src="assets/img/heads/hasan-ul-haider.jpg" width="320" height="400" alt="" class="hc-photo" loading="lazy" />
+                <div class="hc-body">
+                  <p class="hc-name" data-en="Dr. Hasan Ul Haider">ড. হাসান উল হায়দার</p>
+                  <p class="hc-term"><span data-en="Tenure">দায়িত্বকাল</span> <b data-en="2022–2023">২০২২–২০২৩</b></p>
+                </div>
+              </div>
+            </li>
+            <li class="hc">
+              <span class="hc-node" aria-hidden="true"></span>
+              <div class="hc-card">
+                <img src="assets/img/heads/golam-kibria.jpg" width="320" height="400" alt="" class="hc-photo" loading="lazy" />
+                <div class="hc-body">
+                  <p class="hc-name" data-en="Golam Kibria, BPM-Sheba">গোলাম কিবরিয়া, বিপিএম-সেবা</p>
+                  <p class="hc-term"><span data-en="Tenure">দায়িত্বকাল</span> <b data-en="2023–2024">২০২৩–২০২৪</b></p>
+                </div>
+              </div>
+            </li>
+            <li class="hc">
+              <span class="hc-node" aria-hidden="true"></span>
+              <div class="hc-card">
+                <img src="assets/img/heads/selim-md-jahangir.jpg" width="320" height="400" alt="" class="hc-photo" loading="lazy" />
+                <div class="hc-body">
+                  <p class="hc-name" data-en="Selim Md. Jahangir, BPM">সেলিম মোঃ জাহাঙ্গীর, বিপিএম</p>
+                  <p class="hc-term"><span data-en="Tenure">দায়িত্বকাল</span> <b data-en="2024">২০২৪</b></p>
+                </div>
+              </div>
+            </li>
+            <li class="hc">
+              <span class="hc-node" aria-hidden="true"></span>
+              <div class="hc-card">
+                <img src="assets/img/heads/abdullah-al-mahmud.jpg" width="320" height="400" alt="" class="hc-photo" loading="lazy" />
+                <div class="hc-body">
+                  <p class="hc-name" data-en="Md. Abdullah Al Mahmud, BPM, ndc">মোঃ আব্দুল্লাহ আল মাহমুদ, বিপিএম, এনডিসি</p>
+                  <p class="hc-term"><span data-en="Tenure">দায়িত্বকাল</span> <b data-en="2024">২০২৪</b></p>
+                </div>
+              </div>
+            </li>
+            <li class="hc">
+              <span class="hc-node" aria-hidden="true"></span>
+              <div class="hc-card">
+                <img src="assets/img/heads/ali-hossain-fakir.jpg" width="320" height="400" alt="" class="hc-photo" loading="lazy" />
+                <div class="hc-body">
+                  <p class="hc-name" data-en="Md. Ali Hossain Fakir, BPM">মোঃ আলী হোসেন ফকির, বিপিএম</p>
+                  <p class="hc-term"><span data-en="Tenure">দায়িত্বকাল</span> <b data-en="2025–2026">২০২৫–২০২৬</b></p>
+                </div>
+              </div>
+            </li>
+            <li class="hc hc--latest">
+              <span class="hc-node" aria-hidden="true"></span>
+              <a href="#head" class="hc-card">
+                <span class="hc-flag" data-en="Current">বর্তমান</span>
+                <img src="assets/img/heads/hasib-aziz.jpg" width="480" height="600" alt="" class="hc-photo" loading="lazy" />
+                <div class="hc-body">
+                  <p class="hc-name" data-en="Hasib Aziz, BPM">হাসিব আজিজ, বিপিএম</p>
+                  <p class="hc-term"><span data-en="Appointed">নিয়োগ</span> <b data-en="Mar 2026">মার্চ ২০২৬</b></p>
+                </div>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PHOTO GALLERY ============ -->
+    <!-- To add a photo: put name-480, -960 (3:2) and -1600 .jpg in assets/img/gallery/ and copy an <li>. data-group lists its filters. -->
+    <section id="gallery" class="gal-sec" aria-labelledby="galTitle">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="gal-head">
+          <div>
+            <p class="sec-kicker sec-kicker--start"><span data-en="Media">মিডিয়া</span></p>
+            <h2 id="galTitle" class="sec-title" data-en="Photo Gallery">ফটো গ্যালারি</h2>
+          </div>
+          <div class="gal-tabs" role="group" aria-label="Filter photos">
+            <button type="button" class="gal-tab" data-filter="all" aria-pressed="true" data-en="All photos">সব ছবি</button>
+            <button type="button" class="gal-tab" data-filter="parade" aria-pressed="false" data-en="Parades">কুচকাওয়াজ</button>
+            <button type="button" class="gal-tab" data-filter="training" aria-pressed="false" data-en="Training &amp; K9">প্রশিক্ষণ ও ডগ স্কোয়াড</button>
+            <button type="button" class="gal-tab" data-filter="sports" aria-pressed="false" data-en="Sports">খেলাধুলা</button>
+            <button type="button" class="gal-tab" data-filter="events" aria-pressed="false" data-en="Events &amp; briefings">অনুষ্ঠান ও ব্রিফিং</button>
+          </div>
+        </div>
+        <p class="sr-only" id="galStatus" aria-live="polite"></p>
+
+        <ul class="gal-grid" id="galGrid">
+          <li class="gal-item is-lead" data-group="training">
+            <a href="assets/img/gallery/k9-team-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/k9-team-480.jpg" srcset="assets/img/gallery/k9-team-480.jpg 480w, assets/img/gallery/k9-team-960.jpg 960w" sizes="(min-width: 1280px) 600px, (min-width: 640px) 50vw, 100vw" width="960" height="640" alt="Three K9 handlers standing with a German shepherd and two Labradors" loading="lazy" />
+              <span class="gal-cap" data-en="K9 handlers with their dogs">ডগ স্কোয়াডের সদস্য ও প্রশিক্ষিত কুকুর</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="parade">
+            <a href="assets/img/gallery/police-week-colours-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/police-week-colours-480.jpg" srcset="assets/img/gallery/police-week-colours-480.jpg 480w, assets/img/gallery/police-week-colours-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="APBN contingent marching with maroon battalion flags" loading="lazy" />
+              <span class="gal-cap" data-en="Police Week 2026: marching with the colours">পুলিশ সপ্তাহ ২০২৬: পতাকা হাতে কুচকাওয়াজ</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="sports">
+            <a href="assets/img/gallery/swimming-start-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/swimming-start-480.jpg" srcset="assets/img/gallery/swimming-start-480.jpg 480w, assets/img/gallery/swimming-start-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="Swimmers diving from the starting blocks into a pool" loading="lazy" />
+              <span class="gal-cap" data-en="The start of a swimming race">সাঁতার প্রতিযোগিতার শুরুর মুহূর্ত</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="events">
+            <a href="assets/img/gallery/phone-handover-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/phone-handover-480.jpg" srcset="assets/img/gallery/phone-handover-480.jpg 480w, assets/img/gallery/phone-handover-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="An officer handing a mobile phone to a woman across a table" loading="lazy" />
+              <span class="gal-cap" data-en="Handing over a mobile phone at a press briefing">প্রেস ব্রিফিংয়ে মোবাইল ফোন হস্তান্তর</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="parade training">
+            <a href="assets/img/gallery/rifle-drill-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/rifle-drill-480.jpg" srcset="assets/img/gallery/rifle-drill-480.jpg 480w, assets/img/gallery/rifle-drill-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="APBN members in berets marching in step with rifles" loading="lazy" />
+              <span class="gal-cap" data-en="Rifle drill display">অস্ত্রসহ ড্রিল প্রদর্শনী</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="sports events">
+            <a href="assets/img/gallery/swimming-champions-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/swimming-champions-480.jpg" srcset="assets/img/gallery/swimming-champions-480.jpg 480w, assets/img/gallery/swimming-champions-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="Medal winners and officers with a trophy on a red carpet" loading="lazy" />
+              <span class="gal-cap" data-en="Police Swimming and Water Polo Championship 2026: the champions">পুলিশ সুইমিং ও ওয়াটার পোলো চ্যাম্পিয়নশিপ ২০২৬: চ্যাম্পিয়ন দল</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="parade">
+            <a href="assets/img/gallery/colour-party-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/colour-party-480.jpg" srcset="assets/img/gallery/colour-party-480.jpg 480w, assets/img/gallery/colour-party-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="An officer in front of four flag bearers and armed ranks" loading="lazy" />
+              <span class="gal-cap" data-en="Colour party on parade">কুচকাওয়াজে পতাকাবাহী দল</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="events">
+            <a href="assets/img/gallery/press-briefing-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/press-briefing-480.jpg" srcset="assets/img/gallery/press-briefing-480.jpg 480w, assets/img/gallery/press-briefing-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="Officers at a long table facing journalists and cameras" loading="lazy" />
+              <span class="gal-cap" data-en="Press briefing on APBN’s use of technology, September 2026">প্রেস ব্রিফিং: প্রযুক্তি ব্যবহারে এপিবিএনের সাফল্য, সেপ্টেম্বর ২০২৬</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="training">
+            <a href="assets/img/gallery/k9-search-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/k9-search-480.jpg" srcset="assets/img/gallery/k9-search-480.jpg 480w, assets/img/gallery/k9-search-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="A handler and a German shepherd beside a row of suitcases" loading="lazy" />
+              <span class="gal-cap" data-en="K9 squad practising a baggage search">ব্যাগ তল্লাশির অনুশীলনে ডগ স্কোয়াড</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="sports">
+            <a href="assets/img/gallery/water-polo-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/water-polo-480.jpg" srcset="assets/img/gallery/water-polo-480.jpg 480w, assets/img/gallery/water-polo-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="Officers seated by a pool during a water polo match" loading="lazy" />
+              <span class="gal-cap" data-en="Officers watching a water polo match">ওয়াটার পোলো ম্যাচ দেখছেন কর্মকর্তারা</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="parade">
+            <a href="assets/img/gallery/march-past-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/march-past-480.jpg" srcset="assets/img/gallery/march-past-480.jpg 480w, assets/img/gallery/march-past-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="Contingent with flags marching past a decorated stand" loading="lazy" />
+              <span class="gal-cap" data-en="Police Week 2026: marching past the stand">পুলিশ সপ্তাহ ২০২৬: মঞ্চের সামনে কুচকাওয়াজ</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="events">
+            <a href="assets/img/gallery/award-plaque-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/award-plaque-480.jpg" srcset="assets/img/gallery/award-plaque-480.jpg 480w, assets/img/gallery/award-plaque-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="Four officers holding trophies and a wooden shield" loading="lazy" />
+              <span class="gal-cap" data-en="Officers with their awards">পুরস্কার হাতে কর্মকর্তারা</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="training">
+            <a href="assets/img/gallery/physical-training-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/physical-training-480.jpg" srcset="assets/img/gallery/physical-training-480.jpg 480w, assets/img/gallery/physical-training-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="Members in light blue shirts doing high kicks in rows" loading="lazy" />
+              <span class="gal-cap" data-en="Physical training display">শারীরিক কসরত প্রদর্শনী</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="sports">
+            <a href="assets/img/gallery/women-athletes-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/women-athletes-480.jpg" srcset="assets/img/gallery/women-athletes-480.jpg 480w, assets/img/gallery/women-athletes-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="Women in tracksuits holding a trophy beside officers" loading="lazy" />
+              <span class="gal-cap" data-en="Women athletes with their trophy">ট্রফি হাতে নারী ক্রীড়াবিদ দল</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="parade">
+            <a href="assets/img/gallery/parade-units-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/parade-units-480.jpg" srcset="assets/img/gallery/parade-units-480.jpg 480w, assets/img/gallery/parade-units-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="A line of members in different unit uniforms marching" loading="lazy" />
+              <span class="gal-cap" data-en="Members of different units on parade">কুচকাওয়াজে বিভিন্ন ইউনিটের সদস্য</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="sports events">
+            <a href="assets/img/gallery/closing-ceremony-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/closing-ceremony-480.jpg" srcset="assets/img/gallery/closing-ceremony-480.jpg 480w, assets/img/gallery/closing-ceremony-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="An officer speaking at a lectern in front of an event banner" loading="lazy" />
+              <span class="gal-cap" data-en="Police Swimming and Water Polo Championship 2026: closing ceremony">পুলিশ সুইমিং ও ওয়াটার পোলো চ্যাম্পিয়নশিপ ২০২৬: সমাপনী অনুষ্ঠান</span>
+            </a>
+          </li>
+          <li class="gal-item" data-group="training">
+            <a href="assets/img/gallery/k9-labrador-1600.jpg" class="gal-link">
+              <img src="assets/img/gallery/k9-labrador-480.jpg" srcset="assets/img/gallery/k9-labrador-480.jpg 480w, assets/img/gallery/k9-labrador-960.jpg 960w" sizes="(min-width: 1280px) 300px, (min-width: 640px) 25vw, 50vw" width="960" height="640" alt="A white Labrador with a ball in its mouth beside its handler" loading="lazy" />
+              <span class="gal-cap" data-en="A K9 squad Labrador">ডগ স্কোয়াডের ল্যাব্রাডর</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <dialog class="gal-view" id="galView" aria-label="Photo viewer">
+        <figure class="gal-fig">
+          <img id="galImg" alt="" />
+          <figcaption class="gal-bar">
+            <span class="gal-count" id="galCount"></span>
+            <span class="gal-text" id="galText" aria-live="polite"></span>
+          </figcaption>
+        </figure>
+        <button type="button" class="gal-btn gal-prev" data-step="-1" aria-label="Previous photo"><i data-lucide="chevron-left"></i></button>
+        <button type="button" class="gal-btn gal-next" data-step="1" aria-label="Next photo"><i data-lucide="chevron-right"></i></button>
+        <button type="button" class="gal-btn gal-close" id="galClose" aria-label="Close"><i data-lucide="x"></i></button>
+      </dialog>
     </section>
   </main>
 
@@ -513,7 +1217,7 @@
         </a>
         <p class="mt-4 max-w-sm font-bn text-[15px] leading-relaxed text-white/85" data-en="The Armed Police Battalion (APBN) works to ensure Bangladesh's internal security, protect key installations and safeguard the public.">আর্মড পুলিশ ব্যাটালিয়ন (এপিবিএন) বাংলাদেশের অভ্যন্তরীণ নিরাপত্তা, গুরুত্বপূর্ণ স্থাপনার সুরক্ষা এবং জননিরাপত্তা নিশ্চিত করতে কাজ করে।</p>
         <div class="mt-5 flex items-center gap-3">
-          <a href="#" class="social bg-[#1877f2]" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.facebook.com/APBnHeadquarter" class="social bg-[#1877f2]" target="_blank" rel="noopener" data-fb-link aria-label="APBN Facebook page"><i class="fa-brands fa-facebook-f"></i></a>
           <a href="#" class="social bg-[#ff0000]" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
           <a href="#" class="social bg-black" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
           <a href="#" class="social bg-[#0a66c2]" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -524,7 +1228,7 @@
       <div>
         <h4 class="footer-head"><span class="font-bn text-xl font-bold">দ্রুত লিংক</span><span class="text-sm text-white/80">Useful Links</span></h4>
         <ul class="space-y-1.5 text-[15px]">
-          <li><a href="#about" class="footer-link"><i data-lucide="chevron-right" class="h-3.5 w-3.5"></i> About APBN</a></li>
+          <li><a href="#history" class="footer-link"><i data-lucide="chevron-right" class="h-3.5 w-3.5"></i> About APBN</a></li>
           <li><a href="#leadership" class="footer-link"><i data-lucide="chevron-right" class="h-3.5 w-3.5"></i> Leadership</a></li>
           <li><a href="#units" class="footer-link"><i data-lucide="chevron-right" class="h-3.5 w-3.5"></i> Units &amp; Deployment</a></li>
           <li><a href="#services" class="footer-link"><i data-lucide="chevron-right" class="h-3.5 w-3.5"></i> Public Services</a></li>
