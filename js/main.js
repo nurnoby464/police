@@ -137,6 +137,36 @@
     setPaused(paused);
   }
 
+  /* ---------- Breaking news bar ---------- */
+  // built from the #news list, before the language switch collects its [data-en] elements
+  const ticker = $('#ticker');
+  const headlines = $$('#news .news-item').slice(0, 4);
+  if (ticker && headlines.length) {
+    const view = $('.ticker-view', ticker);
+    const list = document.createElement('ul');
+    list.className = 'ticker-list';
+    headlines.forEach((item) => {
+      const title = $('.news-title', item);
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = item.getAttribute('href');
+      a.innerHTML = title.innerHTML;
+      if (title.dataset.en) a.dataset.en = title.dataset.en;
+      li.append(a);
+      list.append(li);
+    });
+    const copy = list.cloneNode(true); // follows the first list to close the loop
+    copy.setAttribute('aria-hidden', 'true');
+    $$('a', copy).forEach((a) => { a.tabIndex = -1; });
+    view.append(list, copy);
+    ticker.hidden = false;
+    // same reading speed whatever the length of the text: 70px a second
+    const setSpeed = () => view.style.setProperty('--tick-t', Math.round(list.offsetWidth / 70) + 's');
+    setSpeed();
+    if ('ResizeObserver' in window) new ResizeObserver(setSpeed).observe(list);
+    view.addEventListener('focusout', () => { view.scrollLeft = 0; });
+  }
+
   /* ---------- Desktop menus (mega panels + dropdowns) ---------- */
   const navItems = $$('#mainNav .nav-item');
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');

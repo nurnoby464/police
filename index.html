@@ -440,6 +440,12 @@
           </div>
         </div>
       </div>
+
+      <!-- Breaking news bar: main.js fills it with the headlines in #news -->
+      <div class="ticker" id="ticker" role="region" aria-label="Breaking news" hidden>
+        <p class="ticker-label"><i class="ticker-dot" aria-hidden="true"></i><span data-en="Breaking News">ব্রেকিং নিউজ</span></p>
+        <div class="ticker-view"></div>
+      </div>
     </section>
 
     <!-- ============ QUICK SERVICES ============ -->
@@ -482,11 +488,12 @@
 
     <!-- ============ HEAD OF APBN ============ -->
     <section id="head" class="head-sec" aria-labelledby="headSecTitle">
-      <!-- the battalion colour (maroon, gold edge) waving behind the portrait -->
-      <div class="head-bg" aria-hidden="true"><i class="head-glow"></i><i class="wave wave--back"></i><i class="wave wave--mid"></i></div>
+      <div class="head-bg" aria-hidden="true"><i class="head-glow"></i></div>
 
       <div class="head-grid mx-auto max-w-7xl px-4 sm:px-6">
         <figure class="head-portrait reveal">
+          <!-- engraved seal, as on government certificates, turning slowly behind him -->
+          <span class="seal" aria-hidden="true"><i class="seal-ring seal-ring--outer"></i><i class="seal-ring seal-ring--inner"></i></span>
           <img src="assets/img/heads/hasib-aziz-cut-1200.webp" srcset="assets/img/heads/hasib-aziz-cut-640.webp 640w, assets/img/heads/hasib-aziz-cut-1200.webp 1200w" sizes="(min-width: 1280px) 680px, (min-width: 1024px) 54vw, (min-width: 640px) 480px, 100vw" width="1200" height="1189" alt="Portrait of Hasib Aziz, BPM, in APBN uniform" loading="lazy" />
         </figure>
 
@@ -507,7 +514,6 @@
           <a href="#leadership" class="btn-gold"><i data-lucide="quote" class="h-4 w-4"></i> <span data-en="Read the message">বার্তা পড়ুন</span></a>
         </div>
       </div>
-      <i class="wave wave--front" aria-hidden="true"></i>
     </section>
 
     <!-- ============ HISTORY ============ -->

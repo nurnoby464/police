@@ -606,12 +606,13 @@ html.drawer-open { overflow: hidden; }
 .drawer-call:hover { background: var(--gold-300); }
 
 /* ---------------- Banner: full-screen photo slider ---------------- */
-.hero { position: relative; background: var(--navy-950); }
+.hero { --tick-h: 2.75rem; position: relative; background: var(--navy-950); }
+@media (min-width: 768px) { .hero { --tick-h: 3.25rem; } }
 .hero-stage {
   position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 34rem;
+  height: calc(100vh - var(--tick-h));
+  height: calc(100svh - var(--tick-h)); /* the news bar fills the rest of the screen */
+  min-height: 31rem;
   overflow: hidden;
   isolation: isolate;
   touch-action: pan-y;
@@ -641,7 +642,7 @@ html.drawer-open { overflow: hidden; }
 }
 
 .hero-copy { position: absolute; z-index: 1; right: 1.25rem; bottom: 3.75rem; left: 1.25rem; color: #fff; text-shadow: 0 2px 16px rgba(7, 26, 48, .7); }
-.hero-name { font-family: "Hind Siliguri", Roboto, sans-serif; font-size: clamp(1.75rem, 9.4vw, 3.4rem); font-weight: 700; line-height: 1.2; }
+.hero-name { font-family: "Hind Siliguri", Roboto, sans-serif; font-size: clamp(1.5rem, 7.4vw, 2.5rem); font-weight: 700; line-height: 1.2; }
 .hero-name-en { display: none; font-size: clamp(1rem, 1.9vw, 1.6rem); font-weight: 500; letter-spacing: .04em; line-height: 1.3; text-transform: uppercase; }
 html[lang="en"] .hero-name-en { display: block; }
 /* the lines share one grid cell, so the name never moves when a longer line comes up */
@@ -693,9 +694,38 @@ html[lang="en"] .hero-name-en { display: block; }
 
 @media (min-width: 768px) {
   /* lined up with the page's 80rem column */
-  .hero-name { font-size: clamp(3rem, 4.8vw, 5.25rem); }
+  .hero-name { font-size: clamp(2.5rem, 3.4vw, 3.75rem); }
   .hero-copy { right: auto; bottom: 2rem; left: max(1.5rem, calc((100% - 80rem) / 2 + 1.5rem)); max-width: 70%; }
   .hero-nav { right: max(1.5rem, calc((100% - 80rem) / 2 + 1.5rem)); bottom: 1.9rem; left: auto; }
+}
+
+/* ---------------- Breaking news bar (foot of the banner) ---------------- */
+.ticker { display: flex; height: var(--tick-h); overflow: hidden; border-top: 2px solid var(--gold-400); background: linear-gradient(90deg, var(--maroon-900), var(--maroon-800)); color: #fff; font-family: "Hind Siliguri", Roboto, sans-serif; }
+.ticker[hidden] { display: none; }
+.ticker-label { position: relative; z-index: 1; display: flex; flex: none; align-items: center; gap: .55rem; padding: 0 1.4rem 0 1rem; background: var(--gold-400); color: var(--maroon-950); font-size: .95rem; font-weight: 700; white-space: nowrap; clip-path: polygon(0 0, 100% 0, calc(100% - .8rem) 100%, 0 100%); }
+.ticker-dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--maroon-700); animation: tickerDot 1.4s ease-in-out infinite; }
+@keyframes tickerDot { 50% { opacity: .25; } }
+.ticker-view { display: flex; flex: 1; min-width: 0; overflow: hidden; }
+/* two identical lists follow each other; each moves by its own width, so the loop has no seam */
+.ticker-list { display: flex; flex: none; align-items: center; justify-content: space-around; min-width: 100%; animation: tickerMove var(--tick-t, 30s) linear infinite; }
+@keyframes tickerMove { to { transform: translateX(-100%); } }
+.ticker-list li { display: flex; align-items: center; white-space: nowrap; }
+.ticker-list li::before { content: ""; flex: none; width: .45rem; height: .45rem; margin: 0 1.25rem; background: var(--gold-400); transform: rotate(45deg); }
+.ticker-list a { padding: .5rem 0; font-size: 1rem; font-weight: 500; }
+.ticker-list a:hover { color: var(--gold-300); text-decoration: underline; text-underline-offset: .25em; }
+.ticker-list a:focus-visible { outline: 2px solid var(--gold-400); outline-offset: -2px; }
+@media (hover: hover) { .ticker-view:hover .ticker-list { animation-play-state: paused; } }
+.hero.is-paused .ticker-list { animation-play-state: paused; }
+/* keyboard focus: stand still from the start, so the browser can scroll the focused link into view */
+.ticker-view:has(:focus-visible) .ticker-list { animation: none; }
+@media (min-width: 768px) {
+  .ticker-label { padding: 0 1.9rem 0 max(1.5rem, calc((100% - 80rem) / 2 + 1.5rem)); font-size: 1.05rem; }
+  .ticker-list a { font-size: 1.08rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-view { overflow-x: auto; }
+  .ticker-list { animation: none; }
+  .ticker-list[aria-hidden] { display: none; }
 }
 
 /* ---------------- Phone mockup ---------------- */
@@ -946,34 +976,24 @@ html[lang="en"] .sec-kicker { letter-spacing: .12em; text-transform: uppercase; 
 .head-sec { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(115deg, var(--navy-950) 0%, var(--navy-900) 45%, var(--navy-800) 100%); color: #fff; }
 .head-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 
-/* cloth waves: one 1200-unit drawing repeated sideways, moved by exactly one repeat so the loop has no seam */
-.wave {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: calc(100% + var(--w));
-  height: var(--h);
-  background-repeat: repeat-x;
-  background-size: var(--w) 100%;
-  animation: waveFlow var(--t) linear infinite, waveSway 7s ease-in-out infinite alternate;
-  clip-path: inset(3px 0 0); /* hides the hairline where the drawing repeats */
-  pointer-events: none;
-}
-.wave--back { --w: 1500px; --h: 74%; --t: 26s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%234a0b19'/%3E%3Cstop offset='0.2' stop-color='%23611022'/%3E%3Cstop offset='0.42' stop-color='%233d0914'/%3E%3Cstop offset='0.6' stop-color='%235a0e1f'/%3E%3Cstop offset='0.8' stop-color='%23420a16'/%3E%3Cstop offset='1' stop-color='%234a0b19'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 110 C200 10 400 10 600 110 S1000 210 1200 110 V400 H0Z'/%3E%3Cpath fill='none' stroke='%23a8823c' stroke-width='3' vector-effect='non-scaling-stroke' d='M0 110 C200 10 400 10 600 110 S1000 210 1200 110'/%3E%3C/svg%3E"); }
-.wave--mid { --w: 1300px; --h: 52%; --t: 19s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%236d1225'/%3E%3Cstop offset='0.14' stop-color='%238c1a31'/%3E%3Cstop offset='0.3' stop-color='%235a0e1e'/%3E%3Cstop offset='0.5' stop-color='%237b162b'/%3E%3Cstop offset='0.66' stop-color='%2393203a'/%3E%3Cstop offset='0.84' stop-color='%23520c1b'/%3E%3Cstop offset='1' stop-color='%236d1225'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 110 C200 10 400 10 600 110 S1000 210 1200 110 V400 H0Z'/%3E%3Cpath fill='none' stroke='%23e4bd63' stroke-width='3' vector-effect='non-scaling-stroke' d='M0 110 C200 10 400 10 600 110 S1000 210 1200 110'/%3E%3C/svg%3E"); animation-direction: reverse, alternate; animation-delay: 0s, -3s; }
-.wave--front { --w: 1100px; --h: 5.5rem; --t: 15s; z-index: 1; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%236d1225'/%3E%3Cstop offset='0.14' stop-color='%238c1a31'/%3E%3Cstop offset='0.3' stop-color='%235a0e1e'/%3E%3Cstop offset='0.5' stop-color='%237b162b'/%3E%3Cstop offset='0.66' stop-color='%2393203a'/%3E%3Cstop offset='0.84' stop-color='%23520c1b'/%3E%3Cstop offset='1' stop-color='%236d1225'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 60 C200 5 400 5 600 60 S1000 115 1200 60 V160 H0Z'/%3E%3Cpath fill='none' stroke='%23e4bd63' stroke-width='3' vector-effect='non-scaling-stroke' d='M0 60 C200 5 400 5 600 60 S1000 115 1200 60'/%3E%3C/svg%3E"); animation-name: waveFlow; }
-@keyframes waveFlow { to { transform: translate3d(calc(var(--w) * -1), 0, 0); } }
-@keyframes waveSway { from { translate: 0 0; } to { translate: 0 1.75rem; } }
+/* engraved seal behind the portrait: two line-work rings turning slowly in opposite directions */
+.seal { position: absolute; z-index: -1; top: 50%; left: 50%; width: 118%; aspect-ratio: 1; transform: translate(-50%, -50%); -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 88%); mask-image: linear-gradient(180deg, #000 60%, transparent 88%); }
+.seal-ring { position: absolute; inset: 0; background: center / 100% 100% no-repeat; }
+.seal-ring--outer { background-image: url("../assets/img/heads/seal-outer.svg"); opacity: .6; animation: sealTurn 150s linear infinite; }
+.seal-ring--inner { background-image: url("../assets/img/heads/seal-inner.svg"); opacity: .38; animation: sealTurn 110s linear infinite reverse; }
+@keyframes sealTurn { to { transform: rotate(360deg); } }
+/* the battalion colour as a straight ceremonial band along the foot */
+.head-sec::after { content: ""; position: absolute; z-index: 1; right: 0; bottom: -1px; left: 0; height: calc(.9rem + 1px); border-top: 3px solid var(--gold-400); background: var(--maroon-800); }
 
 /* light behind the head and shoulders */
 .head-glow { position: absolute; top: 2%; left: 50%; width: 46rem; height: 34rem; margin-left: -23rem; background: radial-gradient(closest-side, rgba(120, 170, 214, .5), rgba(120, 170, 214, 0)); animation: headGlow 6s ease-in-out infinite alternate; }
 @keyframes headGlow { from { opacity: .55; } to { opacity: 1; } }
 
 .head-grid { display: grid; gap: 0; }
-.head-portrait { width: 100%; max-width: 30rem; margin: 0 auto; padding-top: 1.75rem; }
+.head-portrait { position: relative; isolation: isolate; width: 100%; max-width: 30rem; margin: 0 auto; padding-top: 1.75rem; }
 .head-portrait img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 30px rgba(3, 12, 24, .55)); }
 
-.head-info { position: relative; padding: 1.5rem 0 7.5rem; }
+.head-info { position: relative; padding: 1.5rem 0 3.5rem; }
 .head-sec .sec-kicker { color: var(--gold-400); }
 .head-title { margin-top: .3rem; color: rgba(255, 255, 255, .85); font-family: "Hind Siliguri", Roboto, sans-serif; font-size: 1.3rem; font-weight: 600; line-height: 1.4; }
 .chief-name { margin-top: .1rem; font-family: "Hind Siliguri", Roboto, sans-serif; font-size: clamp(2.1rem, 4.2vw, 3.6rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
@@ -985,7 +1005,7 @@ html[lang="en"] .sec-kicker { letter-spacing: .12em; text-transform: uppercase; 
 .chief-facts dd { margin-top: .1rem; font-size: 1.02rem; font-weight: 600; line-height: 1.45; }
 @media (min-width: 640px) { .chief-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; } }
 
-/* phones and tablets: the flag waves behind the portrait and is gone before the text starts */
+/* phones and tablets: the light and the portrait fade out before the text starts */
 @media (max-width: 1023px) {
   .head-bg { bottom: auto; height: min(30rem, 100vw); -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
   .head-portrait img { -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 99%); mask-image: linear-gradient(180deg, #000 80%, transparent 99%); }
@@ -993,10 +1013,11 @@ html[lang="en"] .sec-kicker { letter-spacing: .12em; text-transform: uppercase; 
 @media (min-width: 1024px) {
   .head-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; align-items: end; }
   .head-portrait { width: calc(100% + 5rem); max-width: 45rem; margin: 0 0 0 -2rem; padding-top: 3rem; } /* wider than its column: the shoulders run into the gap */
-  .head-info { align-self: center; padding: 3.5rem 0 7rem; }
-  /* full strength behind him, faint behind the text */
+  .head-info { align-self: center; padding: 3.5rem 0 4.5rem; }
+  /* full strength behind him, gone behind the text */
+  .seal { top: 46%; width: 132%; -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent 84%); mask-image: linear-gradient(90deg, #000 62%, transparent 84%); }
   .head-bg { -webkit-mask-image: linear-gradient(90deg, #000 38%, rgba(0, 0, 0, .22) 62%); mask-image: linear-gradient(90deg, #000 38%, rgba(0, 0, 0, .22) 62%); }
-  .head-glow { top: auto; bottom: 9rem; left: 26%; } /* follows the head, which is measured from the bottom */
+  .head-glow { top: auto; bottom: 5rem; left: 26%; } /* follows the head, which is measured from the bottom */
 }
 
 /* ---------------- History ---------------- */
