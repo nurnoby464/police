@@ -50,7 +50,7 @@
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded focus:bg-gold-400 focus:px-4 focus:py-2 focus:text-navy-900">Skip to content</a>
 
   <!-- ============ TOP BAR ============ -->
-  <div class="bg-navy-700 text-[13px] text-white/90">
+  <header class="topbar text-[13px] text-white/90">
     <div class="mx-auto flex h-10 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
       <div class="flex min-w-0 items-center gap-3">
         <!-- Bangladesh flag -->
@@ -102,39 +102,13 @@
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- ============ HEADER ============ -->
-  <header class="masthead">
-    <img src="assets/img/header/flags-2400.jpg" srcset="assets/img/header/flags-1200.jpg 1200w, assets/img/header/flags-2400.jpg 2400w" sizes="(min-width: 768px) 130vw, 1000px" width="2400" height="400" alt="" class="masthead-bg" />
-    <div class="masthead-grid mx-auto max-w-7xl px-4 sm:px-6">
-      <a href="#" class="masthead-logo" aria-label="Armed Police Battalion — Home">
-        <img src="assets/img/apbn_logo.webp" width="250" height="316" alt="" />
-      </a>
-      <div class="masthead-name">
-        <h1 class="whitespace-nowrap font-bn text-[23px] font-bold sm:text-3xl md:text-2xl lg:text-[32px] xl:text-[36px]">আর্মড পুলিশ ব্যাটালিয়ন</h1>
-        <p class="mt-0.5 whitespace-nowrap text-[13.5px] font-medium tracking-wide sm:text-lg md:text-[14.5px] lg:text-[19.5px] xl:text-[22px]">ARMED POLICE BATTALION</p>
-      </div>
-      <div class="masthead-slogan">
-        <span class="slogan-slash" aria-hidden="true"></span>
-        <div class="text-center leading-snug">
-          <p class="whitespace-nowrap font-bn text-lg font-bold lg:text-xl">শৃঙ্খলা <span class="text-gold-400">•</span> নিরাপত্তা <span class="text-gold-400">•</span> সেবা</p>
-          <p class="whitespace-nowrap text-sm text-white/85">Discipline <span class="text-gold-400">•</span> Security <span class="text-gold-400">•</span> Service</p>
-        </div>
-        <span class="slogan-slash" aria-hidden="true"></span>
-      </div>
-    </div>
   </header>
 
-  <!-- ============ MAIN NAVIGATION ============ -->
+  <!-- ============ MAIN NAVIGATION: see-through over the banner, maroon once the page scrolls ============ -->
   <nav id="mainNav" class="sticky top-0 z-40 text-white" aria-label="Main">
     <!-- Desktop bar -->
-    <div class="nav-shell relative mx-auto hidden max-w-7xl items-stretch px-4 sm:px-6 lg:flex">
-      <a href="#" class="nav-brand" aria-label="APBN home" tabindex="-1">
-        <img src="assets/img/apbn_logo.webp" alt="" class="h-9 w-auto" />
-      </a>
-
-      <ul class="flex flex-1 items-stretch justify-between">
+    <div class="nav-shell relative mx-auto hidden h-full max-w-7xl px-4 sm:px-6 lg:grid">
+      <ul class="nav-side">
         <li>
           <a href="#" class="nav-link is-active"><i data-lucide="house" class="h-[18px] w-[18px]"></i><span data-en="Home">হোম</span></a>
         </li>
@@ -235,6 +209,11 @@
           </div>
         </li>
 
+      </ul>
+
+      <a href="#" class="nav-logo" aria-label="Armed Police Battalion, home"><img src="assets/img/apbn_logo.webp" width="250" height="316" alt="" /></a>
+
+      <ul class="nav-side">
         <!-- FDMN -->
         <li class="nav-item">
           <button type="button" class="nav-link nav-link--accent nav-trigger" aria-expanded="false" aria-controls="menu-fdmn">
@@ -326,22 +305,19 @@
         <li>
           <a href="#contact" class="nav-link"><span data-en="Contact">যোগাযোগ</span></a>
         </li>
+        <li>
+          <button type="button" class="search-open nav-link" aria-label="Search"><i data-lucide="search" class="h-5 w-5"></i></button>
+        </li>
       </ul>
-
-      <button type="button" class="search-open nav-link !px-4" aria-label="Search">
-        <i data-lucide="search" class="h-5 w-5"></i>
-      </button>
     </div>
 
     <!-- Mobile bar -->
-    <div class="flex h-14 items-center justify-between gap-2 px-3 sm:px-5 lg:hidden">
+    <div class="m-bar lg:hidden">
       <button type="button" id="menuToggle" class="m-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <i data-lucide="menu" class="h-6 w-6"></i><span data-en="Menu">মেনু</span>
       </button>
-      <a href="#" class="m-brand" tabindex="-1" aria-hidden="true">
-        <img src="assets/img/apbn_logo.webp" alt="" class="h-8 w-auto" /><span class="text-sm font-bold tracking-wide">APBN</span>
-      </a>
-      <div class="flex items-center gap-1">
+      <a href="#" class="nav-logo" aria-label="Armed Police Battalion, home"><img src="assets/img/apbn_logo.webp" width="250" height="316" alt="" /></a>
+      <div class="flex items-center justify-end gap-1">
         <a href="tel:999" class="m-icon" aria-label="Call 999"><i data-lucide="phone-call" class="h-5 w-5"></i></a>
         <button type="button" class="search-open m-icon" aria-label="Search"><i data-lucide="search" class="h-5 w-5"></i></button>
       </div>
@@ -481,25 +457,33 @@
 
         <div class="hero-slide is-active" id="hero-s1" role="group" aria-roledescription="slide" aria-label="1 of 3" style="--pos: 50% 58%; --pos-m: 84% 50%">
           <img src="assets/img/banner/parade-1600.jpg" srcset="assets/img/banner/parade-900.jpg 900w, assets/img/banner/parade-1600.jpg 1600w, assets/img/banner/parade-2400.jpg 2400w" sizes="(max-width: 767px) 500px, 100vw" width="2400" height="1524" alt="An APBN contingent marching with flags at a parade" class="hero-img" fetchpriority="high" />
-          <div class="hero-copy">
-            <h2 class="hero-title" data-en="Steadfast in Discipline and Patriotism">শৃঙ্খলা ও দেশপ্রেমে অবিচল</h2>
-            <a href="#history" class="btn-gold btn-sm"><span data-en="About APBN">আমাদের সম্পর্কে</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
-          </div>
         </div>
 
-        <div class="hero-slide" id="hero-s2" role="group" aria-roledescription="slide" aria-label="2 of 3" style="--pos: 50% 30%; --pos-m: 80% 50%">
+        <div class="hero-slide" id="hero-s2" role="group" aria-roledescription="slide" aria-label="2 of 3" style="--pos: 50% 12%; --pos-m: 80% 50%">
           <img src="assets/img/banner/riot-control-1600.jpg" srcset="assets/img/banner/riot-control-900.jpg 900w, assets/img/banner/riot-control-1600.jpg 1600w, assets/img/banner/riot-control-2400.jpg 2400w" sizes="(max-width: 767px) 500px, 100vw" width="2400" height="1600" alt="APBN members with riot shields and helmets during a riot-control drill" class="hero-img" />
-          <div class="hero-copy">
-            <h2 class="hero-title" data-en="Ready for Any Situation">যেকোনো পরিস্থিতিতে সদা প্রস্তুত</h2>
-            <a href="#services" class="btn-gold btn-sm"><span data-en="Our Services">আমাদের সেবাসমূহ</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
-          </div>
         </div>
 
-        <div class="hero-slide" id="hero-s3" role="group" aria-roledescription="slide" aria-label="3 of 3" style="--pos: 50% 24%; --pos-m: 53% 50%">
-          <img src="assets/img/banner/drill-1600.jpg" srcset="assets/img/banner/drill-900.jpg 900w, assets/img/banner/drill-1600.jpg 1600w, assets/img/banner/drill-2400.jpg 2400w" sizes="(max-width: 767px) 500px, 100vw" width="2400" height="1600" alt="APBN members marching in step on a training field" class="hero-img" />
-          <div class="hero-copy">
-            <h2 class="hero-title" data-en="Protecting the FDMN Camps">এফডিএমএন ক্যাম্পের নিরাপত্তায়</h2>
-            <a href="#history-fdmn" class="btn-gold btn-sm"><span data-en="Read more">বিস্তারিত</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        <div class="hero-slide" id="hero-s3" role="group" aria-roledescription="slide" aria-label="3 of 3" style="--pos: 50% 25%; --pos-m: 53% 50%">
+          <img src="assets/img/banner/drill-tall-1600.jpg" srcset="assets/img/banner/drill-tall-900.jpg 900w, assets/img/banner/drill-tall-1600.jpg 1600w, assets/img/banner/drill-tall-2400.jpg 2400w" sizes="(max-width: 767px) 500px, 100vw" width="2400" height="1808" alt="APBN members marching in step on a training field" class="hero-img" />
+        </div>
+
+        <!-- The name stays on every slide; only the line under it changes (one .hero-line per slide, in the same order) -->
+        <div class="hero-copy">
+          <h1 class="hero-name">আর্মড পুলিশ ব্যাটালিয়ন</h1>
+          <p class="hero-name-en" lang="en">Armed Police Battalion</p>
+          <div class="hero-lines">
+            <div class="hero-line is-active">
+              <p class="hero-title" data-en="Steadfast in Discipline and Patriotism">শৃঙ্খলা ও দেশপ্রেমে অবিচল</p>
+              <a href="#history" class="btn-gold btn-sm"><span data-en="About APBN">আমাদের সম্পর্কে</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+            </div>
+            <div class="hero-line">
+              <p class="hero-title" data-en="Ready for Any Situation">যেকোনো পরিস্থিতিতে সদা প্রস্তুত</p>
+              <a href="#services" class="btn-gold btn-sm"><span data-en="Our Services">আমাদের সেবাসমূহ</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+            </div>
+            <div class="hero-line">
+              <p class="hero-title" data-en="Protecting the FDMN Camps">এফডিএমএন ক্যাম্পের নিরাপত্তায়</p>
+              <a href="#history-fdmn" class="btn-gold btn-sm"><span data-en="Read more">বিস্তারিত</span> <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+            </div>
           </div>
         </div>
 

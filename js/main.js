@@ -24,6 +24,7 @@
   if (hero) {
     const stage = $('.hero-stage', hero) || hero;
     const slides = $$('.hero-slide', hero);
+    const lines = $$('.hero-line', hero); // one line of text per slide
     const dots = $$('.hero-dot', hero);
     const playBtn = $('#heroPlay');
     const DELAY = 3000; // how long each photo has, including the slide itself (.6s in CSS)
@@ -47,8 +48,8 @@
         const on = n === index;
         s.classList.toggle('is-active', on);
         s.setAttribute('aria-hidden', on ? 'false' : 'true');
-        $$('a, button', s).forEach((el) => (on ? el.removeAttribute('tabindex') : el.setAttribute('tabindex', '-1')));
       });
+      lines.forEach((l, n) => l.classList.toggle('is-active', n === index)); // CSS hides the others, links included
       dots.forEach((d, n) => {
         if (n === index) d.setAttribute('aria-current', 'true');
         else d.removeAttribute('aria-current');
@@ -105,7 +106,7 @@
 
     const hold = (key, on) => { if (on) holds.add(key); else holds.delete(key); start(); };
     // the banner fills the screen, so only a hovered link holds it; otherwise it would hardly ever move
-    $$('.hero-slide a', hero).forEach((a) => {
+    $$('.hero-line a', hero).forEach((a) => {
       a.addEventListener('mouseenter', () => hold('hover', true));
       a.addEventListener('mouseleave', () => hold('hover', false));
     });
@@ -119,11 +120,11 @@
 
     stage.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      const fromSlide = e.target.closest('.hero-slide');
+      const fromLine = e.target.closest('.hero-line');
       const dir = e.key === 'ArrowRight' ? 1 : -1;
       go(index + dir, dir);
-      // the slide that had focus is now hidden: carry focus into the new one
-      if (fromSlide) { const first = $('a, button', slides[index]); if (first) first.focus({ preventScroll: true }); }
+      // the line that had focus is now hidden: carry focus into the new one
+      if (fromLine) { const link = $('a', lines[index]); if (link) link.focus({ preventScroll: true }); }
     });
 
     // touch swipe
@@ -339,7 +340,7 @@
     if (e.key === 'Escape') { closeA11y(); closeSearch(); closeNav(); }
   });
 
-  /* ---------- Sticky nav shadow + back to top ---------- */
+  /* ---------- Sticky nav: see-through at the top, maroon after scrolling; back to top ---------- */
   const nav = $('#mainNav');
   const toTop = $('#toTop');
   const onScroll = () => {
