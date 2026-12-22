@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn" class="[&.drawer-open]:overflow-hidden [&.gal-open]:overflow-hidden scroll-smooth">
+<html lang="bn" class="[&.drawer-open]:overflow-hidden [&.gal-open]:overflow-hidden [&.news-open]:overflow-hidden scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -88,6 +88,10 @@
             // the News background: a row of words, written twice, slides by half its width so it loops without a seam
             marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
             // the 'live' signal: a ring that grows and fades
+            // the navbar logo popping up at load
+            'logo-pop': { '0%': { opacity: '0', transform: 'translateY(-10px) scale(.6)' }, '60%': { opacity: '1', transform: 'translateY(2px) scale(1.12)' }, '100%': { transform: 'none' } },
+            // the news pop-up opening
+            pop: { from: { opacity: '0', transform: 'translateY(24px) scale(.96)' }, to: { opacity: '1', transform: 'none' } },
             signal: { '0%': { transform: 'scale(.35)', opacity: '.9' }, '100%': { transform: 'scale(1)', opacity: '0' } },
             camera: { from: { transform: 'scale(1.02) translateX(-1.5%)' }, to: { transform: 'scale(1.22) translateX(3%)' } },
             'gal-in': { from: { opacity: '0', transform: 'scale(.97)' } },
@@ -101,6 +105,8 @@
             drift: 'drift 12s ease-in-out infinite alternate',
             dots: 'dots 6s linear infinite',
             marquee: 'marquee 60s linear infinite',
+            'logo-pop': 'logo-pop .7s cubic-bezier(.2,.8,.2,1) .15s both',
+            pop: 'pop .35s cubic-bezier(.2,.8,.2,1)',
             signal: 'signal 3.6s ease-out infinite',
             camera: 'camera 22s ease-in-out infinite alternate',
             'gal-in': 'gal-in .35s ease both',
@@ -228,7 +234,7 @@
         </li>
       </ul>
 
-      <a href="#" class="grid place-items-center px-4 xl:px-8" aria-label="Armed Police Battalion, home"><img class="h-[--logo-h] w-auto drop-shadow-[0_4px_12px_rgba(3,12,24,.5)] transition-[height] duration-[250ms]" src="assets/img/apbn_logo.webp" width="250" height="316" alt="" /></a>
+      <a href="#" class="group/logo grid place-items-center px-4 xl:px-8" aria-label="Armed Police Battalion, home"><img class="relative z-[1] h-[--logo-h] w-auto [filter:drop-shadow(0_6px_5px_rgba(0,0,0,.7))_drop-shadow(0_14px_16px_rgba(0,0,0,.45))] transition-[height,transform] duration-[250ms] motion-safe:animate-logo-pop group-hover/logo:-translate-y-0.5 group-hover/logo:scale-110" src="assets/img/apbn_logo.webp" width="250" height="316" alt="" /></a>
 
       <ul class="flex items-stretch gap-3 xl:gap-6 justify-end mr-[calc(-1*var(--nav-px))]">
         <!-- Services -->
@@ -312,7 +318,7 @@
       <button type="button" id="menuToggle" class="inline-flex h-10 items-center gap-2 justify-self-start rounded-[.55rem] bg-white/10 pl-[.6rem] pr-[.85rem] text-[15px] font-medium transition-colors duration-200 hover:bg-white/[.18] group-[:not(.is-stuck)]/bar:text-edge" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <i data-lucide="menu" class="group-[:not(.is-stuck)]/bar:drop-shadow-edge h-6 w-6"></i><span data-en="Menu">মেনু</span>
       </button>
-      <a href="#" class="grid place-items-center px-4 xl:px-8" aria-label="Armed Police Battalion, home"><img class="h-[--logo-h] w-auto drop-shadow-[0_4px_12px_rgba(3,12,24,.5)] transition-[height] duration-[250ms]" src="assets/img/apbn_logo.webp" width="250" height="316" alt="" /></a>
+      <a href="#" class="group/logo grid place-items-center px-4 xl:px-8" aria-label="Armed Police Battalion, home"><img class="relative z-[1] h-[--logo-h] w-auto [filter:drop-shadow(0_6px_5px_rgba(0,0,0,.7))_drop-shadow(0_14px_16px_rgba(0,0,0,.45))] transition-[height,transform] duration-[250ms] motion-safe:animate-logo-pop group-hover/logo:-translate-y-0.5 group-hover/logo:scale-110" src="assets/img/apbn_logo.webp" width="250" height="316" alt="" /></a>
       <div class="flex items-center justify-end">
         <a href="tel:999" class="grid h-10 w-10 place-items-center rounded-[.55rem] transition-colors duration-200 hover:bg-white/[.12] group-[:not(.is-stuck)]/bar:text-edge" aria-label="Call 999"><i data-lucide="phone-call" class="group-[:not(.is-stuck)]/bar:drop-shadow-edge h-5 w-5"></i></a>
       </div>
@@ -879,7 +885,7 @@
           <span class="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-400/80"></span>
         </div>
       </div>
-      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mx-auto max-w-[454px] px-5 sm:max-w-[892px] lg:max-w-[1330px]">
         <div class="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <div>
             <p class="inline-flex items-center gap-[.6rem] text-[13px] font-bold en:uppercase en:tracking-[.12em] after:h-0.5 after:w-6 after:rounded-[2px] after:bg-current after:opacity-70 text-gold-300"><span data-en="Media">মিডিয়া</span></p>
@@ -887,37 +893,166 @@
           </div>
           <a href="https://www.facebook.com/APBnHeadquarter" target="_blank" rel="noopener" data-fb-link class="inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-white/70 px-5 py-2.5 font-bn text-[1rem] font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-maroon-800"><i class="fa-brands fa-facebook text-[1.15rem]" aria-hidden="true"></i><span data-en="All news on Facebook">সব সংবাদ ফেসবুকে</span><i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
         </div>
-        <ul class="grid gap-6 md:grid-cols-2 lg:gap-8">
-          <li class="reveal">
-            <article class="group/news flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,.6)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-20px_rgba(7,26,48,.55)]">
-              <a href="https://www.facebook.com/share/p/1URUX3QMJw/" target="_blank" rel="noopener" class="relative block aspect-[16/10] overflow-hidden bg-navy-950" tabindex="-1" aria-hidden="true">
-                <img src="assets/img/news/rescue-8apbn-2026-12-17.jpg" width="749" height="916" alt="" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover/news:scale-105" loading="lazy" />
-                <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-bn text-[.85rem] font-semibold shadow-md bg-maroon-700 text-white"><i data-lucide="shield-check" class="h-3.5 w-3.5"></i><span data-en="Operation">অভিযান</span></span>
+        <ul class="grid grid-cols-[minmax(0,414px)] justify-center gap-6 sm:grid-cols-[repeat(2,minmax(0,414px))] lg:grid-cols-[repeat(3,minmax(0,414px))]">
+          <li class="reveal flex">
+            <article class="group/news relative flex h-[384px] w-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,.6)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_55px_-18px_rgba(0,0,0,.75)] after:absolute after:bottom-0 after:left-0 after:h-1 after:w-0 after:bg-gold-400 after:transition-all after:duration-500 hover:after:w-full">
+              <a href="https://www.facebook.com/share/p/194o4ACaYg/" target="_blank" rel="noopener" class="relative block min-h-0 flex-1 overflow-hidden bg-navy-950 before:pointer-events-none before:absolute before:inset-y-0 before:-left-[60%] before:z-[1] before:w-1/2 before:skew-x-[-20deg] before:bg-gradient-to-r before:from-white/0 before:via-white/35 before:to-white/0 before:transition-[left] before:duration-700 group-hover/news:before:left-[130%]" tabindex="-1" aria-hidden="true">
+                <img src="assets/img/news/drugs-14apbn-2026-12-18.jpg" width="1000" height="833" alt="" class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover/news:scale-110" loading="lazy" />
+                <span class="absolute right-3 top-3 z-[2] inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-bn text-[.82rem] font-semibold shadow-md bg-maroon-700 text-white"><i data-lucide="shield-alert" class="h-3.5 w-3.5"></i><span data-en="Anti-drug">মাদকবিরোধী</span></span>
               </a>
-              <div class="flex flex-1 flex-col p-5 sm:p-6">
-                <time class="inline-flex w-fit items-center gap-1.5 rounded-full bg-maroon-100 px-3 py-1 font-bn text-[.98rem] font-bold text-maroon-800" datetime="2026-12-18"><i data-lucide="calendar-days" class="h-4 w-4"></i><span data-en="18 December 2026">১৮ ডিসেম্বর ২০২৬</span></time>
-                <h3 class="mt-2 font-bn text-[1.2rem] font-bold leading-[1.45] text-navy-900 sm:text-[1.3rem]"><a href="https://www.facebook.com/share/p/1URUX3QMJw/" target="_blank" rel="noopener" class="transition-colors hover:text-maroon-700" data-en="APBN 8 rescues three abducted Rohingya in a successful operation">অপহৃত ৩ রোহিঙ্গাকে উদ্ধারে ৮ এপিবিএন-এর সফল অভিযান</a></h3>
-                <p class="mt-2.5 line-clamp-4 font-bn text-[1rem] leading-[1.7] text-slate-700" data-en="In Ukhia, Cox&#39;s Bazar, APBN 8 rescued three Rohingya who had been abducted for a ransom of four lakh taka. The operation ran under the direction of its commander, Riaz Uddin Ahmed, PPM, and the battalion&#39;s cyber cell traced the victims using technology. APBN Headquarters congratulated everyone involved.">কক্সবাজারের উখিয়ায় চার লাখ টাকা মুক্তিপণের দাবিতে অপহৃত তিনজন রোহিঙ্গাকে উদ্ধার করেছে ৮ এপিবিএন। অধিনায়ক রিয়াজ উদ্দিন আহম্মেদ, পিপিএম-এর দিকনির্দেশনায় অভিযান চলে, আর ব্যাটালিয়নের সাইবার সেল তথ্যপ্রযুক্তির সহায়তায় অপহৃতদের অবস্থান শনাক্ত করে। এপিবিএন সদর দপ্তর সংশ্লিষ্ট সবাইকে অভিনন্দন জানিয়েছে।</p>
-                <a href="https://www.facebook.com/share/p/1URUX3QMJw/" target="_blank" rel="noopener" class="mt-auto inline-flex w-fit items-center gap-2 pt-4 font-bn text-[.98rem] font-semibold text-maroon-700 hover:text-maroon-900"><i class="fa-brands fa-facebook text-[1.05rem] text-[#1877f2]" aria-hidden="true"></i><span data-en="Read on Facebook">ফেসবুকে পড়ুন</span><i data-lucide="arrow-up-right" class="h-4 w-4 transition-transform group-hover/news:translate-x-0.5 group-hover/news:-translate-y-0.5"></i></a>
+              <div class="flex flex-none flex-col px-5 pb-4 pt-4">
+                <h3 class="line-clamp-2 h-[2.9em] font-bn text-[1.15rem] font-bold leading-[1.45] text-navy-900"><a href="https://www.facebook.com/share/p/194o4ACaYg/" target="_blank" rel="noopener" class="transition-colors hover:text-maroon-700" data-en="APBN 14 scores a notable success in an anti-drug operation">মাদকবিরোধী অভিযানে ১৪ এপিবিএন-এর উল্লেখযোগ্য সাফল্য</a></h3>
+                <p class="mt-2 line-clamp-3 h-[5.1em] font-bn text-[1rem] leading-[1.7] text-slate-600" data-en="As part of APBN&#x27;s continuing drive against drug abuse and trafficking, members of APBN 14 arrested a Rohingya drug dealer with 700 yaba tablets in a special operation. The suspect and the seized drugs were handed over to Ukhia police station for legal action. APBN Headquarters congratulated everyone involved; APBN&#x27;s operations for a drug-free society will continue.">মাদকের অপব্যবহার ও অবৈধ কারবার প্রতিরোধে ধারাবাহিক অভিযানের অংশ হিসেবে ১৪ এপিবিএন-এর সদস্যরা বিশেষ অভিযান চালিয়ে ৭০০ পিস ইয়াবা ট্যাবলেটসহ একজন রোহিঙ্গা মাদক কারবারিকে গ্রেফতার করেছে। আসামিকে উদ্ধার করা মাদকসহ আইনগত ব্যবস্থার জন্য উখিয়া থানায় হস্তান্তর করা হয়েছে। এপিবিএন সদর দপ্তর সংশ্লিষ্ট সকল সদস্যকে অভিনন্দন জানিয়েছে; মাদকমুক্ত সমাজ গঠনে এপিবিএন-এর অভিযান অব্যাহত থাকবে।</p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-4">
+                  <time class="inline-flex items-center gap-1.5 rounded-full bg-maroon-100 px-3 py-1 font-bn text-[.9rem] font-bold text-maroon-800" datetime="2026-12-18"><i data-lucide="calendar-days" class="h-3.5 w-3.5"></i><span data-en="18 December 2026">১৮ ডিসেম্বর ২০২৬</span></time>
+                  <span class="flex items-center gap-3">
+                    <button type="button" class="news-more inline-flex items-center gap-1 rounded-full bg-maroon-700 px-3.5 py-1.5 font-bn text-[.88rem] font-semibold text-white transition-colors hover:bg-maroon-900" aria-haspopup="dialog"><span data-en="Read more">আরও পড়ুন</span><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
+                    <a href="https://www.facebook.com/share/p/194o4ACaYg/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[.85rem] font-medium text-slate-500 transition-colors hover:text-[#1877f2]"><i class="fa-brands fa-facebook text-[#1877f2]" aria-hidden="true"></i><span data-en="Source">সূত্র</span><i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
+                  </span>
+                </div>
               </div>
             </article>
           </li>
-          <li class="reveal">
-            <article class="group/news flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,.6)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-20px_rgba(7,26,48,.55)]">
-              <a href="https://www.facebook.com/share/p/19xo7UkAQK/" target="_blank" rel="noopener" class="relative block aspect-[16/10] overflow-hidden bg-navy-950" tabindex="-1" aria-hidden="true">
-                <img src="assets/img/news/condolence-2026-12-17.jpg" width="625" height="542" alt="" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover/news:scale-105 grayscale" loading="lazy" />
-                <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-bn text-[.85rem] font-semibold shadow-md bg-navy-950 text-white"><i data-lucide="ribbon" class="h-3.5 w-3.5"></i><span data-en="Condolence">শোকবার্তা</span></span>
+          <li class="reveal flex">
+            <article class="group/news relative flex h-[384px] w-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,.6)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_55px_-18px_rgba(0,0,0,.75)] after:absolute after:bottom-0 after:left-0 after:h-1 after:w-0 after:bg-gold-400 after:transition-all after:duration-500 hover:after:w-full">
+              <a href="https://www.facebook.com/share/p/1URUX3QMJw/" target="_blank" rel="noopener" class="relative block min-h-0 flex-1 overflow-hidden bg-navy-950 before:pointer-events-none before:absolute before:inset-y-0 before:-left-[60%] before:z-[1] before:w-1/2 before:skew-x-[-20deg] before:bg-gradient-to-r before:from-white/0 before:via-white/35 before:to-white/0 before:transition-[left] before:duration-700 group-hover/news:before:left-[130%]" tabindex="-1" aria-hidden="true">
+                <img src="assets/img/news/rescue-8apbn-2026-12-17.jpg" width="749" height="916" alt="" class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover/news:scale-110" loading="lazy" />
+                <span class="absolute right-3 top-3 z-[2] inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-bn text-[.82rem] font-semibold shadow-md bg-maroon-700 text-white"><i data-lucide="shield-check" class="h-3.5 w-3.5"></i><span data-en="Operation">অভিযান</span></span>
               </a>
-              <div class="flex flex-1 flex-col p-5 sm:p-6">
-                <time class="inline-flex w-fit items-center gap-1.5 rounded-full bg-maroon-100 px-3 py-1 font-bn text-[.98rem] font-bold text-maroon-800" datetime="2026-12-17"><i data-lucide="calendar-days" class="h-4 w-4"></i><span data-en="17 December 2026">১৭ ডিসেম্বর ২০২৬</span></time>
-                <h3 class="mt-2 font-bn text-[1.2rem] font-bold leading-[1.45] text-navy-900 sm:text-[1.3rem]"><a href="https://www.facebook.com/share/p/19xo7UkAQK/" target="_blank" rel="noopener" class="transition-colors hover:text-maroon-700" data-en="Condolences on the death of the mother of DIG (Operations) Md. Moazzem Hossain">ডিআইজি (অপারেশনস) মোঃ মোয়াজ্জেম হোসেনের মায়ের মৃত্যুতে শোক</a></h3>
-                <p class="mt-2.5 line-clamp-4 font-bn text-[1rem] leading-[1.7] text-slate-700" data-en="Monowara Begum (87), mother of APBN Headquarters DIG (Operations) Md. Moazzem Hossain, died of age-related illness at the Heart Foundation in Mirpur, Dhaka, on 17 December. APBN Headquarters expresses its deep sorrow, prays for her soul and offers its sympathy to the bereaved family.">এপিবিএন হেডকোয়ার্টার্সের ডিআইজি (অপারেশনস) জনাব মোঃ মোয়াজ্জেম হোসেনের মা মনোয়ারা বেগম (৮৭) ১৭ ডিসেম্বর রাজধানীর মিরপুরের হার্ট ফাউন্ডেশনে বার্ধক্যজনিত রোগে মৃত্যুবরণ করেছেন। এপিবিএন হেডকোয়ার্টার্স গভীর শোক প্রকাশ করছে, মরহুমার মাগফিরাত কামনা করছে এবং শোকসন্তপ্ত পরিবারের প্রতি সমবেদনা জানাচ্ছে।</p>
-                <a href="https://www.facebook.com/share/p/19xo7UkAQK/" target="_blank" rel="noopener" class="mt-auto inline-flex w-fit items-center gap-2 pt-4 font-bn text-[.98rem] font-semibold text-maroon-700 hover:text-maroon-900"><i class="fa-brands fa-facebook text-[1.05rem] text-[#1877f2]" aria-hidden="true"></i><span data-en="Read on Facebook">ফেসবুকে পড়ুন</span><i data-lucide="arrow-up-right" class="h-4 w-4 transition-transform group-hover/news:translate-x-0.5 group-hover/news:-translate-y-0.5"></i></a>
+              <div class="flex flex-none flex-col px-5 pb-4 pt-4">
+                <h3 class="line-clamp-2 h-[2.9em] font-bn text-[1.15rem] font-bold leading-[1.45] text-navy-900"><a href="https://www.facebook.com/share/p/1URUX3QMJw/" target="_blank" rel="noopener" class="transition-colors hover:text-maroon-700" data-en="APBN 8 rescues three abducted Rohingya in a successful operation">অপহৃত ৩ রোহিঙ্গাকে উদ্ধারে ৮ এপিবিএন-এর সফল অভিযান</a></h3>
+                <p class="mt-2 line-clamp-3 h-[5.1em] font-bn text-[1rem] leading-[1.7] text-slate-600" data-en="In Ukhia, Cox&#39;s Bazar, APBN 8 rescued three Rohingya who had been abducted for a ransom of four lakh taka. The operation ran under the direction of its commander, Riaz Uddin Ahmed, PPM, and the battalion&#39;s cyber cell traced the victims using technology. APBN Headquarters congratulated everyone involved.">কক্সবাজারের উখিয়ায় চার লাখ টাকা মুক্তিপণের দাবিতে অপহৃত তিনজন রোহিঙ্গাকে উদ্ধার করেছে ৮ এপিবিএন। অধিনায়ক রিয়াজ উদ্দিন আহম্মেদ, পিপিএম-এর দিকনির্দেশনায় অভিযান চলে, আর ব্যাটালিয়নের সাইবার সেল তথ্যপ্রযুক্তির সহায়তায় অপহৃতদের অবস্থান শনাক্ত করে। এপিবিএন সদর দপ্তর সংশ্লিষ্ট সবাইকে অভিনন্দন জানিয়েছে।</p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-4">
+                  <time class="inline-flex items-center gap-1.5 rounded-full bg-maroon-100 px-3 py-1 font-bn text-[.9rem] font-bold text-maroon-800" datetime="2026-12-18"><i data-lucide="calendar-days" class="h-3.5 w-3.5"></i><span data-en="18 December 2026">১৮ ডিসেম্বর ২০২৬</span></time>
+                  <span class="flex items-center gap-3">
+                    <button type="button" class="news-more inline-flex items-center gap-1 rounded-full bg-maroon-700 px-3.5 py-1.5 font-bn text-[.88rem] font-semibold text-white transition-colors hover:bg-maroon-900" aria-haspopup="dialog"><span data-en="Read more">আরও পড়ুন</span><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
+                    <a href="https://www.facebook.com/share/p/1URUX3QMJw/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[.85rem] font-medium text-slate-500 transition-colors hover:text-[#1877f2]"><i class="fa-brands fa-facebook text-[#1877f2]" aria-hidden="true"></i><span data-en="Source">সূত্র</span><i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="reveal flex">
+            <article class="group/news relative flex h-[384px] w-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,.6)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_55px_-18px_rgba(0,0,0,.75)] after:absolute after:bottom-0 after:left-0 after:h-1 after:w-0 after:bg-gold-400 after:transition-all after:duration-500 hover:after:w-full">
+              <a href="https://www.facebook.com/share/p/19xo7UkAQK/" target="_blank" rel="noopener" class="relative block min-h-0 flex-1 overflow-hidden bg-navy-950 before:pointer-events-none before:absolute before:inset-y-0 before:-left-[60%] before:z-[1] before:w-1/2 before:skew-x-[-20deg] before:bg-gradient-to-r before:from-white/0 before:via-white/35 before:to-white/0 before:transition-[left] before:duration-700 group-hover/news:before:left-[130%]" tabindex="-1" aria-hidden="true">
+                <img src="assets/img/news/condolence-2026-12-17.jpg" width="625" height="542" alt="" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover/news:scale-110 grayscale" loading="lazy" />
+                <span class="absolute right-3 top-3 z-[2] inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-bn text-[.82rem] font-semibold shadow-md bg-navy-950 text-white"><i data-lucide="ribbon" class="h-3.5 w-3.5"></i><span data-en="Condolence">শোকবার্তা</span></span>
+              </a>
+              <div class="flex flex-none flex-col px-5 pb-4 pt-4">
+                <h3 class="line-clamp-2 h-[2.9em] font-bn text-[1.15rem] font-bold leading-[1.45] text-navy-900"><a href="https://www.facebook.com/share/p/19xo7UkAQK/" target="_blank" rel="noopener" class="transition-colors hover:text-maroon-700" data-en="Condolences on the death of the mother of DIG (Operations) Md. Moazzem Hossain">ডিআইজি (অপারেশনস) মোঃ মোয়াজ্জেম হোসেনের মায়ের মৃত্যুতে শোক</a></h3>
+                <p class="mt-2 line-clamp-3 h-[5.1em] font-bn text-[1rem] leading-[1.7] text-slate-600" data-en="Monowara Begum (87), mother of APBN Headquarters DIG (Operations) Md. Moazzem Hossain, died of age-related illness at the Heart Foundation in Mirpur, Dhaka, on 17 December. APBN Headquarters expresses its deep sorrow, prays for her soul and offers its sympathy to the bereaved family.">এপিবিএন হেডকোয়ার্টার্সের ডিআইজি (অপারেশনস) জনাব মোঃ মোয়াজ্জেম হোসেনের মা মনোয়ারা বেগম (৮৭) ১৭ ডিসেম্বর রাজধানীর মিরপুরের হার্ট ফাউন্ডেশনে বার্ধক্যজনিত রোগে মৃত্যুবরণ করেছেন। এপিবিএন হেডকোয়ার্টার্স গভীর শোক প্রকাশ করছে, মরহুমার মাগফিরাত কামনা করছে এবং শোকসন্তপ্ত পরিবারের প্রতি সমবেদনা জানাচ্ছে।</p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-4">
+                  <time class="inline-flex items-center gap-1.5 rounded-full bg-maroon-100 px-3 py-1 font-bn text-[.9rem] font-bold text-maroon-800" datetime="2026-12-17"><i data-lucide="calendar-days" class="h-3.5 w-3.5"></i><span data-en="17 December 2026">১৭ ডিসেম্বর ২০২৬</span></time>
+                  <span class="flex items-center gap-3">
+                    <button type="button" class="news-more inline-flex items-center gap-1 rounded-full bg-maroon-700 px-3.5 py-1.5 font-bn text-[.88rem] font-semibold text-white transition-colors hover:bg-maroon-900" aria-haspopup="dialog"><span data-en="Read more">আরও পড়ুন</span><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
+                    <a href="https://www.facebook.com/share/p/19xo7UkAQK/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[.85rem] font-medium text-slate-500 transition-colors hover:text-[#1877f2]"><i class="fa-brands fa-facebook text-[#1877f2]" aria-hidden="true"></i><span data-en="Source">সূত্র</span><i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="reveal flex">
+            <article class="group/news relative flex h-[384px] w-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,.6)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_55px_-18px_rgba(0,0,0,.75)] after:absolute after:bottom-0 after:left-0 after:h-1 after:w-0 after:bg-gold-400 after:transition-all after:duration-500 hover:after:w-full">
+              <a href="https://www.facebook.com/APBnHeadquarter" target="_blank" rel="noopener" class="relative block min-h-0 flex-1 overflow-hidden bg-navy-950 before:pointer-events-none before:absolute before:inset-y-0 before:-left-[60%] before:z-[1] before:w-1/2 before:skew-x-[-20deg] before:bg-gradient-to-r before:from-white/0 before:via-white/35 before:to-white/0 before:transition-[left] before:duration-700 group-hover/news:before:left-[130%]" tabindex="-1" aria-hidden="true">
+                <img src="assets/img/news/arrest-16apbn-2026-12-17.jpg" width="713" height="491" alt="" class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover/news:scale-110" loading="lazy" />
+                <span class="absolute right-3 top-3 z-[2] inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-bn text-[.82rem] font-semibold shadow-md bg-maroon-700 text-white"><i data-lucide="siren" class="h-3.5 w-3.5"></i><span data-en="Arrest">গ্রেপ্তার</span></span>
+              </a>
+              <div class="flex flex-none flex-col px-5 pb-4 pt-4">
+                <h3 class="line-clamp-2 h-[2.9em] font-bn text-[1.15rem] font-bold leading-[1.45] text-navy-900"><a href="https://www.facebook.com/APBnHeadquarter" target="_blank" rel="noopener" class="transition-colors hover:text-maroon-700" data-en="APBN 16 arrests a fugitive accused in an attempted child rape case in Teknaf">১৬ এপিবিএন-এর অভিযানে টেকনাফে শিশু ধর্ষণচেষ্টা মামলার পলাতক আসামি গ্রেপ্তার</a></h3>
+                <p class="mt-2 line-clamp-3 h-[5.1em] font-bn text-[1rem] leading-[1.7] text-slate-600" data-en="APBN 16 arrested a fugitive accused in an attempted child rape case in Teknaf. Details are on the official Facebook page of APBN Headquarters.">টেকনাফে শিশু ধর্ষণচেষ্টার মামলায় পলাতক এক আসামিকে অভিযান চালিয়ে গ্রেপ্তার করেছে ১৬ এপিবিএন। বিস্তারিত তথ্য এপিবিএন সদর দপ্তরের অফিসিয়াল ফেসবুক পেজে দেওয়া হয়েছে।</p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-4">
+                  <time class="inline-flex items-center gap-1.5 rounded-full bg-maroon-100 px-3 py-1 font-bn text-[.9rem] font-bold text-maroon-800" datetime="2026-12-17"><i data-lucide="calendar-days" class="h-3.5 w-3.5"></i><span data-en="17 December 2026">১৭ ডিসেম্বর ২০২৬</span></time>
+                  <span class="flex items-center gap-3">
+                    <button type="button" class="news-more inline-flex items-center gap-1 rounded-full bg-maroon-700 px-3.5 py-1.5 font-bn text-[.88rem] font-semibold text-white transition-colors hover:bg-maroon-900" aria-haspopup="dialog"><span data-en="Read more">আরও পড়ুন</span><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
+                    <a href="https://www.facebook.com/APBnHeadquarter" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[.85rem] font-medium text-slate-500 transition-colors hover:text-[#1877f2]"><i class="fa-brands fa-facebook text-[#1877f2]" aria-hidden="true"></i><span data-en="Source">সূত্র</span><i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="reveal flex">
+            <article class="group/news relative flex h-[384px] w-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,.6)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_55px_-18px_rgba(0,0,0,.75)] after:absolute after:bottom-0 after:left-0 after:h-1 after:w-0 after:bg-gold-400 after:transition-all after:duration-500 hover:after:w-full">
+              <a href="https://www.facebook.com/share/p/1KoeYz2Cai/" target="_blank" rel="noopener" class="relative block min-h-0 flex-1 overflow-hidden bg-navy-950 before:pointer-events-none before:absolute before:inset-y-0 before:-left-[60%] before:z-[1] before:w-1/2 before:skew-x-[-20deg] before:bg-gradient-to-r before:from-white/0 before:via-white/35 before:to-white/0 before:transition-[left] before:duration-700 group-hover/news:before:left-[130%]" tabindex="-1" aria-hidden="true">
+                <img src="assets/img/news/victory-day-2026-12-16.jpg" width="1000" height="715" alt="" class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover/news:scale-110" loading="lazy" />
+                <span class="absolute right-3 top-3 z-[2] inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-bn text-[.82rem] font-semibold shadow-md bg-forest-700 text-white"><i data-lucide="flag" class="h-3.5 w-3.5"></i><span data-en="Victory Day">বিজয় দিবস</span></span>
+              </a>
+              <div class="flex flex-none flex-col px-5 pb-4 pt-4">
+                <h3 class="line-clamp-2 h-[2.9em] font-bn text-[1.15rem] font-bold leading-[1.45] text-navy-900"><a href="https://www.facebook.com/share/p/1KoeYz2Cai/" target="_blank" rel="noopener" class="transition-colors hover:text-maroon-700" data-en="Victory Day tribute to the police heroes of 1971">মহান বিজয় দিবসে বীর পুলিশ সদস্যদের প্রতি শ্রদ্ধা</a></h3>
+                <p class="mt-2 line-clamp-3 h-[5.1em] font-bn text-[1rem] leading-[1.7] text-slate-600" data-en="The Bangladesh Police has a proud history of sacrifice in the 1971 Liberation War. At its very start, Bengali police at Rajarbagh Police Lines raised the first armed resistance against the Pakistani occupation army, and many police members gave their lives for independence. On Victory Day, APBN Headquarters paid deep respect to all the police heroes and martyred freedom fighters, and greeted everyone.">১৯৭১ সালের মহান মুক্তিযুদ্ধে বাংলাদেশ পুলিশের রয়েছে গৌরবোজ্জ্বল ও আত্মত্যাগের ইতিহাস। মুক্তিযুদ্ধের সূচনালগ্নে রাজারবাগ পুলিশ লাইন্সে বাঙালি পুলিশ সদস্যরা পাকিস্তানি হানাদার বাহিনীর বিরুদ্ধে প্রথম সশস্ত্র প্রতিরোধ গড়ে তোলেন, আর দেশের স্বাধীনতার জন্য জীবন উৎসর্গ করেন অসংখ্য পুলিশ সদস্য। মহান বিজয় দিবসে আত্মোৎসর্গকারী সকল বীর পুলিশ সদস্য ও শহীদ বীর মুক্তিযোদ্ধাদের প্রতি গভীর শ্রদ্ধা ও সবাইকে শুভেচ্ছা জানিয়েছে এপিবিএন সদর দপ্তর।</p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-4">
+                  <time class="inline-flex items-center gap-1.5 rounded-full bg-maroon-100 px-3 py-1 font-bn text-[.9rem] font-bold text-maroon-800" datetime="2026-12-16"><i data-lucide="calendar-days" class="h-3.5 w-3.5"></i><span data-en="16 December 2026">১৬ ডিসেম্বর ২০২৬</span></time>
+                  <span class="flex items-center gap-3">
+                    <button type="button" class="news-more inline-flex items-center gap-1 rounded-full bg-maroon-700 px-3.5 py-1.5 font-bn text-[.88rem] font-semibold text-white transition-colors hover:bg-maroon-900" aria-haspopup="dialog"><span data-en="Read more">আরও পড়ুন</span><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
+                    <a href="https://www.facebook.com/share/p/1KoeYz2Cai/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[.85rem] font-medium text-slate-500 transition-colors hover:text-[#1877f2]"><i class="fa-brands fa-facebook text-[#1877f2]" aria-hidden="true"></i><span data-en="Source">সূত্র</span><i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="reveal flex">
+            <article class="group/news relative flex h-[384px] w-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,.6)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_55px_-18px_rgba(0,0,0,.75)] after:absolute after:bottom-0 after:left-0 after:h-1 after:w-0 after:bg-gold-400 after:transition-all after:duration-500 hover:after:w-full">
+              <a href="https://www.facebook.com/share/p/1DoJGQTRjG/" target="_blank" rel="noopener" class="relative block min-h-0 flex-1 overflow-hidden bg-navy-950 before:pointer-events-none before:absolute before:inset-y-0 before:-left-[60%] before:z-[1] before:w-1/2 before:skew-x-[-20deg] before:bg-gradient-to-r before:from-white/0 before:via-white/35 before:to-white/0 before:transition-[left] before:duration-700 group-hover/news:before:left-[130%]" tabindex="-1" aria-hidden="true">
+                <img src="assets/img/news/arrest-8apbn-2026-12-13.jpg" width="423" height="326" alt="" class="absolute inset-0 h-full w-full object-cover object-[50%_60%] transition-transform duration-700 group-hover/news:scale-110" loading="lazy" />
+                <span class="absolute right-3 top-3 z-[2] inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-bn text-[.82rem] font-semibold shadow-md bg-maroon-700 text-white"><i data-lucide="siren" class="h-3.5 w-3.5"></i><span data-en="Arrest">গ্রেপ্তার</span></span>
+              </a>
+              <div class="flex flex-none flex-col px-5 pb-4 pt-4">
+                <h3 class="line-clamp-2 h-[2.9em] font-bn text-[1.15rem] font-bold leading-[1.45] text-navy-900"><a href="https://www.facebook.com/share/p/1DoJGQTRjG/" target="_blank" rel="noopener" class="transition-colors hover:text-maroon-700" data-en="APBN 8 arrests a fugitive suspect in a robbery-preparation case in Ukhia">৮ এপিবিএন-এর অভিযানে উখিয়ায় ডাকাতির প্রস্তুতি মামলার পলাতক আসামি গ্রেফতার</a></h3>
+                <p class="mt-2 line-clamp-3 h-[5.1em] font-bn text-[1rem] leading-[1.7] text-slate-600" data-en="In a special operation, Jamtoli Police Camp under 8 Armed Police Battalion (APBN 8) arrested Nur Bashar (40), a fugitive suspect in a robbery-preparation case filed with Ukhia police station. He was arrested at 7:30 pm on 11 December 2026.">৮ আর্মড পুলিশ ব্যাটালিয়ন (৮ এপিবিএন)-এর অধীন জামতলী পুলিশ ক্যাম্পের বিশেষ অভিযানে উখিয়া থানার ডাকাতির প্রস্তুতি মামলার পলাতক সন্দিগ্ধ আসামি নূর বশর (৪০)-কে গ্রেফতার করা হয়েছে। গ্রেফতারের তারিখ ও সময়: ১১ ডিসেম্বর ২০২৬, রাত ১৯:৩০ ঘটিকা।</p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-4">
+                  <time class="inline-flex items-center gap-1.5 rounded-full bg-maroon-100 px-3 py-1 font-bn text-[.9rem] font-bold text-maroon-800" datetime="2026-12-13"><i data-lucide="calendar-days" class="h-3.5 w-3.5"></i><span data-en="13 December 2026">১৩ ডিসেম্বর ২০২৬</span></time>
+                  <span class="flex items-center gap-3">
+                    <button type="button" class="news-more inline-flex items-center gap-1 rounded-full bg-maroon-700 px-3.5 py-1.5 font-bn text-[.88rem] font-semibold text-white transition-colors hover:bg-maroon-900" aria-haspopup="dialog"><span data-en="Read more">আরও পড়ুন</span><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
+                    <a href="https://www.facebook.com/share/p/1DoJGQTRjG/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[.85rem] font-medium text-slate-500 transition-colors hover:text-[#1877f2]"><i class="fa-brands fa-facebook text-[#1877f2]" aria-hidden="true"></i><span data-en="Source">সূত্র</span><i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="reveal flex">
+            <article class="group/news relative flex h-[384px] w-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,.6)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_55px_-18px_rgba(0,0,0,.75)] after:absolute after:bottom-0 after:left-0 after:h-1 after:w-0 after:bg-gold-400 after:transition-all after:duration-500 hover:after:w-full">
+              <a href="https://www.facebook.com/share/p/1Cm46UW2XK/" target="_blank" rel="noopener" class="relative block min-h-0 flex-1 overflow-hidden bg-navy-950 before:pointer-events-none before:absolute before:inset-y-0 before:-left-[60%] before:z-[1] before:w-1/2 before:skew-x-[-20deg] before:bg-gradient-to-r before:from-white/0 before:via-white/35 before:to-white/0 before:transition-[left] before:duration-700 group-hover/news:before:left-[130%]" tabindex="-1" aria-hidden="true">
+                <img src="assets/img/news/visit-head-2026-12-11.jpg" width="1000" height="657" alt="" class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover/news:scale-110" loading="lazy" />
+                <span class="absolute right-3 top-3 z-[2] inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-bn text-[.82rem] font-semibold shadow-md bg-navy-950 text-white"><i data-lucide="building-2" class="h-3.5 w-3.5"></i><span data-en="Visit">পরিদর্শন</span></span>
+              </a>
+              <div class="flex flex-none flex-col px-5 pb-4 pt-4">
+                <h3 class="line-clamp-2 h-[2.9em] font-bn text-[1.15rem] font-bold leading-[1.45] text-navy-900"><a href="https://www.facebook.com/share/p/1Cm46UW2XK/" target="_blank" rel="noopener" class="transition-colors hover:text-maroon-700" data-en="APBN chief visits police stations in Madaripur and Gopalganj">মাদারীপুর ও গোপালগঞ্জের বিভিন্ন থানা পরিদর্শনে এপিবিএন প্রধান</a></h3>
+                <p class="mt-2 line-clamp-3 h-[5.1em] font-bn text-[1rem] leading-[1.7] text-slate-600" data-en="To make policing more dynamic and effective, APBN chief Additional IGP Hasib Aziz, BPM, visited police stations under the Madaripur and Gopalganj district police on 10 December 2026. He discussed law and order, public safety and the deployment and duties of APBN forces with the officers there. He also joined special welfare meetings at the Madaripur and Gopalganj police lines, where members&#x27; welfare, professional skill, morale and discipline were discussed, and he stressed doing the job with honesty, dedication and the highest professionalism to keep people and their property safe. SRB chief Additional IGP Farooq Ahmed, Dhaka Range DIG Md. Mostafizur Rahman, APBN Headquarters&#x27; DIG (Administration) Mohammad Shahjahan, PhD, Additional DIG (Operations and Intelligence) Nurul Islam, the Superintendents of Police of Madaripur, Gopalganj and Shariatpur, the commanding officer of SRB-8 and other officers were present.">বাংলাদেশ পুলিশের সার্বিক কার্যক্রমকে আরও গতিশীল ও কার্যকর করার লক্ষ্যে এপিবিএন প্রধান অতিরিক্ত আইজিপি জনাব হাসিব আজিজ, বিপিএম ১০ ডিসেম্বর ২০২৬ মাদারীপুর ও গোপালগঞ্জ জেলা পুলিশের আওতাধীন বিভিন্ন থানা পরিদর্শন করেন। এ সময় তিনি আইনশৃঙ্খলা পরিস্থিতি, জননিরাপত্তা এবং এপিবিএন-এর ফোর্স মোতায়েন ও দায়িত্ব পালনের বিভিন্ন বিষয়ে সংশ্লিষ্ট কর্মকর্তাদের সঙ্গে মতবিনিময় করেন। এ ছাড়া তিনি মাদারীপুর ও গোপালগঞ্জ জেলা পুলিশ লাইন্সে বিশেষ কল্যাণ সভায় অংশ নেন, যেখানে পুলিশ সদস্যদের কল্যাণ, পেশাগত দক্ষতা, মনোবল ও শৃঙ্খলা নিয়ে আলোচনা হয়; জনগণের জানমালের নিরাপত্তায় সততা, নিষ্ঠা ও সর্বোচ্চ পেশাদারিত্বের সঙ্গে দায়িত্ব পালনের ওপর তিনি গুরুত্বারোপ করেন। উপস্থিত ছিলেন এসআরবি প্রধান অতিরিক্ত আইজিপি জনাব ফারুক আহমেদ, ঢাকা রেঞ্জের ডিআইজি জনাব মোঃ মোস্তাফিজুর রহমান, এপিবিএন সদর দপ্তরের ডিআইজি (প্রশাসন) জনাব মোহাম্মদ শাহজাহান, পিএইচডি, অতিরিক্ত ডিআইজি (অপারেশন্স অ্যান্ড ইন্টেলিজেন্স) জনাব নুরুল ইসলাম, মাদারীপুর, গোপালগঞ্জ ও শরীয়তপুরের পুলিশ সুপার এবং এসআরবি-৮-এর কমান্ডিং অফিসারসহ ঊর্ধ্বতন কর্মকর্তারা।</p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-4">
+                  <time class="inline-flex items-center gap-1.5 rounded-full bg-maroon-100 px-3 py-1 font-bn text-[.9rem] font-bold text-maroon-800" datetime="2026-12-11"><i data-lucide="calendar-days" class="h-3.5 w-3.5"></i><span data-en="11 December 2026">১১ ডিসেম্বর ২০২৬</span></time>
+                  <span class="flex items-center gap-3">
+                    <button type="button" class="news-more inline-flex items-center gap-1 rounded-full bg-maroon-700 px-3.5 py-1.5 font-bn text-[.88rem] font-semibold text-white transition-colors hover:bg-maroon-900" aria-haspopup="dialog"><span data-en="Read more">আরও পড়ুন</span><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
+                    <a href="https://www.facebook.com/share/p/1Cm46UW2XK/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[.85rem] font-medium text-slate-500 transition-colors hover:text-[#1877f2]"><i class="fa-brands fa-facebook text-[#1877f2]" aria-hidden="true"></i><span data-en="Source">সূত্র</span><i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
+                  </span>
+                </div>
               </div>
             </article>
           </li>
         </ul>
+        <!-- pages of three cards: main.js hides the other cards and fills in the page numbers -->
+        <nav id="newsPager" class="mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3" aria-label="News pages" hidden>
+          <button type="button" class="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-white/40 px-3 font-bn sm:px-4 text-[.95rem] font-semibold text-white transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-maroon-900 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-gold-400 disabled:pointer-events-none disabled:opacity-35" data-page="prev" aria-label="Previous page"><i data-lucide="chevron-left" class="h-4 w-4"></i><span class="hidden sm:inline" data-en="Previous">আগের</span></button>
+          <span id="newsPages" class="flex items-center gap-2"></span>
+          <button type="button" class="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-white/40 px-3 font-bn sm:px-4 text-[.95rem] font-semibold text-white transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-maroon-900 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-gold-400 disabled:pointer-events-none disabled:opacity-35" data-page="next" aria-label="Next page"><span class="hidden sm:inline" data-en="Next">পরের</span><i data-lucide="chevron-right" class="h-4 w-4"></i></button>
+        </nav>
       </div>
+
+      <!-- the "Read more" pop-up: main.js fills it from the card that was clicked -->
+      <dialog id="newsView" class="m-auto max-h-[92dvh] w-[min(46rem,calc(100%-1.5rem))] max-w-none overflow-hidden rounded-2xl border-0 bg-white p-0 text-navy-900 shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm open:flex open:flex-col motion-safe:open:animate-pop" aria-labelledby="newsViewTitle">
+        <div class="relative flex-none bg-navy-950">
+          <img id="newsViewImg" alt="" class="mx-auto max-h-[42dvh] w-full object-contain" />
+          <span id="newsViewTag" class="absolute right-4 top-4"></span>
+          <button type="button" id="newsViewClose" class="absolute left-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-black/55 text-white transition-colors hover:bg-gold-400 hover:text-navy-900 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-gold-400" aria-label="Close"><i data-lucide="x" class="h-5 w-5"></i></button>
+        </div>
+        <div class="min-h-0 overflow-y-auto px-6 pb-6 pt-5 sm:px-8">
+          <time id="newsViewDate" class="inline-flex items-center gap-1.5 rounded-full bg-maroon-100 px-3 py-1 font-bn text-[.92rem] font-bold text-maroon-800"></time>
+          <h3 id="newsViewTitle" class="mt-3 font-bn text-[1.35rem] font-bold leading-[1.45] text-navy-900 sm:text-[1.5rem]"></h3>
+          <p id="newsViewText" class="mt-3 font-bn text-[1.05rem] leading-[1.85] text-slate-700"></p>
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
+            <a id="newsViewLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-[#1877f2] px-5 py-2.5 font-bn text-[.95rem] font-semibold text-white transition-colors hover:bg-[#0f5fd1]"><i class="fa-brands fa-facebook" aria-hidden="true"></i><span data-en="View the post on Facebook">ফেসবুকে মূল পোস্ট দেখুন</span></a>
+            <button type="button" data-news-close class="rounded-full border border-slate-300 px-5 py-2.5 font-bn text-[.95rem] font-semibold text-slate-600 transition-colors hover:border-maroon-700 hover:text-maroon-700" data-en="Close">বন্ধ করুন</button>
+          </div>
+        </div>
+      </dialog>
     </section>
 
     <!-- ============ PHOTO GALLERY ============ -->
@@ -1075,7 +1210,7 @@
       </div>
       <div class="pointer-events-none absolute -right-32 -top-40 -z-10 h-96 w-96 rounded-full bg-maroon-700/40 blur-3xl" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-96 w-96 rounded-full bg-gold-400/10 blur-3xl" aria-hidden="true"></div>
-      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="mx-auto max-w-[1600px] px-5">
         <div class="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
           <div>
             <p class="inline-flex items-center gap-[.6rem] text-[13px] font-bold text-gold-300 en:uppercase en:tracking-[.12em] after:h-0.5 after:w-6 after:rounded-[2px] after:bg-current after:opacity-70"><span data-en="Media">মিডিয়া</span></p>
@@ -1084,9 +1219,9 @@
           </div>
           <a href="https://www.youtube.com/@apbnmedia" target="_blank" rel="noopener" data-yt-link class="inline-flex items-center gap-2.5 rounded-full bg-gold-400 px-5 py-2.5 font-bn text-[1rem] font-bold text-maroon-950 shadow-[0_10px_24px_-10px_rgba(228,189,99,.7)] transition duration-200 hover:-translate-y-0.5 hover:bg-gold-300"><i class="fa-brands fa-youtube text-[1.2rem] text-[#ff0000]" aria-hidden="true"></i><span data-en="See more videos">আরও ভিডিও দেখুন</span><i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
         </div>
-        <ul class="grid gap-6 sm:grid-cols-2 lg:gap-8">
-          <li class="reveal group/vid rounded-[1rem] bg-gradient-to-br from-[#e3263a] via-maroon-700 to-maroon-900 p-[5px] shadow-[0_22px_44px_-20px_rgba(0,0,0,.9)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_50px_-18px_rgba(227,38,58,.45)]">
-            <div class="yt-frame relative aspect-video overflow-hidden rounded-[.7rem] bg-black">
+        <ul class="grid gap-3 sm:grid-cols-2">
+          <li class="reveal group/vid shadow-[0_22px_44px_-20px_rgba(0,0,0,.9)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_50px_-18px_rgba(0,0,0,.95)]">
+            <div class="yt-frame relative aspect-video overflow-hidden bg-black">
               <button type="button" class="yt-play absolute inset-0 grid place-items-center text-left" data-yt="KU1nFLobPH4" data-title="আফগানিস্তান থেকে বাংলাদেশে এসে ফিরে পেলেন নিজের শখের প্রিয় মোবাইল ফোন!" aria-label="ভিডিও চালান: আফগানিস্তান থেকে বাংলাদেশে এসে ফিরে পেলেন নিজের শখের প্রিয় মোবাইল ফোন!">
                 <img src="https://i.ytimg.com/vi/KU1nFLobPH4/hqdefault.jpg" width="480" height="360" alt="" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover/vid:scale-105" loading="lazy" />
                 <span class="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,.78),rgba(0,0,0,.15)_38%,rgba(0,0,0,0)_60%,rgba(0,0,0,.55))]"></span>
@@ -1098,13 +1233,13 @@
                     <span class="mt-0.5 block text-[.75rem] font-medium text-white/80 sm:text-[.8rem]">APBn Media</span>
                   </span>
                 </span>
-                <span class="relative grid h-11 w-16 place-items-center rounded-[.9rem] bg-[#ff0000] text-white shadow-[0_8px_24px_-6px_rgba(0,0,0,.7)] transition duration-300 group-hover/vid:scale-110 group-hover/vid:bg-[#e00000] sm:h-12 sm:w-[4.4rem]"><i data-lucide="play" class="h-6 w-6 translate-x-[1px] fill-current"></i></span>
+                <span class="relative grid h-11 w-16 place-items-center bg-[#ff0000] text-white shadow-[0_8px_24px_-6px_rgba(0,0,0,.7)] transition duration-300 group-hover/vid:scale-110 group-hover/vid:bg-[#e00000] sm:h-12 sm:w-[4.4rem]"><i data-lucide="play" class="h-6 w-6 translate-x-[1px] fill-current"></i></span>
               </button>
               <a href="https://youtu.be/KU1nFLobPH4" target="_blank" rel="noopener" class="yt-over absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1.5 text-[.8rem] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-black/85 sm:bottom-3.5 sm:right-3.5"><span data-en="Watch on">দেখুন</span><i class="fa-brands fa-youtube text-[1.05rem] text-[#ff0000]" aria-hidden="true"></i><span>YouTube</span></a>
             </div>
           </li>
-          <li class="reveal group/vid rounded-[1rem] bg-gradient-to-br from-[#e3263a] via-maroon-700 to-maroon-900 p-[5px] shadow-[0_22px_44px_-20px_rgba(0,0,0,.9)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_50px_-18px_rgba(227,38,58,.45)]">
-            <div class="yt-frame relative aspect-video overflow-hidden rounded-[.7rem] bg-black">
+          <li class="reveal group/vid shadow-[0_22px_44px_-20px_rgba(0,0,0,.9)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_50px_-18px_rgba(0,0,0,.95)]">
+            <div class="yt-frame relative aspect-video overflow-hidden bg-black">
               <button type="button" class="yt-play absolute inset-0 grid place-items-center text-left" data-yt="Ke_OzLFVmcA" data-title="ছিনতাইয়ের ৭ মাস পর হারানো মোবাইল ফোন উদ্ধার করল এপিবিএন" aria-label="ভিডিও চালান: ছিনতাইয়ের ৭ মাস পর হারানো মোবাইল ফোন উদ্ধার করল এপিবিএন">
                 <img src="https://i.ytimg.com/vi/Ke_OzLFVmcA/hqdefault.jpg" width="480" height="360" alt="" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover/vid:scale-105" loading="lazy" />
                 <span class="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,.78),rgba(0,0,0,.15)_38%,rgba(0,0,0,0)_60%,rgba(0,0,0,.55))]"></span>
@@ -1116,13 +1251,13 @@
                     <span class="mt-0.5 block text-[.75rem] font-medium text-white/80 sm:text-[.8rem]">APBn Media</span>
                   </span>
                 </span>
-                <span class="relative grid h-11 w-16 place-items-center rounded-[.9rem] bg-[#ff0000] text-white shadow-[0_8px_24px_-6px_rgba(0,0,0,.7)] transition duration-300 group-hover/vid:scale-110 group-hover/vid:bg-[#e00000] sm:h-12 sm:w-[4.4rem]"><i data-lucide="play" class="h-6 w-6 translate-x-[1px] fill-current"></i></span>
+                <span class="relative grid h-11 w-16 place-items-center bg-[#ff0000] text-white shadow-[0_8px_24px_-6px_rgba(0,0,0,.7)] transition duration-300 group-hover/vid:scale-110 group-hover/vid:bg-[#e00000] sm:h-12 sm:w-[4.4rem]"><i data-lucide="play" class="h-6 w-6 translate-x-[1px] fill-current"></i></span>
               </button>
               <a href="https://youtu.be/Ke_OzLFVmcA" target="_blank" rel="noopener" class="yt-over absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1.5 text-[.8rem] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-black/85 sm:bottom-3.5 sm:right-3.5"><span data-en="Watch on">দেখুন</span><i class="fa-brands fa-youtube text-[1.05rem] text-[#ff0000]" aria-hidden="true"></i><span>YouTube</span></a>
             </div>
           </li>
-          <li class="reveal group/vid rounded-[1rem] bg-gradient-to-br from-[#e3263a] via-maroon-700 to-maroon-900 p-[5px] shadow-[0_22px_44px_-20px_rgba(0,0,0,.9)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_50px_-18px_rgba(227,38,58,.45)]">
-            <div class="yt-frame relative aspect-video overflow-hidden rounded-[.7rem] bg-black">
+          <li class="reveal group/vid shadow-[0_22px_44px_-20px_rgba(0,0,0,.9)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_50px_-18px_rgba(0,0,0,.95)]">
+            <div class="yt-frame relative aspect-video overflow-hidden bg-black">
               <button type="button" class="yt-play absolute inset-0 grid place-items-center text-left" data-yt="-QuzSPsfw4M" data-title="মৃত মেয়ের স্মৃতিবিজড়িত হারানো মোবাইল ফোন ফিরে পেয়ে এপিবিএনের প্রতি মায়ের আবেগঘন কৃতজ্ঞতা প্রকাশ।" aria-label="ভিডিও চালান: মৃত মেয়ের স্মৃতিবিজড়িত হারানো মোবাইল ফোন ফিরে পেয়ে এপিবিএনের প্রতি মায়ের আবেগঘন কৃতজ্ঞতা প্রকাশ।">
                 <img src="https://i.ytimg.com/vi/-QuzSPsfw4M/hqdefault.jpg" width="480" height="360" alt="" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover/vid:scale-105" loading="lazy" />
                 <span class="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,.78),rgba(0,0,0,.15)_38%,rgba(0,0,0,0)_60%,rgba(0,0,0,.55))]"></span>
@@ -1134,13 +1269,13 @@
                     <span class="mt-0.5 block text-[.75rem] font-medium text-white/80 sm:text-[.8rem]">APBn Media</span>
                   </span>
                 </span>
-                <span class="relative grid h-11 w-16 place-items-center rounded-[.9rem] bg-[#ff0000] text-white shadow-[0_8px_24px_-6px_rgba(0,0,0,.7)] transition duration-300 group-hover/vid:scale-110 group-hover/vid:bg-[#e00000] sm:h-12 sm:w-[4.4rem]"><i data-lucide="play" class="h-6 w-6 translate-x-[1px] fill-current"></i></span>
+                <span class="relative grid h-11 w-16 place-items-center bg-[#ff0000] text-white shadow-[0_8px_24px_-6px_rgba(0,0,0,.7)] transition duration-300 group-hover/vid:scale-110 group-hover/vid:bg-[#e00000] sm:h-12 sm:w-[4.4rem]"><i data-lucide="play" class="h-6 w-6 translate-x-[1px] fill-current"></i></span>
               </button>
               <a href="https://youtu.be/-QuzSPsfw4M" target="_blank" rel="noopener" class="yt-over absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1.5 text-[.8rem] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-black/85 sm:bottom-3.5 sm:right-3.5"><span data-en="Watch on">দেখুন</span><i class="fa-brands fa-youtube text-[1.05rem] text-[#ff0000]" aria-hidden="true"></i><span>YouTube</span></a>
             </div>
           </li>
-          <li class="reveal group/vid rounded-[1rem] bg-gradient-to-br from-[#e3263a] via-maroon-700 to-maroon-900 p-[5px] shadow-[0_22px_44px_-20px_rgba(0,0,0,.9)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_50px_-18px_rgba(227,38,58,.45)]">
-            <div class="yt-frame relative aspect-video overflow-hidden rounded-[.7rem] bg-black">
+          <li class="reveal group/vid shadow-[0_22px_44px_-20px_rgba(0,0,0,.9)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_50px_-18px_rgba(0,0,0,.95)]">
+            <div class="yt-frame relative aspect-video overflow-hidden bg-black">
               <button type="button" class="yt-play absolute inset-0 grid place-items-center text-left" data-yt="VMouahD1g5s" data-title="বাংলাদেশ পুলিশের একমাত্র ইউনিট APBn-এর সম্মিলিত মাস্টার প্যারেড অনুষ্ঠিত | Master Parade 2026" aria-label="ভিডিও চালান: বাংলাদেশ পুলিশের একমাত্র ইউনিট APBn-এর সম্মিলিত মাস্টার প্যারেড অনুষ্ঠিত | Master Parade 2026">
                 <img src="https://i.ytimg.com/vi/VMouahD1g5s/hqdefault.jpg" width="480" height="360" alt="" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover/vid:scale-105" loading="lazy" />
                 <span class="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,.78),rgba(0,0,0,.15)_38%,rgba(0,0,0,0)_60%,rgba(0,0,0,.55))]"></span>
@@ -1152,7 +1287,7 @@
                     <span class="mt-0.5 block text-[.75rem] font-medium text-white/80 sm:text-[.8rem]">APBn Media</span>
                   </span>
                 </span>
-                <span class="relative grid h-11 w-16 place-items-center rounded-[.9rem] bg-[#ff0000] text-white shadow-[0_8px_24px_-6px_rgba(0,0,0,.7)] transition duration-300 group-hover/vid:scale-110 group-hover/vid:bg-[#e00000] sm:h-12 sm:w-[4.4rem]"><i data-lucide="play" class="h-6 w-6 translate-x-[1px] fill-current"></i></span>
+                <span class="relative grid h-11 w-16 place-items-center bg-[#ff0000] text-white shadow-[0_8px_24px_-6px_rgba(0,0,0,.7)] transition duration-300 group-hover/vid:scale-110 group-hover/vid:bg-[#e00000] sm:h-12 sm:w-[4.4rem]"><i data-lucide="play" class="h-6 w-6 translate-x-[1px] fill-current"></i></span>
               </button>
               <a href="https://youtu.be/VMouahD1g5s" target="_blank" rel="noopener" class="yt-over absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1.5 text-[.8rem] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-black/85 sm:bottom-3.5 sm:right-3.5"><span data-en="Watch on">দেখুন</span><i class="fa-brands fa-youtube text-[1.05rem] text-[#ff0000]" aria-hidden="true"></i><span>YouTube</span></a>
             </div>
