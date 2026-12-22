@@ -268,6 +268,85 @@
   };
   ['#missionCarousel', '#visionCarousel'].forEach((id) => { const el = $(id); if (el) carousel(el); });
 
+  /* ---------- News cards: three to a page, with page buttons under them ---------- */
+  const newsPager = $('#newsPager');
+  if (newsPager) {
+    const PER = 3;
+    const items = $$('#news ul > li');
+    const pages = Math.ceil(items.length / PER);
+    const numbers = $('#newsPages');
+    const bn = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+    const english = () => root.lang === 'en';
+    let page = 0;
+    const nums = Array.from({ length: pages }, (_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'grid h-11 w-11 place-items-center rounded-full border border-white/40 font-bn text-[1rem] font-bold text-white transition-colors hover:border-gold-400 hover:text-gold-300 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-gold-400 [&.is-active]:border-gold-400 [&.is-active]:bg-gold-400 [&.is-active]:text-maroon-900';
+      b.addEventListener('click', () => show(i, true));
+      numbers.appendChild(b);
+      return b;
+    });
+    const show = (p, jump) => {
+      page = Math.max(0, Math.min(pages - 1, p));
+      items.forEach((li, i) => {
+        const on = Math.floor(i / PER) === page;
+        li.classList.toggle('hidden', !on);
+        if (on && jump) { li.classList.remove('in-view'); void li.offsetWidth; li.classList.add('in-view'); } // fade the new page in
+      });
+      nums.forEach((b, i) => {
+        b.textContent = english() ? String(i + 1) : bn(i + 1);
+        b.classList.toggle('is-active', i === page);
+        b.setAttribute('aria-label', (english() ? 'Page ' : 'পাতা ') + (i + 1));
+        if (i === page) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      });
+      $('[data-page="prev"]', newsPager).disabled = page === 0;
+      $('[data-page="next"]', newsPager).disabled = page === pages - 1;
+      // on a phone the cards are stacked, so bring the top of the section back into view
+      if (jump) {
+        const top = $('#news').getBoundingClientRect().top;
+        if (top < 0) $('#news').scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+    $('[data-page="prev"]', newsPager).addEventListener('click', () => show(page - 1, true));
+    $('[data-page="next"]', newsPager).addEventListener('click', () => show(page + 1, true));
+    $$('.lang-btn').forEach((b) => b.addEventListener('click', () => setTimeout(() => show(page), 0)));
+    if (pages > 1) newsPager.hidden = false;
+    show(0);
+  }
+
+  /* ---------- News cards: "Read more" opens the whole post in a pop-up ---------- */
+  const newsView = $('#newsView');
+  if (newsView && newsView.showModal) {
+    const pane = $('.overflow-y-auto', newsView);
+    let from = null;
+    $$('.news-more').forEach((btn) => btn.addEventListener('click', () => {
+      const card = btn.closest('article');
+      const pic = $('img', card);
+      const tag = $('a > span', card);
+      const time = $('time', card);
+      $('#newsViewImg').src = pic.src;
+      $('#newsViewImg').classList.toggle('grayscale', pic.classList.contains('grayscale'));
+      $('#newsViewTag').className = tag.className.replace('right-3 top-3', 'right-4 top-4');
+      $('#newsViewTag').innerHTML = tag.innerHTML;
+      $('#newsViewDate').innerHTML = time.innerHTML;
+      $('#newsViewDate').setAttribute('datetime', time.getAttribute('datetime'));
+      $('#newsViewTitle').textContent = $('h3', card).textContent.trim();
+      $('#newsViewText').textContent = $('p', card).textContent.trim();
+      $('#newsViewLink').href = $('h3 a', card).href;
+      from = btn;
+      newsView.showModal();
+      pane.scrollTop = 0;
+      root.classList.add('news-open');
+    }));
+    $$('#newsViewClose, [data-news-close]', newsView).forEach((b) => b.addEventListener('click', () => newsView.close()));
+    // a click on the dark area around the pop-up closes it
+    newsView.addEventListener('click', (e) => { if (e.target === newsView) newsView.close(); });
+    newsView.addEventListener('close', () => {
+      root.classList.remove('news-open');
+      if (from) from.focus();
+    });
+  }
+
   /* ---------- Videos: a thumbnail until clicked, then the YouTube player in its place ---------- */
   // the player loads only on request, from youtube-nocookie.com, so the page stays light
   $$('.yt-play').forEach((btn) => btn.addEventListener('click', () => {
