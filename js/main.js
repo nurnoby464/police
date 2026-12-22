@@ -134,9 +134,9 @@
   }
 
   /* ---------- Breaking news bar ---------- */
-  // built from the #news list, before the language switch collects its [data-en] elements
+  // built from the .ticker-source list, before the language switch collects its [data-en] elements
   const ticker = $('#ticker');
-  const headlines = $$('#news .news-item').slice(0, 4);
+  const headlines = ticker ? $$('.ticker-source li', ticker) : [];
   if (ticker && headlines.length) {
     const view = $('.ticker-view', ticker);
     const list = document.createElement('ul');
@@ -144,14 +144,11 @@
     list.className = 'flex min-w-full flex-none animate-ticker items-center justify-around '
       + 'can-hover:group-hover/ticker:[animation-play-state:paused] group-[.is-paused]/hero:[animation-play-state:paused] '
       + 'group-has-[:focus-visible]/ticker:animate-none motion-reduce:animate-none';
-    headlines.forEach((item) => {
-      const title = $('.news-title', item);
+    headlines.forEach((title) => {
       const li = document.createElement('li');
       li.className = 'flex items-center whitespace-nowrap before:mx-5 before:h-[.45rem] before:w-[.45rem] before:flex-none before:rotate-45 before:bg-gold-400';
-      const a = document.createElement('a');
-      a.className = 'py-2 text-[1rem] font-medium hover:text-gold-300 hover:underline hover:underline-offset-[.25em] md:text-[1.08rem] '
-        + 'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-400';
-      a.href = item.getAttribute('href');
+      const a = document.createElement('span'); // plain text: there is no news page to open
+      a.className = 'py-2 text-[1rem] font-medium md:text-[1.08rem]';
       a.innerHTML = title.innerHTML;
       if (title.dataset.en) a.dataset.en = title.dataset.en;
       li.append(a);
@@ -160,14 +157,12 @@
     const copy = list.cloneNode(true); // follows the first list to close the loop
     copy.setAttribute('aria-hidden', 'true');
     copy.classList.add('motion-reduce:hidden');
-    $$('a', copy).forEach((a) => { a.tabIndex = -1; });
     view.append(list, copy);
     ticker.hidden = false;
     // same reading speed whatever the length of the text: 70px a second
     const setSpeed = () => view.style.setProperty('--tick-t', Math.round(list.offsetWidth / 70) + 's');
     setSpeed();
     if ('ResizeObserver' in window) new ResizeObserver(setSpeed).observe(list);
-    view.addEventListener('focusout', () => { view.scrollLeft = 0; });
   }
 
   /* ---------- Mission and Vision photos: endless sliding carousels ---------- */
@@ -272,6 +267,20 @@
     setPaused(paused);
   };
   ['#missionCarousel', '#visionCarousel'].forEach((id) => { const el = $(id); if (el) carousel(el); });
+
+  /* ---------- Videos: a thumbnail until clicked, then the YouTube player in its place ---------- */
+  // the player loads only on request, from youtube-nocookie.com, so the page stays light
+  $$('.yt-play').forEach((btn) => btn.addEventListener('click', () => {
+    const player = document.createElement('iframe');
+    player.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0`;
+    player.title = btn.dataset.title;
+    player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.allowFullscreen = true;
+    player.className = 'absolute inset-0 h-full w-full';
+    btn.parentElement.querySelectorAll('.yt-over').forEach((el) => el.remove()); // the 'Watch on YouTube' pill; the player has its own
+    btn.replaceWith(player);
+  }));
 
   /* ---------- Head of APBN: gold lights floating up behind the portrait ---------- */
   const lightsCanvas = $('#headLights');
