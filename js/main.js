@@ -6,10 +6,6 @@
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
-  const store = {
-    get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
-    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } },
-  };
   const root = document.documentElement;
 
   /* ---------- Icons ---------- */
@@ -27,7 +23,7 @@
     const lines = $$('.hero-line', hero); // one line of text per slide
     const dots = $$('.hero-dot', hero);
     const playBtn = $('#heroPlay');
-    const DELAY = 3000; // how long each photo has, including the slide itself (.6s in CSS)
+    const DELAY = 3000; // how long each photo has, including the slide itself (.6s, animate-hero-in)
     const holds = new Set(); // what holds the slideshow for a moment: a hovered link, keyboard focus, touch
     let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let index = 0;
@@ -144,11 +140,17 @@
   if (ticker && headlines.length) {
     const view = $('.ticker-view', ticker);
     const list = document.createElement('ul');
-    list.className = 'ticker-list';
+    // stands still under the pointer, while paused, and on keyboard focus so the browser can scroll the link into view
+    list.className = 'flex min-w-full flex-none animate-ticker items-center justify-around '
+      + 'can-hover:group-hover/ticker:[animation-play-state:paused] group-[.is-paused]/hero:[animation-play-state:paused] '
+      + 'group-has-[:focus-visible]/ticker:animate-none motion-reduce:animate-none';
     headlines.forEach((item) => {
       const title = $('.news-title', item);
       const li = document.createElement('li');
+      li.className = 'flex items-center whitespace-nowrap before:mx-5 before:h-[.45rem] before:w-[.45rem] before:flex-none before:rotate-45 before:bg-gold-400';
       const a = document.createElement('a');
+      a.className = 'py-2 text-[1rem] font-medium hover:text-gold-300 hover:underline hover:underline-offset-[.25em] md:text-[1.08rem] '
+        + 'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-400';
       a.href = item.getAttribute('href');
       a.innerHTML = title.innerHTML;
       if (title.dataset.en) a.dataset.en = title.dataset.en;
@@ -157,6 +159,7 @@
     });
     const copy = list.cloneNode(true); // follows the first list to close the loop
     copy.setAttribute('aria-hidden', 'true');
+    copy.classList.add('motion-reduce:hidden');
     $$('a', copy).forEach((a) => { a.tabIndex = -1; });
     view.append(list, copy);
     ticker.hidden = false;
@@ -166,6 +169,109 @@
     if ('ResizeObserver' in window) new ResizeObserver(setSpeed).observe(list);
     view.addEventListener('focusout', () => { view.scrollLeft = 0; });
   }
+
+  /* ---------- Mission and Vision photos: endless sliding carousels ---------- */
+  // a copy of the first photo follows the last one, so the track always slides forward and never runs back
+  const carousel = (mc) => {
+    const track = $('.mc-track', mc);
+    const slides = $$('.mc-slide', mc);
+    const dots = $$('.mc-dot', mc);
+    const count = $('.mc-count', mc);
+    const playBtn = $('.mc-play', mc);
+    const MC_DELAY = 2500; // time per photo, including the .6s slide
+    const total = slides.length;
+    const first = slides[0].cloneNode(true); // made before the language switch collects [data-en], so it is translated too
+    first.setAttribute('aria-hidden', 'true');
+    first.inert = true;
+    track.append(first);
+
+    let at = 0; // 0 … total; total is the copy of the first photo
+    let timer = null;
+    let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let onScreen = false;
+    const holds = new Set();
+    const num = (v) => v.toLocaleString(root.lang === 'en' ? 'en' : 'bn-BD');
+
+    const place = (animate) => {
+      if (!animate) track.style.transition = 'none';
+      track.style.transform = `translateX(${-at * 100}%)`;
+      if (!animate) { void track.offsetWidth; track.style.transition = ''; }
+      const shown = at % total;
+      slides.forEach((sl, n) => sl.setAttribute('aria-hidden', String(n !== shown)));
+      dots.forEach((d, n) => {
+        d.classList.toggle('is-active', n === shown);
+        if (n === shown) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      if (count) count.textContent = `${num(shown + 1)} / ${num(total)}`;
+    };
+    const go = (to) => {
+      if (at === total) { at = 0; place(false); if (to > total) to -= total; } // still on the copy: stand on the real first photo
+      if (to < 0) { at = total; place(false); to = total - 1; } // going back from the first: jump to the copy, then slide
+      at = to;
+      place(true);
+    };
+    // after sliding onto the copy, swap to the real first photo without movement
+    track.addEventListener('transitionend', (e) => {
+      if (e.target === track && at === total) { at = 0; place(false); }
+    });
+
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = (now) => {
+      stop();
+      if (paused || holds.size || !onScreen || document.hidden) return;
+      if (now === true) go(at + 1); // coming on screen: slide at once, without waiting a full turn
+      timer = setInterval(() => go(at + 1), MC_DELAY);
+    };
+    const hold = (key, on) => { if (on) holds.add(key); else holds.delete(key); start(); };
+    const setPaused = (on) => {
+      paused = on;
+      playBtn.classList.toggle('is-paused', on);
+      playBtn.setAttribute('aria-label', on ? 'Play the photos' : 'Pause the photos');
+      start();
+    };
+
+    $('.mc-prev', mc).addEventListener('click', () => { go((at % total) - 1); start(); });
+    $('.mc-next', mc).addEventListener('click', () => { go(at + 1); start(); });
+    dots.forEach((d, n) => d.addEventListener('click', () => { go(n); start(); }));
+    playBtn.addEventListener('click', () => setPaused(!paused));
+
+    // holds while the pointer is on it (unless data-hover="run"), on keyboard focus and on touch
+    if (mc.dataset.hover !== 'run') { // data-hover="run" keeps it sliding under the pointer (#visionCarousel)
+      mc.addEventListener('mouseenter', () => hold('pointer', true));
+      mc.addEventListener('mouseleave', () => hold('pointer', false));
+    }
+    mc.addEventListener('focusin', (e) => { if (e.target !== playBtn && e.target.matches(':focus-visible')) hold('focus', true); });
+    mc.addEventListener('focusout', (e) => { if (!mc.contains(e.relatedTarget)) hold('focus', false); });
+    let x0 = null;
+    mc.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; hold('touch', true); }, { passive: true });
+    mc.addEventListener('touchend', (e) => {
+      if (x0 !== null) {
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 45) go(dx < 0 ? at + 1 : (at % total) - 1);
+      }
+      x0 = null;
+      hold('touch', false);
+    });
+    mc.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') go(at + 1);
+      else if (e.key === 'ArrowLeft') go((at % total) - 1);
+    });
+
+    // moves only while it is on screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        const was = onScreen;
+        onScreen = entries[entries.length - 1].isIntersecting;
+        start(onScreen && !was);
+      }, { threshold: 0.3 }).observe(mc);
+    } else onScreen = true;
+    document.addEventListener('visibilitychange', start);
+    document.addEventListener('apbn:lang', () => place(false));
+
+    place(false);
+    setPaused(paused);
+  };
+  ['#missionCarousel', '#visionCarousel'].forEach((id) => { const el = $(id); if (el) carousel(el); });
 
   /* ---------- Head of APBN: gold lights floating up behind the portrait ---------- */
   const lightsCanvas = $('#headLights');
@@ -281,7 +387,6 @@
       if (!item.contains(e.relatedTarget)) setNavItem(item, false);
     });
     $$('.mega a, .dd a', item).forEach((a) => a.addEventListener('click', () => setNavItem(item, false)));
-    $$('.dd .lang-btn', item).forEach((b) => b.addEventListener('click', () => { setNavItem(item, false); trigger.focus(); }));
   });
 
   /* ---------- Mobile drawer ---------- */
@@ -355,10 +460,9 @@
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', String(on));
     });
-    store.set('apbn-lang', lang);
   };
   $$('.lang-btn').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
-  setLang(store.get('apbn-lang', 'bn'));
+  setLang('bn'); // the page always opens in Bangla; English is only in the phone menu
 
   /* ---------- Global close handlers ---------- */
   document.addEventListener('click', (e) => {
