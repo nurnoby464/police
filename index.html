@@ -88,6 +88,8 @@
             // the News background: a row of words, written twice, slides by half its width so it loops without a seam
             marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
             // the 'live' signal: a ring that grows and fades
+            // the navbar logo popping up at load
+            'logo-pop': { '0%': { opacity: '0', transform: 'translateY(-10px) scale(.6)' }, '60%': { opacity: '1', transform: 'translateY(2px) scale(1.12)' }, '100%': { transform: 'none' } },
             // the news pop-up opening
             pop: { from: { opacity: '0', transform: 'translateY(24px) scale(.96)' }, to: { opacity: '1', transform: 'none' } },
             signal: { '0%': { transform: 'scale(.35)', opacity: '.9' }, '100%': { transform: 'scale(1)', opacity: '0' } },
@@ -103,6 +105,7 @@
             drift: 'drift 12s ease-in-out infinite alternate',
             dots: 'dots 6s linear infinite',
             marquee: 'marquee 60s linear infinite',
+            'logo-pop': 'logo-pop .7s cubic-bezier(.2,.8,.2,1) .15s both',
             pop: 'pop .35s cubic-bezier(.2,.8,.2,1)',
             signal: 'signal 3.6s ease-out infinite',
             camera: 'camera 22s ease-in-out infinite alternate',
@@ -231,7 +234,7 @@
         </li>
       </ul>
 
-      <a href="#" class="grid place-items-center px-4 xl:px-8" aria-label="Armed Police Battalion, home"><img class="h-[--logo-h] w-auto drop-shadow-[0_4px_12px_rgba(3,12,24,.5)] transition-[height] duration-[250ms]" src="assets/img/apbn_logo.webp" width="250" height="316" alt="" /></a>
+      <a href="#" class="group/logo grid place-items-center px-4 xl:px-8" aria-label="Armed Police Battalion, home"><img class="relative z-[1] h-[--logo-h] w-auto [filter:drop-shadow(0_6px_5px_rgba(0,0,0,.7))_drop-shadow(0_14px_16px_rgba(0,0,0,.45))] transition-[height,transform] duration-[250ms] motion-safe:animate-logo-pop group-hover/logo:-translate-y-0.5 group-hover/logo:scale-110" src="assets/img/apbn_logo.webp" width="250" height="316" alt="" /></a>
 
       <ul class="flex items-stretch gap-3 xl:gap-6 justify-end mr-[calc(-1*var(--nav-px))]">
         <!-- Services -->
@@ -315,7 +318,7 @@
       <button type="button" id="menuToggle" class="inline-flex h-10 items-center gap-2 justify-self-start rounded-[.55rem] bg-white/10 pl-[.6rem] pr-[.85rem] text-[15px] font-medium transition-colors duration-200 hover:bg-white/[.18] group-[:not(.is-stuck)]/bar:text-edge" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <i data-lucide="menu" class="group-[:not(.is-stuck)]/bar:drop-shadow-edge h-6 w-6"></i><span data-en="Menu">মেনু</span>
       </button>
-      <a href="#" class="grid place-items-center px-4 xl:px-8" aria-label="Armed Police Battalion, home"><img class="h-[--logo-h] w-auto drop-shadow-[0_4px_12px_rgba(3,12,24,.5)] transition-[height] duration-[250ms]" src="assets/img/apbn_logo.webp" width="250" height="316" alt="" /></a>
+      <a href="#" class="group/logo grid place-items-center px-4 xl:px-8" aria-label="Armed Police Battalion, home"><img class="relative z-[1] h-[--logo-h] w-auto [filter:drop-shadow(0_6px_5px_rgba(0,0,0,.7))_drop-shadow(0_14px_16px_rgba(0,0,0,.45))] transition-[height,transform] duration-[250ms] motion-safe:animate-logo-pop group-hover/logo:-translate-y-0.5 group-hover/logo:scale-110" src="assets/img/apbn_logo.webp" width="250" height="316" alt="" /></a>
       <div class="flex items-center justify-end">
         <a href="tel:999" class="grid h-10 w-10 place-items-center rounded-[.55rem] transition-colors duration-200 hover:bg-white/[.12] group-[:not(.is-stuck)]/bar:text-edge" aria-label="Call 999"><i data-lucide="phone-call" class="group-[:not(.is-stuck)]/bar:drop-shadow-edge h-5 w-5"></i></a>
       </div>
